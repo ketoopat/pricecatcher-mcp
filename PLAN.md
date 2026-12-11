@@ -166,6 +166,22 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 
 **Stop point:** trace 20 random raw rows to their cleaned rows by hand.
 
+**Built 2026-12-12** (`src/pricecatcher/clean.py`, `glossary.py`, `text.py`; tests in `tests/test_clean.py`; how-to in `docs/phase3-stop-point.md`):
+- `uv run pricecatcher-clean` rebuilds `data/clean/` nightly from **only** what `data/quality/accepted.json` points at: `prices`, `items`, `premises`, `item_activity` (Parquet) and a manifest. Not backed up: it can always be rebuilt.
+- `accepted.json` now keeps **every month accepted so far** (newest copy of each), so history builds up; a run's months replace only their own entries.
+- Prices keep every accepted row with values unchanged. The build **fails rather than** lose a row, duplicate a code, or leave a code unresolved; the previous tables stay in place.
+- Unknown codes stay in as "Unknown item (code 2057)" / "Unknown shop (code …)" (14 item codes in Oct–Dec 2026). The empty placeholder rows (code -1) are left out.
+- Text: extra spaces and line breaks tidied; shop types standardised by trimming (285 wet markets were `"Pasar Basah "`). Official item names are also kept **exactly as published** (`item_bm_published`).
+- **Broken characters found and repaired** (13 values; the Phase 2 messy-text check now reports each kind):
+  - 4 item names whose "≥"/"≤" lost their bytes' top bit (`b\t%` / `b\t$`), e.g. IKAN JENAHAK (≥ 1 KILOGRAM SEEKOR)
+  - 5 shop names/addresses read with the wrong encoding, e.g. `CAFÃ‰` → `CAFÉ`
+  - 4 shop names/addresses with Cyrillic lookalike letters, e.g. `RUNCIТ ТОВОH` → `RUNCIT TOBOH`
+- `first_seen`: the date of the first lookup snapshot each code appears in (snapshots start 2026-12-12, so existing rows show that date).
+- Lookup history: Phase 2 already warns on edited and removed rows and holds items whose unit changes. **No SCD2 yet**: nothing has been edited so far.
+- Item activity: shops and reports per item over the last 28 days (e.g. eggs ×30 code 1109: 1,191 shops; eggs ×10 code 118: 1).
+- **Glossary** in `glossary/` as three CSV files (items, shop types, terms) rather than one file, so each can be reviewed in a spreadsheet. `uv run pricecatcher-glossary-sync` adds new priced items and shop types and never changes existing rows. Filled so far: the 5 shop types (from this plan) and the English terms (credit and disclaimers from the contract). BM terms: all 14 done. Drafted with ILMU by two models (`ilmu-v3.1` and `ilmu-glm-5.3`, `scripts/translate_terms.py`), compared row by row, and chosen by Aiman on 2026-12-12 (`reviewed = yes`). GLM once produced a non-word ("Bidakaitan"), so every draft still needs a human check. **Still to do:** English item names (327 rows), drafted with ILMU and reviewed by hand.
+- Units aren't translated: they're mostly universal sizes ("1kg", "250 g").
+
 ## Phase 4: Summaries (the numbers users see)
 
 1. **Fixed, written definitions:**

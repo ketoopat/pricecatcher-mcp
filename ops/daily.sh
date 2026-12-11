@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Daily job: download the source files (Phase 1), run the quality checks (Phase 2),
-# then back up data/raw and data/quality to Google Drive.
+# rebuild the clean tables (Phase 3), then back up data/raw and data/quality to Google Drive.
+# data/clean isn't backed up: it can always be rebuilt from data/raw and data/quality.
 # Every step runs even if an earlier one failed, so what we have is always checked and saved.
 # Exits 1 if any step failed (including a blocked load).
 set -uo pipefail
@@ -16,6 +17,9 @@ echo "== ingest"
 
 echo "== quality checks"
 "$UV" run --frozen pricecatcher-gates || status=1
+
+echo "== clean tables (from the accepted data only)"
+"$UV" run --frozen pricecatcher-clean || status=1
 
 echo "== backup raw copies -> $REMOTE/raw"
 # Raw copies never change. --immutable makes rclone refuse to change one already in Drive,

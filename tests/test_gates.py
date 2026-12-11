@@ -330,3 +330,14 @@ def test_unit_change_holds_the_item_until_released(src):
     src.releases.write_text("item_code,released_on,note\n1109,2026-12-13,checked: pack size really changed\n")
     released = src.check(day=3)
     assert released["held_items"] == [] and check(released, "item_unit_changed")["status"] == "pass"
+
+
+def test_accepted_keeps_every_month_accepted_so_far(src):
+    src.check(months=["2026-11", "2026-12"])
+    acc = json.loads((src.quality / "accepted.json").read_text())
+    assert sorted(acc["files"]) == ["lookup_item", "lookup_premise", "pricecatcher_2026-11", "pricecatcher_2026-12"]
+
+    src.check(day=1)  # a run that includes October as well
+    src.check(day=2, months=["2026-11", "2026-12"])  # a normal run again
+    acc = json.loads((src.quality / "accepted.json").read_text())
+    assert "pricecatcher_2026-10" in acc["files"]  # October is still there

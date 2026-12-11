@@ -31,6 +31,7 @@ import duckdb
 
 from pricecatcher.holiday_calendar import holiday_calendar
 from pricecatcher.ingest import MYT, read_jsonl, append_jsonl
+from pricecatcher.text import text_problems
 
 WINDOW_DAYS = 28              # contract B3 / C2
 MIN_SHOPS = 5                 # contract B4 / C5
@@ -345,6 +346,13 @@ class Gates:
                 n = _scalar(self.con, f"SELECT count(*) FROM {name} WHERE {col} <> trim({col}) OR {col} LIKE '%  %'")
                 if n:
                     found.append({"file": name, "column": col, "problem": "extra spaces", "rows": n})
+                broken: dict[str, list] = {}
+                for code, value in self.con.execute(f"SELECT {key}, {col} FROM {name}").fetchall():
+                    for problem in text_problems(value):
+                        broken.setdefault(problem, []).append(code)
+                for problem, codes in broken.items():
+                    found.append({"file": name, "column": col, "problem": problem, "rows": len(codes),
+                                  "codes": codes[:SAMPLES]})
             for col in CATEGORY_COLUMNS[name]:
                 for r in _rows(self.con, f"""
                     SELECT lower(trim({col})) AS value, list(DISTINCT '"' || {col} || '"') AS spellings
@@ -496,7 +504,10 @@ class Gates:
             "checks": [{**asdict(c), "status": c.status} for c in self.checks],
         }
         if not blocked:
-            accepted = {k: report[k] for k in ("run_id", "as_of", "files", "held_items")}
+            accepted = {k: report[k] for k in ("run_id", "as_of", "held_items")}
+            # Keep every month accepted so far: months this run didn't fetch keep their last accepted copy.
+            before = json.loads(accepted_path.read_text()).get("files", {}) if accepted_path.exists() else {}
+            accepted["files"] = {**before, **{n: f for n, f in report["files"].items() if f}}
             accepted["flags"] = str(self.flags_dir.relative_to(self.quality))
             self.quality.mkdir(parents=True, exist_ok=True)
             accepted_path.write_text(json.dumps(accepted, indent=2, sort_keys=True) + "\n")

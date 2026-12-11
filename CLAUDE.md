@@ -14,6 +14,8 @@ It's also portfolio work: Aiman is a data engineer aiming for a higher level of 
 - `docs/data-contract.md`: the approved data contract (v1.1). Later tests check against it. Changes need a new version and Aiman's approval.
 - `explore/contract_checks.sql`: queries behind the contract's source facts.
 - `src/pricecatcher/gates.py`: Phase 2 quality checks. Run: `uv run pricecatcher-gates` (writes to `data/quality/`; `accepted.json` = last good load).
+- `src/pricecatcher/clean.py`: Phase 3 clean tables. Run: `uv run pricecatcher-clean` (writes `data/clean/` from the accepted data only).
+- `glossary/`: shared BM ↔ EN glossary (items, shop types, terms). `uv run pricecatcher-glossary-sync` adds new rows. English item names are Aiman's (ILMU + hand review).
 - `config/`: hand-edited holiday corrections and item-hold releases (see `config/README.md`).
 - `src/pricecatcher/ingest.py`: Phase 1 ingest. Run: `uv run pricecatcher-ingest` (writes to `data/raw/`, gitignored). Tests: `uv run pytest`.
 - `explore/tests.sql`: Aiman's reliability test queries (T0–T6). Run them from `explore/data`.
@@ -46,4 +48,4 @@ It's also portfolio work: Aiman is a data engineer aiming for a higher level of 
 - **Language:** EN | BM website, translated at build time with Aiman's ILMU model and reviewed by hand. One shared glossary (Kedai Runcit = Sundry shop). No separate BM version of the MCP.
 
 ## Next step
-Phase 2 is done (stop point passed 2026-12-12) and runs nightly (ingest → checks → backup). Next: Phase 3, Clean and model. Start only when Aiman says so.
+Phase 3 is built and runs nightly (ingest → checks → clean → backup). Waiting for Aiman: the Phase 3 stop point (`docs/phase3-stop-point.md`). Glossary English names are Aiman's task (ILMU + hand review) and don't block Phase 4. Committed 2026-12-12. Then Phase 4: Summaries.
