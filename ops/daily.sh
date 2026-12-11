@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Daily job: download the source files (Phase 1), then back up data/raw to Google Drive.
-# The backup runs even if the download had an error, so what we have is always saved.
-# Exits 1 if either step failed.
+# Daily job: download the source files (Phase 1), run the quality checks (Phase 2),
+# then back up data/raw and data/quality to Google Drive.
+# Every step runs even if an earlier one failed, so what we have is always checked and saved.
+# Exits 1 if any step failed (including a blocked load).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -13,6 +14,9 @@ status=0
 echo "== ingest"
 "$UV" run --frozen pricecatcher-ingest || status=1
 
+echo "== quality checks"
+"$UV" run --frozen pricecatcher-gates || status=1
+
 echo "== backup raw copies -> $REMOTE/raw"
 # Raw copies never change. --immutable makes rclone refuse to change one already in Drive,
 # so a problem on the PC can't overwrite the backup. Nothing is ever deleted from Drive.
@@ -21,5 +25,8 @@ echo "== backup raw copies -> $REMOTE/raw"
 echo "== backup logs -> $REMOTE/raw"
 # The logs grow every day, so they are replaced in Drive. Drive keeps recent old versions.
 "$RCLONE" copy data/raw "$REMOTE/raw" --include "*.jsonl" --include "runs/*.json" --stats-one-line -v || status=1
+
+echo "== backup quality reports -> $REMOTE/quality"
+"$RCLONE" copy data/quality "$REMOTE/quality" --stats-one-line -v || status=1
 
 exit $status

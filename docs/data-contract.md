@@ -1,6 +1,6 @@
 # Data contract
 
-**Status:** APPROVED v1.0 (signed off by Aiman, 2026-12-12). C4 (overall price level details) deferred to Phase 4. Any change from here needs a new version and Aiman's approval.
+**Status:** APPROVED v1.1 (signed off by Aiman, 2026-12-12). C4 (overall price level details) deferred to Phase 4. Any change from here needs a new version and Aiman's approval. Changes are listed at the end.
 **Scope:** what the source gives us (Part A), and what this project promises (Part B). Every later test checks against this page. If the data or a decision changes, change this page first.
 
 Facts in Part A were checked on 2026-12-12 against `explore/data` (Jun 2023, Nov 2025 – 11 Dec 2026) and the server's HTTP headers. You can re-run the queries in `explore/contract_checks.sql`.
@@ -140,9 +140,18 @@ Shown on every page, every MCP answer and every CSV. The BM versions are to be d
 | # | Decision | Status |
 |---|---|---|
 | C1 | **Freshness:** Block only on our own failures (a file shrank, the latest date went backwards). A source with no new data is **source stale**: not a failure, shown on the Status page and in `data_status`, with an alert after **3 days** of no new data. | Approved 2026-12-12 |
-| C1b | **Volume:** compare **rolling 7-day totals, per state** (holiday dips are expected, see C6). Block if a month's file has fewer rows than in the previous run. That assumes rows are only ever added, which Phase 1 will confirm or refute. | Approved 2026-12-12 |
+| C1b | **Volume:** Block if a month's file has fewer rows than in the previous run. That assumes rows are only ever added, which Phase 1 will confirm or refute. **Per state (v1.1):** warn when a state's distinct shops over the last 28 days fall below **80%** of the previous 28 days. Single-day gaps are handled by the holiday-aware missing-state-day check (C6). | Approved 2026-12-12, changed in v1.1 |
 | C2 | **Default window:** 28 calendar days ending on the data-as-of date | Approved 2026-12-12 |
 | C3 | **Data-as-of** = the latest date. 11 Dec 2026's low count was the Selangor state holiday, not a partial day. Phase 1 snapshots will still show whether late reports arrive. | Resolved 2026-12-12 |
 | C5 | **Minimum shops:** fewer than 5 = no number; 5–14 = low confidence; 15 or more = normal. About half of districts will say "try the state level" for common items. | Approved 2026-12-12 |
 | C6 | **Holidays:** Python `holidays` library, pinned to one version. Used **only** to label gaps and to set what the quality checks expect, never in calculating a number. A state with no shops on a day is a warning: "expected (holiday)" or "unexplained". Islamic dates are checked each year against the JPM gazette (kabinet.gov.my), and a small override file holds one-off special holidays. Evidence: for Nov 2025 – 11 Dec 2026, all 362 state-days the library lists as holidays were empty in the data. It missed 15 single-state gaps plus the nationwide outages (v0.110, tested 2026-12-12). | Approved 2026-12-12 |
 | C4 | **Overall price level:** is 15 or more matched shops the bar for an item to enter the index? Which item list: everything that qualifies, or a hand-picked basket? | **Deferred to Phase 4** |
+
+---
+
+## Changes
+
+| Version | Date | Change |
+|---|---|---|
+| v1.0 | 2026-12-12 | First approved version |
+| v1.1 | 2026-12-12 | C1b: per-state volume compares **28-day** shop counts (warn below 80% of the previous 28 days) instead of rolling 7-day totals. Measured on Jan–Dec 2026: 7-day counts halve in any week without its big survey day, giving 127 false alarms in a year; the 28-day rule gave none, including through the 9-day October outage. |

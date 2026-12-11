@@ -2,7 +2,8 @@
 
 The daily job (`ops/daily.sh`) runs at 21:00 Malaysia time with a systemd user timer:
 1. the Phase 1 ingest (download, keep untouched copies)
-2. a backup of `data/raw/` to Google Drive, folder `pricecatcher-backup/raw`
+2. the Phase 2 quality checks (a bad load is blocked; `data/quality/accepted.json` keeps the last good one)
+3. a backup of `data/raw/` and `data/quality/` to Google Drive, folder `pricecatcher-backup`
 It stays here until the pipeline moves to GitHub Actions.
 
 Install (or reinstall after changing the files):
@@ -21,7 +22,8 @@ Useful commands:
 |---|---|
 | When is the next run? | `systemctl --user list-timers pricecatcher-ingest.timer` |
 | Did the last run work? | `systemctl --user status pricecatcher-ingest.service` |
-| Its output | `journalctl --user -u pricecatcher-ingest.service -n 50` |
+| Its output | `journalctl --user -u pricecatcher-ingest.service -n 80` |
+| Latest quality report | `ls -t data/quality/reports/ \| head -1` |
 | Run it now | `systemctl --user start pricecatcher-ingest.service` |
 | Stop the daily runs | `systemctl --user disable --now pricecatcher-ingest.timer` |
 

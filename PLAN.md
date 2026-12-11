@@ -66,7 +66,7 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 
 **Stop point:** approve the contract, especially the minimum-shops rule and the definitions.
 
-**Done 2026-12-12:** [docs/data-contract.md](docs/data-contract.md) v1.0 approved. C4 (overall price level details) deferred to Phase 4. Remaining for Phase 0: accounts (step 4).
+**Done 2026-12-12:** [docs/data-contract.md](docs/data-contract.md) v1.0 approved (now v1.1). C4 (overall price level details) deferred to Phase 4. Remaining for Phase 0: accounts (step 4).
 
 ## Phase 1: Ingest (keep an untouched copy)
 
@@ -82,6 +82,8 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 4. **Restatement check.** Hash each past day's rows. If an old price changes, the hash changes and a warning is raised.
 
 **Stop point:** re-download any raw file, run `sha256sum` on it, and match the result against the manifest.
+
+**Stop point passed 2026-12-12:** Aiman re-downloaded `pricecatcher_2026-11.parquet`; its SHA-256 (`3d6612c9…6108bbb7`) matched all three manifest entries.
 
 **Built 2026-12-12** (`src/pricecatcher/ingest.py`, tests in `tests/test_ingest.py`):
 - Raw copies live in `data/raw/<file>/<run time UTC>.parquet`, read-only, never overwritten.
@@ -101,7 +103,7 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 | Schema | Block | Exactly the expected columns and types |
 | Key uniqueness | Block | `(date, premise_code, item_code)` has no duplicates |
 | Nulls / bad values | Block | No null keys, price > 0, dates inside the file's month |
-| Volume | Block | A month's file has fewer rows than in the previous run. Also compare rolling 7-day totals per state (the big survey day moves; holiday dips are expected). *(Decided 2026-12-12)* |
+| Volume | Block / Warn | **Block** if a month's file has fewer rows than in the previous run. **Warn** if a state's shops over the last 28 days fall below 80% of the previous 28 days. *(Contract v1.1, 2026-12-12)* |
 | Freshness | Block / Warn | **Block** only on our own failures (the latest date went backwards, the file shrank). No new source data is **source stale**: not a failure, shown on the Status page and in `data_status`, alert after 3 days. *(Decided 2026-12-12: the source skips days, up to 9 in a row.)* |
 | Orphan items | Warn | Item codes with no lookup entry. Track the share of rows each month, and warn above **2.5%** (baseline 1.3–1.7%). |
 | Orphan premises | Warn | Premise codes with no lookup entry (e.g. code 20927 in Feb 2024) |
@@ -131,6 +133,15 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 - send an alert
 
 **Stop point:** feed in deliberately broken files: a duplicate row, a renamed column, a negative price. Each one must block the load.
+
+**Built 2026-12-12** (`src/pricecatcher/gates.py`, tests in `tests/test_gates.py`, how-to in `docs/phase2-stop-point.md`):
+- Runs after each ingest (`ops/daily.sh`: ingest → checks → backup). Command: `uv run pricecatcher-gates`.
+- Output in `data/quality/`: a report per run, flagged rows (`flags/<run>/slips.parquet`, `low_shops.parquet`), item holds, and `accepted.json`, the last load that passed every blocking check. **Later phases read only what `accepted.json` points at.**
+- Extra blocks beyond the table: any download failed; a lookup code duplicated or missing; a run whose data is older than the accepted data (e.g. a backfill of an old month can't replace newer data).
+- "Exactly on the line" counts for the outlier rules (e.g. a shop price of exactly ⅓ of the median), with a tiny rounding margin.
+- **Volume per state, changed in contract v1.1 (approved 2026-12-12):** the plan said "rolling 7-day totals per state". Measured on Jan–Dec 2026, a 7-day count halves whenever a week has no big survey day (e.g. the Thaipusam Monday), giving 127 false alarms in a year. Built instead: warn when a state's shops over the **last 28 days** fall below **80%** of the 28 days before. Over the same year this never fired, even through the 9-day October outage.
+- Missing state-days: a state-day below 30% of that state's usual daily shops, within the last 28 days. Holidays → "info"; others → "warn". On 11 Dec 2026 data: 33 unexplained (2–3 Dec outage × 16 states, Melaka 16 Nov), 1 holiday (Selangor 11 Dec).
+- First real run (data as of 11 Dec 2026): accepted. Warnings: 33 unexplained state-day gaps, 5 messy-text problems (known: e.g. "Pasar Basah "), 7 decimal slips, 33 suspicious low shop prices.
 
 ## Phase 3: Clean and model
 

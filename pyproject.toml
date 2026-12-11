@@ -9,10 +9,12 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "duckdb>=2.0.1",
+    "holidays==0.110",
 ]
 
 [project.scripts]
 pricecatcher-ingest = "pricecatcher.ingest:main"
+pricecatcher-gates = "pricecatcher.gates:main"
 
 [build-system]
 requires = ["uv_build>=0.9.26,<0.10.0"]

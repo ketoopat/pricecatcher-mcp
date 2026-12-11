@@ -2,17 +2,14 @@
 
 from __future__ import annotations
 
-import functools
 import json
 import stat
-import threading
 from datetime import datetime, timedelta, timezone
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-import duckdb
 import pytest
 
+from conftest import Handler, write_parquet, write_prices
 from pricecatcher import ingest
 
 NOW = datetime(2026, 12, 12, 13, 0, tzinfo=timezone.utc)  # 21:00 MYT, fetches 2026-11 and 2026-12
@@ -26,60 +23,18 @@ DEC = [
 
 # ---------- fake source ----------
 
-class Handler(SimpleHTTPRequestHandler):
-    truncate: set[str] = set()
-
-    def log_message(self, *args):  # keep test output quiet
-        pass
-
-    def do_GET(self):
-        name = self.path.lstrip("/")
-        if name in self.truncate:
-            body = (Path(self.directory) / name).read_bytes()
-            self.send_response(200)
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body[: len(body) // 2])  # cut off halfway
-            return
-        super().do_GET()
-
-
 @pytest.fixture
-def source(tmp_path):
-    root = tmp_path / "source"
-    root.mkdir()
-    Handler.truncate = set()
-    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=str(root)))
-    threading.Thread(target=server.serve_forever, daemon=True).start()
+def source(serve):
+    root, url = serve
     write_prices(root / "pricecatcher_2026-11.parquet", NOV)
     write_prices(root / "pricecatcher_2026-12.parquet", DEC)
     write_lookup(root / "lookup_item.parquet", "item_code", [(1, "AYAM"), (1109, "TELUR")])
     write_lookup(root / "lookup_premise.parquet", "premise_code", [(1, "KEDAI A"), (2, "KEDAI B")])
-    yield root, f"http://127.0.0.1:{server.server_port}/"
-    server.shutdown()
-
-
-@pytest.fixture(autouse=True)
-def no_retry_wait(monkeypatch):
-    monkeypatch.setattr(ingest, "RETRY_DELAY_S", 0)
-
-
-def write_prices(path: Path, rows) -> None:
-    con = duckdb.connect()
-    con.execute("CREATE TABLE t (date DATE, premise_code BIGINT, item_code BIGINT, price DOUBLE)")
-    con.executemany("INSERT INTO t VALUES (?, ?, ?, ?)", rows)
-    path.unlink(missing_ok=True)
-    con.execute(f"COPY t TO '{path}' (FORMAT parquet)")
-    con.close()
+    return root, url
 
 
 def write_lookup(path: Path, key: str, rows) -> None:
-    con = duckdb.connect()
-    con.execute(f"CREATE TABLE t ({key} BIGINT, name VARCHAR)")
-    con.executemany("INSERT INTO t VALUES (?, ?)", rows)
-    path.unlink(missing_ok=True)
-    con.execute(f"COPY t TO '{path}' (FORMAT parquet)")
-    con.close()
+    write_parquet(path, f"{key} BIGINT, name VARCHAR", rows)
 
 
 def manifest(raw: Path) -> list[dict]:
