@@ -181,12 +181,22 @@ def compute(con, as_of: date, held: list[int]) -> dict:
                CASE WHEN n_matched_shops < {INDEX_MIN_MATCHED}
                     THEN 'under {INDEX_MIN_MATCHED} matched shops' END AS left_out_because
         FROM item_trends WHERE level IN {tuple(INDEX_LEVELS)}""")
+    # Every area gets a row for every comparison, even with 0 items, so "not enough items"
+    # can't be mistaken for a missing area (C4c).
+    comparisons = " UNION ALL ".join(
+        f"SELECT '{n}' AS comparison, DATE '{windows[n][0]}' AS before_start, DATE '{windows[n][1]}' AS before_end"
+        for n in available) or "SELECT NULL::VARCHAR AS comparison, NULL::DATE AS before_start, NULL::DATE AS before_end WHERE FALSE"
     con.execute(f"""
         CREATE OR REPLACE TABLE price_index AS
-        SELECT as_of, comparison, level, state, window_start, window_end, before_start, before_end,
-               count(*) AS n_items,
-               CASE WHEN count(*) >= {INDEX_MIN_ITEMS} THEN exp(avg(ln(ratio))) - 1 END AS change
-        FROM price_index_items WHERE included GROUP BY ALL""")
+        SELECT DATE '{as_of}' AS as_of, c.comparison, a.level, a.state,
+               DATE '{start}' AS window_start, DATE '{end}' AS window_end, c.before_start, c.before_end,
+               coalesce(x.n_items, 0) AS n_items,
+               CASE WHEN coalesce(x.n_items, 0) >= {INDEX_MIN_ITEMS} THEN x.change END AS change
+        FROM (SELECT DISTINCT level, state FROM item_prices WHERE level IN {tuple(INDEX_LEVELS)}) a
+        CROSS JOIN ({comparisons}) c
+        LEFT JOIN (SELECT comparison, level, state, count(*) AS n_items, exp(avg(ln(ratio))) - 1 AS change
+                   FROM price_index_items WHERE included GROUP BY ALL) x
+          ON x.comparison = c.comparison AND x.level = a.level AND x.state IS NOT DISTINCT FROM a.state""")
 
     # Cheapest shops (B7): >= 4 reports, not a suspicious low price, and >= 5 shops left.
     con.execute("CREATE OR REPLACE TABLE shop_rankings AS " + " UNION ALL ".join(f"""

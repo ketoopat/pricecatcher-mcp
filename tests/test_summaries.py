@@ -241,6 +241,16 @@ def test_index_is_a_geometric_mean_over_items_with_15_matched_shops(world, n_ite
     assert left["included"] is False and left["left_out_because"] == "under 15 matched shops"
 
 
+def test_every_area_gets_an_index_row_even_with_no_items(world):
+    shops = {**shops_in("Selangor", "Petaling", range(1, 16)), **shops_in("W.P. Labuan", "Labuan", range(16, 19))}
+    rows = [(day(b), s, 1, 10.0) for s in shops for b in (30, 0)]
+    world.write(rows + OCTOBER, shops)
+    world.build()
+    labuan = world.one("price_index", "comparison = 'prev_28d' AND state = 'W.P. Labuan'")
+    assert (labuan["n_items"], labuan["change"]) == (0, None)
+    assert world.one("price_index", "comparison = 'prev_28d' AND state = 'Selangor'")["n_items"] == 1
+
+
 def test_earlier_windows_need_the_months_they_touch(world):
     # Data from 10 Oct only (a source gap on 1-9 Oct): the October file still counts as history.
     rows = [(date(2026, 10, 10), s, 1, 10.0) for s in range(1, 6)] + [(day(0), s, 1, 10.0) for s in range(1, 6)]

@@ -83,13 +83,21 @@ GROUP BY GROUPING SETS ((b.win, a.item_code), (b.win, a.item_code, a.state), (b.
 HAVING NOT (grouping(a.district) = 0 AND a.district IS NULL);
 
 -- Overall price level: geometric mean of item ratios, items with >= 15 matched shops,
--- and a number only when at least 50 items qualify.
+-- and a number only when at least 50 items qualify. Every area that has prices gets a row
+-- for every earlier window, with 0 items if none qualify.
 CREATE TEMP TABLE v_price_index AS
-SELECT comparison, level, state, count(*) AS n_items,
-       if(count(*) >= 50, exp(sum(ln(median_now / median_before)) / count(*)) - 1, NULL) AS change
-FROM v_item_trends
-WHERE level IN ('national', 'state') AND n_matched_shops >= 15
-GROUP BY ALL;
+WITH qualifying AS (
+    SELECT comparison, level, state, count(*) AS k,
+           exp(sum(ln(median_now / median_before)) / count(*)) - 1 AS g
+    FROM v_item_trends
+    WHERE level IN ('national', 'state') AND n_matched_shops >= 15
+    GROUP BY ALL),
+areas AS (SELECT DISTINCT level, state FROM v_item_prices WHERE level IN ('national', 'state'))
+SELECT w.name AS comparison, a.level, a.state, coalesce(q.k, 0) AS n_items,
+       if(coalesce(q.k, 0) >= 50, q.g, NULL) AS change
+FROM areas a
+CROSS JOIN (SELECT name FROM v_windows WHERE name <> 'now') w
+LEFT JOIN qualifying q ON q.comparison = w.name AND q.level = a.level AND q.state IS NOT DISTINCT FROM a.state;
 
 -- Cheapest shops: >= 4 reports, not a suspicious low price, >= 5 shops left.
 -- Suspicious low = shop median (slips out, held items still in) <= 1/3 of the state reference.

@@ -49,4 +49,4 @@ It's also portfolio work: Aiman is a data engineer aiming for a higher level of 
 - **Language:** EN | BM website, translated at build time with Aiman's ILMU model and reviewed by hand. One shared glossary (Kedai Runcit = Sundry shop). No separate BM version of the MCP.
 
 ## Next step
-Phase 4 is built and runs nightly (ingest → checks → clean → summaries → verify → backup). Contract v1.2 approved and a year of history loaded (Nov 2025 onwards). Waiting for Aiman: the Phase 4 stop point (`docs/phase4-stop-point.md`). Committed 2026-12-12. Then Phase 5: Publish safely.
+Phase 4 stop point passed 2026-12-12; the pipeline runs nightly (ingest → checks → clean → summaries → verify → backup) over Nov 2025 onwards. Glossary English item names are Aiman's task (ILMU + hand review). Next: Phase 5: Publish safely, when Aiman says so.

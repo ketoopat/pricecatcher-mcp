@@ -221,7 +221,9 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 - **Golden answers:** `checks/golden.csv`, 22 frozen results for windows ending 31 Dec 2025, 31 Oct and 30 Nov 2026 (Petaling chicken, the Perak ginger slip, exactly 4/5/14 shops, Labuan, an unknown item code, the index vs the previous 28 days and vs a year ago). Written once by `pricecatcher-verify --freeze`, which refuses to overwrite. Checked nightly; past windows are checked with no holds. **Re-frozen once, 2026-12-12**, after v1.2: loading the year of history changed none of the first 20 answers; only Labuan's index lost its number (9 items, under the new 50-item rule C4c), and 2 answers were added.
 - Nightly run: ingest → checks → clean → summaries → verify → backup. `data/summary/` isn't backed up (it can be rebuilt).
 - CI: `.github/workflows/tests.yml` runs the tests on every push (made-up data, no secrets). Real-data checks run nightly on the PC, where the data is.
-- Contract v1.2 approved 2026-12-12 (C4a–c, C7, C8, C9). Waiting for Aiman: the stop point (`docs/phase4-stop-point.md`).
+- Contract v1.2 approved 2026-12-12 (C4a–c, C7, C8, C9).
+
+**Stop point passed 2026-12-12:** Aiman ran the build and the check: all four tables matched the independent recomputation row for row and all 22 golden answers were unchanged. A planted wrong answer (Petaling chicken RM8.39 → RM8.40 in a copy of the golden file) was caught and failed the run. His own query on the raw files gave the same Petaling numbers (29 shops, 550 reports, median 8.39, range 7.99–9.5). His look at the index showed Labuan missing under `year_ago` (0 qualifying items made no row); fixed in both builds so every area gets a row for every comparison, with 0 items and no number when nothing qualifies, plus a test.
 
 ## Phase 5: Publish safely
 
@@ -268,6 +270,8 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 **Stop point:**
 - watch 2–3 non-technical people use it, in **both** languages, and note where they get confused
 - have a native Malay speaker read the BM Methods page
+
+**Noted for the build:** round for display only, and show a tiny negative change that rounds to zero as `0.0%`, not `-0.0%` (seen: Johor's index, Phase 4 stop point).
 
 ## Phase 7: Remote MCP (Route 1)
 
