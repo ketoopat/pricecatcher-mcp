@@ -333,6 +333,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"FAIL  {f['name']}: {f['error']}")
     for w in report["warnings"]:
         print(f"WARN  {json.dumps(w, sort_keys=True)}")
+    failed_files = {f["name"] for f in report["files"] if f["status"] != "ok"}
+    for e in report["errors"]:
+        if e["file"] not in failed_files:  # errors after a successful download, e.g. the day check
+            print(f"ERROR {e['file']}: {e['error']}")
     print(f"Run summary: {args.raw_dir / 'runs' / (report['run_id'] + '.json')}")
     return 1 if report["errors"] else 0
 

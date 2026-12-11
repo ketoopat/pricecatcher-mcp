@@ -46,4 +46,4 @@ It's also portfolio work: Aiman is a data engineer aiming for a higher level of 
 - **Language:** EN | BM website, translated at build time with Aiman's ILMU model and reviewed by hand. One shared glossary (Kedai Runcit = Sundry shop). No separate BM version of the MCP.
 
 ## Next step
-Phase 2 is built and runs nightly (ingest → checks → backup). Waiting for Aiman: the Phase 2 stop point (`docs/phase2-stop-point.md`). Not committed yet. Then Phase 3: Clean and model.
+Phase 2 is done (stop point passed 2026-12-12) and runs nightly (ingest → checks → backup). Next: Phase 3, Clean and model. Start only when Aiman says so.

@@ -220,3 +220,12 @@ def test_run_summary_is_written(source, tmp_path):
     saved = json.loads((raw / "runs" / "2026-12-12T130000Z.json").read_text())
     assert saved["run_id"] == report["run_id"] == "2026-12-12T130000Z"
     assert len(saved["files"]) == 4
+
+
+def test_error_after_a_good_download_is_printed(source, tmp_path, capsys):
+    root, url = source
+    write_parquet(root / "pricecatcher_2026-12.parquet",
+                  "date DATE, premise_code BIGINT, item_code BIGINT, harga DOUBLE", DEC)  # no 'price' column
+    assert ingest.main(["--raw-dir", str(tmp_path / "raw"), "--base-url", url]) == 1
+    out = capsys.readouterr().out
+    assert "ERROR pricecatcher_2026-12: restatement check failed" in out

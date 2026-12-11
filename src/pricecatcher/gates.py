@@ -168,7 +168,7 @@ class Gates:
         errors = self.run.get("errors", [])
         missing = [n for n, e in self.candidates.items() if e is None and n in LOOKUP_KEYS]
         self.add("ingest", "block", not errors and not missing,
-                 "all downloads succeeded" if not errors else f"{len(errors)} download(s) failed",
+                 "all downloads succeeded" if not errors else f"ingest reported {len(errors)} error(s)",
                  len(errors) + len(missing), errors + [{"file": n, "error": "no good copy"} for n in missing])
 
     def check_schema(self) -> bool:
@@ -520,7 +520,8 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     report = run(args.raw_dir, args.quality_dir, args.run_id)
-    print(f"Run {report['run_id']}, data as of {report['as_of']}")
+    as_of = report["as_of"] or "unknown (checks stopped early)"
+    print(f"Run {report['run_id']}, data as of {as_of}")
     for c in report["checks"]:
         print(f"{c['status']:<5} {c['kind']:<5} {c['name']:<22} {c['summary']}")
     if report["blocked"]:

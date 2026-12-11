@@ -134,6 +134,8 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 
 **Stop point:** feed in deliberately broken files: a duplicate row, a renamed column, a negative price. Each one must block the load.
 
+**Stop point passed 2026-12-12:** Aiman fed real files with a duplicate row, a renamed column and a negative price through the real ingest and checks. Each was blocked (`key_uniqueness`, `schema`, `values`), and `accepted.json` stayed on the clean load throughout. Two misleading messages found on the way were fixed: ingest now prints errors that happen after a successful download, and the checks say "ingest reported N error(s)".
+
 **Built 2026-12-12** (`src/pricecatcher/gates.py`, tests in `tests/test_gates.py`, how-to in `docs/phase2-stop-point.md`):
 - Runs after each ingest (`ops/daily.sh`: ingest → checks → backup). Command: `uv run pricecatcher-gates`.
 - Output in `data/quality/`: a report per run, flagged rows (`flags/<run>/slips.parquet`, `low_shops.parquet`), item holds, and `accepted.json`, the last load that passed every blocking check. **Later phases read only what `accepted.json` points at.**
