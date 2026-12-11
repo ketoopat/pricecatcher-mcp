@@ -1,0 +1,10 @@
+# downloaded data (re-downloadable from data.gov.my)
+explore/data/
+data/
+*.parquet
+*.duckdb
+# python
+.venv/
+__pycache__/
+# secrets
+.env

@@ -1,0 +1,148 @@
+# Data contract
+
+**Status:** APPROVED v1.0 (signed off by Aiman, 2026-12-12). C4 (overall price level details) deferred to Phase 4. Any change from here needs a new version and Aiman's approval.
+**Scope:** what the source gives us (Part A), and what this project promises (Part B). Every later test checks against this page. If the data or a decision changes, change this page first.
+
+Facts in Part A were checked on 2026-12-12 against `explore/data` (Jun 2023, Nov 2025 – 11 Dec 2026) and the server's HTTP headers. You can re-run the queries in `explore/contract_checks.sql`.
+
+---
+
+## Part A: What the source provides
+
+### Files
+| File | URL (`https://storage.data.gov.my/pricecatcher/…`) | Changes |
+|---|---|---|
+| Prices, one per month | `pricecatcher_YYYY-MM.parquet`, from 2022-01 | Current month: rewritten daily at about **12:00 UTC (20:00 MYT)**, with data up to that same day. Past months: last modified on their final day, and not rewritten since. |
+| Items | `lookup_item.parquet` | Only the latest version is served (last modified 2026-09-09) |
+| Shops | `lookup_premise.parquet` | Only the latest version is served (last modified 2026-12-07) |
+
+### Columns and types
+| Table | Column | Type | Rule seen in the data |
+|---|---|---|---|
+| prices | `date` | DATE | Never null. Always inside the file's month. |
+| | `premise_code` | BIGINT | Never null |
+| | `item_code` | BIGINT | Never null |
+| | `price` | DOUBLE | Never null, always > 0, at most 2 decimals. Ringgit, per the item's `unit`. |
+| items | `item_code` | BIGINT | Unique. 797 rows. |
+| | `item`, `unit`, `item_group`, `item_category` | VARCHAR | BM text. No stray spaces. |
+| shops | `premise_code` | BIGINT | Unique. 3,933 rows. |
+| | `premise`, `address`, `premise_type`, `state`, `district` | VARCHAR | 16 states, 178 districts |
+
+- **Key:** `(date, premise_code, item_code)` is unique. It had 0 duplicates in all 15 months checked.
+- **Placeholder rows:** `item_code = -1` (all fields null) and `premise_code = -1` ("Unknown Premise", null type/state/district). No price row uses either code.
+
+### Known quirks
+| Quirk | Size |
+|---|---|
+| **Missing days** | 30 calendar days with no rows since Nov 2025, e.g. 1–9 Oct 2026, 19–23 Mar 2026, 2–3 Dec 2026. Gaps of up to 9 days happen. |
+| **Weekly rhythm** | One big survey day a week, ~185–215k rows from ~2,000–2,100 shops. Usually Monday, but it moves: in the week of 2 Nov 2026 it was Thursday 5 Nov, and Monday 9 Nov had only 337 shops. Other days: ~33–40k rows from ~1,130 shops. |
+| **Monthly size** | 1.36–1.98M rows; 2,122–2,142 shops; 323–353 items (501 in Jun 2023) |
+| **Orphan items** | **17 codes** with no lookup entry: 2023, 2035, 2048, 2053, 2057, 2059, 2064, 2065, 2070, 2089–2096. 1.30–1.72% of rows a month (Nov 2025 – Dec 2026); 0% in Jun 2023. |
+| **Orphan shops** | 0 rows in the months checked. An outside report found 273 rows in Feb 2024 (code 20927). |
+| **Shop types** | `"Pasar Basah "` (22 shops) alongside `"Pasar Basah"` (338). Only 5 types have prices: Pasar Raya / Supermarket, Pasar Mini, Kedai Runcit, Pasar Basah, Hypermarket. Restaurants, food courts, Borong and Kedai Serbaneka have none. |
+| **Same product, several codes** | e.g. eggs Grade A ×10 (code 118) vs ×30 (code 1109) |
+| **Outliers** | Highs that look like decimal slips (RM6,049 ginger); lows that look like a different pack size, repeated by the same shop |
+| **Holidays** | National holidays remove the whole country; state holidays remove one or more states, while the rest report normally. 167 state-days fell below 30% of the state's usual shop count (Nov 2025 – 11 Dec 2026). Examples: Selangor on 11 Dec 2025 and 2026 (Sultan's birthday); all states except Johor, Kedah, Kelantan and Terengganu on 1 Jan 2026; Thaipusam states on 1–2 Feb 2026; all except Sarawak and Terengganu on 8–9 Nov 2026 (Deepavali); Sabah and Sarawak on 3 Apr 2026 (Good Friday). Past files are final, so these gaps are never filled in. Some gaps are outages, not holidays (1–9 Oct 2026, 2–3 Dec 2026, 15 Nov 2025). The holiday matches are by eye, not yet checked against a gazetted calendar. |
+| **Uneven coverage** | See B4: about half of districts have fewer than 5 shops for common items |
+
+### What the source does not tell us
+- whether past rows are ever restated (Phase 1's hashes will show this)
+- whether lookup rows are edited in place, or only added (Phase 1's daily snapshots will show this)
+
+---
+
+## Part B: What this project promises
+
+### B1. Freshness
+- The pipeline runs daily at **13:00 UTC (21:00 MYT)**, after the source update.
+- **Data-as-of** = the latest `date` in the source. Every number shows it.
+- If the pipeline is healthy, new source data is published **the same day**.
+- A source with no new data is **not a pipeline failure** (gaps of 9 days have happened). Nothing new is published, and the site and MCP say "source last updated *date*". *(Approved, C1.)*
+- If our own pipeline fails, the last good data stays up, marked stale, and an alert is sent.
+
+### B2. What's in and out
+- **In:** prices from the 5 shop types listed in Part A, for every item code in the source.
+- **Orphan items** stay in, shown as "Unknown item (code 2057)". They never silently disappear.
+- **Out of summaries:** single reports flagged as decimal slips (B6). The raw rows are kept.
+- Shop names and addresses are shown exactly as published, never translated.
+
+### B3. Definitions
+| Term | Definition |
+|---|---|
+| **Area** | A state, or a district within a state (from `lookup_premise`, trimmed). District names are always paired with their state. |
+| **Window** | A range of calendar days ending on the data-as-of date. **Default: 28 days** (approved, C2). Missing source days are not filled in. |
+| **Report** | One price row (one shop, one item, one day) |
+| **Shop count** | Distinct shops with at least one report for that item, in that area and window, after excluding decimal slips |
+| **Shop price** | The median of a shop's reports for one item over the window |
+| **Median price** | The median of shop prices across shops: **"one shop, one vote"** |
+| **Typical range** | The 25th to 75th percentile of shop prices |
+| **Percentiles** | Linear interpolation (DuckDB `quantile_cont`; `median` is the same at 0.5) |
+| **Rounding** | Full precision in all calculations. Round to 2 decimals (sen) only at output. |
+| **One item** | Every number is for **one item code**. Different codes (even 10 vs 30 eggs) are never pooled. |
+
+### B4. Minimum shops (confidence, approved, C5)
+| Shops behind the number | What users see |
+|---|---|
+| Fewer than 5 | No number. In a district: "Not enough data (*n* shops). Try *state*." If the state also has fewer than 5: "Not enough data for this item in *state*." No further fallback. |
+| 5–14 | The number, labelled **low confidence** |
+| 15 or more | The number |
+
+The same rule applies to the typical range, trends (counted on matched shops, B5) and each item in a basket.
+
+**What it means in practice (28 days to 11 Dec 2026, 178 districts):**
+
+| Item | No number | Low confidence | Normal |
+|---|---|---|---|
+| Chicken (1) | 85 | 66 | 27 |
+| Eggs ×30 (1109) | 92 | 64 | 22 |
+| Sugar (1589) | 57 | 67 | 54 |
+| Cooking oil (918) | 105 | 66 | 7 |
+
+At state level, only W.P. Labuan (and Perlis for eggs) falls under 15. Labuan has 1 shop for chicken.
+
+### B5. Trends and price level
+- **Trend** for one item: compare the **same shops** (with reports in both periods) and the same item code. Shops joining or leaving can't create a trend. The confidence rule uses the matched shop count.
+- **Overall price level** (e.g. "X% dearer than last year"):
+  1. compute each item's change on its own matched shops
+  2. combine the items with a **geometric mean**, over a fixed list of items present in both periods
+  3. an item only enters the index with ≥15 matched shops *(proposed, see C4)*
+- Never the median of all prices pooled together.
+
+### B6. Outliers
+- Rows are **flagged, never deleted.**
+- **Decimal slip:** a single report ≥ **20×** the item's median price in that **state** over the same **28-day window**. Only checked where the state has **≥5 shops** for the item, because with fewer shops the slip itself pulls the median up. Left out of all summaries.
+- **Suspicious low shop price:** a shop price ≤ **⅓** of the item's median price in that **state** over the same **28-day window**. Kept in medians, left out of "cheapest shops", and labelled "possibly a different pack size".
+- Both rules compare against a **median**, never an average. One typo moves an average a lot: in Nov 2026, Perak ginger (2,910 reports) had an average of RM10.22 with the single RM6,049 report and RM8.14 without it, while the median was RM7.99.
+- No blanket IQR filter.
+
+### B7. Shop rankings
+- A shop needs ≥ **4 reports** in the window.
+- Shops flagged as suspicious low prices are left out.
+- A ranking is shown only if **≥5 shops remain after** both filters above.
+
+### B8. Attribution and disclaimers
+Shown on every page, every MCP answer and every CSV. The BM versions are to be drafted with ILMU and reviewed by hand.
+
+- **Credit:** "Source: PriceCatcher (KPDN) via data.gov.my, CC BY 4.0"
+- **Not official:** "Not affiliated with KPDN or data.gov.my."
+- **Not shelf prices:** "These are survey prices reported to KPDN, not guaranteed shelf prices."
+- No government logos.
+
+### B9. What we don't promise
+- that a price is what you'll pay today in a given shop
+- complete coverage of every district, item or day
+- that the source never changes the past (we detect and report it, B1 / Phase 1)
+
+---
+
+## Part C: Decisions
+
+| # | Decision | Status |
+|---|---|---|
+| C1 | **Freshness:** Block only on our own failures (a file shrank, the latest date went backwards). A source with no new data is **source stale**: not a failure, shown on the Status page and in `data_status`, with an alert after **3 days** of no new data. | Approved 2026-12-12 |
+| C1b | **Volume:** compare **rolling 7-day totals, per state** (holiday dips are expected, see C6). Block if a month's file has fewer rows than in the previous run. That assumes rows are only ever added, which Phase 1 will confirm or refute. | Approved 2026-12-12 |
+| C2 | **Default window:** 28 calendar days ending on the data-as-of date | Approved 2026-12-12 |
+| C3 | **Data-as-of** = the latest date. 11 Dec 2026's low count was the Selangor state holiday, not a partial day. Phase 1 snapshots will still show whether late reports arrive. | Resolved 2026-12-12 |
+| C5 | **Minimum shops:** fewer than 5 = no number; 5–14 = low confidence; 15 or more = normal. About half of districts will say "try the state level" for common items. | Approved 2026-12-12 |
+| C6 | **Holidays:** Python `holidays` library, pinned to one version. Used **only** to label gaps and to set what the quality checks expect, never in calculating a number. A state with no shops on a day is a warning: "expected (holiday)" or "unexplained". Islamic dates are checked each year against the JPM gazette (kabinet.gov.my), and a small override file holds one-off special holidays. Evidence: for Nov 2025 – 11 Dec 2026, all 362 state-days the library lists as holidays were empty in the data. It missed 15 single-state gaps plus the nationwide outages (v0.110, tested 2026-12-12). | Approved 2026-12-12 |
+| C4 | **Overall price level:** is 15 or more matched shops the bar for an item to enter the index? Which item list: everything that qualifies, or a hand-picked basket? | **Deferred to Phase 4** |

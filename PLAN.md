@@ -1,0 +1,292 @@
+# PriceCatcher MCP: build plan
+
+A daily pipeline over data.gov.my PriceCatcher (Malaysian retail prices). It feeds a public website and a remote MCP server, so people can check prices, and use them with their own AI.
+
+Each phase ends with a **stop point**: a check to run by hand before moving on.
+
+## What the source data looks like (checked 2026-12-11)
+
+- **Files:** one Parquet file per month at `https://storage.data.gov.my/pricecatcher/pricecatcher_YYYY-MM.parquet`, from 2022-01 to now. The current month's file is rewritten daily.
+- **Lookups:** `lookup_item.parquet` (797 items) and `lookup_premise.parquet` (3,933 shops), in the same folder.
+- **Fact table:** `date, premise_code, item_code, price`. One row = one shop × one item × one day. The key was unique in all 15 months checked.
+- **Missing days:** 30 days with no rows between Nov 2025 and 11 Dec 2026, incl. 1–9 Oct 2026 and 19–23 Mar 2026 (checked 2026-12-12).
+- **Size:** 1.4–2.0M rows and ~2.5 MB per month; about 110M rows and 150 MB in total.
+- **Weekly rhythm:** one big survey day a week (~185–215k rows, ~2,000–2,100 shops), usually Monday but it can move (Thursday 5 Nov 2026; Monday 9 Nov had 337 shops). Other days ~33–40k rows from ~1,130 shops. *(Corrected 2026-12-12: the old "~2,100 shops on Mondays" counted all of a month's Mondays together.)*
+- **Coverage is uneven:** all of Selangor had ~150 shops reporting in Nov 2026, Klang 9, and Kuala Langat 2.
+- **Items appear under several codes:** Grade A eggs (10 eggs, code 118) had 1 shop in Nov 2026, while the 30-egg tray (code 1109) had 1,193.
+- **Restaurants and cooked food:** in the lookups, but with no prices.
+- **Reporting frequency differs by shop type:** in Nov 2026, each wet-market item was reported ~15.3 times a month, supermarkets ~8.5, hypermarkets ~8.0, sundry shops (*kedai runcit*) and mini markets ~4.0.
+- **The item basket shrinks over time:** 501 items in Jun 2023; 323–353 per month in 2025–2026.
+- **Known problems:**
+  - **Orphan items:** 17 item codes (2023, 2035, 2048, 2053, 2057, 2059, 2064, 2065, 2070, 2089–2096) have no lookup entry (corrected 2026-12-12; was "14 codes, 2053–2095"). That's 1.30–1.72% of rows every month from Nov 2025 to Dec 2026, and 0% in Jun 2023. A 2024–2026 student report (WQD7004 Group 8) found 0.97–2.56% per month.
+  - **Orphan premises:** rare. The same report found 273 rows in Feb 2024 with premise code 20927, which isn't in the lookup.
+  - `"Pasar Basah "` has a trailing space, next to `"Pasar Basah"`.
+  - One item row is empty.
+  - **High outliers look like decimal slips:** one-off reports at ~100× the median, e.g. ginger at RM6,049/kg (median RM7.99) and an egg tray at RM1,420. In Nov 2026, 418 rows were 3× or more above their item-and-state median.
+  - **Low outliers look like a different pack size:** the same shop repeats them, e.g. long beans at RM0.99/kg reported 15 times (state median RM7.90). In Nov 2026, 1,189 rows from 333 shops were a third or less of their item-and-state median.
+  - A blanket 1.5×IQR filter per item and state would remove 3.35% of rows (Nov 2026), including genuine promotions. Only 0.08% are 3× or more away from the median.
+- **Licence:** CC BY 4.0. Credit: "Source: PriceCatcher (KPDN) via data.gov.my, CC BY 4.0".
+
+## How it fits together
+
+```
+data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ──► 4 Summaries ──► 5 Publish
+ (daily)        raw copy +     stop a bad load    tidy &       medians,       versioned files,
+                hashes         before it spreads  model        counts         switch only if all pass
+                                                                                    │
+                                     ┌──────────────────────┬──────────────────────┤
+                                     ▼                      ▼                      ▼
+                               6 Website (Route 2)    7 Remote MCP (Route 1)   8 Monitoring
+```
+
+**Stack:**
+- Pipeline: Python + DuckDB, in a daily GitHub Action.
+- Summary files: Cloudflare R2.
+- Website: Cloudflare (static).
+- MCP: Cloudflare Workers.
+
+**Why two routes:**
+- **Route 2, an AI-friendly website:** works for every AI user today, through "Copy for AI", clean URLs and CSV downloads.
+- **Route 1, a remote MCP:** works for Claude users, who add it as a custom connector. ChatGPT Business, Enterprise and Edu workspaces can add it on the web. ChatGPT Free, Plus and Pro could not, as of Dec 2026.
+
+---
+
+## Phase 0: Ground rules (before any code)
+
+1. **Data contract.** One page that lists:
+   - what the source provides: columns, types, update times
+   - what this project promises: how fresh, the minimum number of shops behind a number, and how medians are defined
+
+   Every later test checks against it.
+2. **Attribution.** Every page, MCP answer and CSV carries the CC BY 4.0 credit line.
+3. **Not official.** No government logos. A "Not affiliated with KPDN or data.gov.my" line.
+4. **Accounts.** GitHub (public repo), Cloudflare, and a domain.
+
+**Stop point:** approve the contract, especially the minimum-shops rule and the definitions.
+
+**Done 2026-12-12:** [docs/data-contract.md](docs/data-contract.md) v1.0 approved. C4 (overall price level details) deferred to Phase 4. Remaining for Phase 0: accounts (step 4).
+
+## Phase 1: Ingest (keep an untouched copy)
+
+1. Each day, download the current and previous month's files and both lookups.
+2. **Never edit raw files.** Store them as downloaded, with a **manifest** recording:
+   - source URL
+   - download time
+   - server Last-Modified date
+   - file size
+   - row count
+   - SHA-256 hash
+3. **Save a dated copy of each lookup daily**, e.g. `lookup_premise/2026-12-12.parquet`. **Required from day 1:** data.gov.my only serves the current lookups, so history that isn't saved is lost for good. They do change: `lookup_premise` was last modified 2026-12-07, and `lookup_item` 2026-09-09. Cost: about 160 KB a day.
+4. **Restatement check.** Hash each past day's rows. If an old price changes, the hash changes and a warning is raised.
+
+**Stop point:** re-download any raw file, run `sha256sum` on it, and match the result against the manifest.
+
+## Phase 2: Quality gates (a bad load never reaches users)
+
+| Check | Type | Rule |
+|---|---|---|
+| Schema | Block | Exactly the expected columns and types |
+| Key uniqueness | Block | `(date, premise_code, item_code)` has no duplicates |
+| Nulls / bad values | Block | No null keys, price > 0, dates inside the file's month |
+| Volume | Block | A month's file has fewer rows than in the previous run. Also compare rolling 7-day totals per state (the big survey day moves; holiday dips are expected). *(Decided 2026-12-12)* |
+| Freshness | Block / Warn | **Block** only on our own failures (the latest date went backwards, the file shrank). No new source data is **source stale**: not a failure, shown on the Status page and in `data_status`, alert after 3 days. *(Decided 2026-12-12: the source skips days, up to 9 in a row.)* |
+| Orphan items | Warn | Item codes with no lookup entry. Track the share of rows each month, and warn above **2.5%** (baseline 1.3–1.7%). |
+| Orphan premises | Warn | Premise codes with no lookup entry (e.g. code 20927 in Feb 2024) |
+| Messy text | Warn | Leading or trailing spaces, inconsistent values |
+| Decimal slips | Warn | A single report **20× or more** the item's 28-day median in that state (only where the state has ≥5 shops for the item). Flagged and left out of all summaries. |
+| Suspicious low shop prices | Warn | A shop whose median for an item is **a third or less** of the item's 28-day state median. Flagged and left out of "cheapest shops" (shown as "possibly a different pack size"). |
+| Missing state-days | Warn | A state with no shops on a day. Labelled "expected (holiday)" if the holiday calendar lists it, "unexplained" if not. |
+| Restated history | Warn | A past day's hash changed |
+| Lookup edits | Warn | An existing lookup row changed since yesterday's snapshot |
+| Item unit changed | Block (that item) | Same item code, different unit: hold that item's trends until reviewed |
+
+**Holiday calendar (decided 2026-12-12):**
+- national and state holidays come from the Python `holidays` library, pinned to one version
+- used only to label gaps and to set what the checks expect, never in calculating a number
+- Islamic dates are estimates: check them each year against the JPM gazette (kabinet.gov.my)
+- a small override file holds one-off special holidays
+- evidence: for Nov 2025 – 11 Dec 2026, all 362 state-days the library lists as holidays were empty in the data
+
+**Outlier policy:**
+- Raw rows are **flagged, never deleted**.
+- Only the two targeted rules above keep rows out of summaries.
+- **No blanket IQR filter:** it would remove ~3% of rows, including genuine promotions. Medians barely move from outliers anyway. The real risk is in rankings, and the low-price rule covers it.
+
+**If a blocking check fails:**
+- keep yesterday's published data
+- mark it as stale
+- send an alert
+
+**Stop point:** feed in deliberately broken files: a duplicate row, a renamed column, a negative price. Each one must block the load.
+
+## Phase 3: Clean and model
+
+1. Trim text and standardise shop types.
+2. Always LEFT JOIN to the lookups. Unknown items show as "Unknown item (code 2057)" rather than disappearing.
+3. **Lookup history: decide from evidence, not up front.**
+   - Start with the latest lookup plus a `first_seen` date per row.
+   - Each day, compare the new lookup snapshot (Phase 1) with the previous one:
+     - **new rows:** normal, no action
+     - **edited rows** (name, district, shop type): warn
+     - **an item's unit changed under the same code** (e.g. 10 → 30 eggs): **serious**, because prices before and after aren't comparable. Alert and hold that item's trends.
+   - Build SCD type 2 **only if edits actually happen**. The daily snapshots make it possible to build later, with full history back to day 1.
+4. **Item-activity table:** shops reporting each item in the last 28 days. Search ranks actively reported codes first.
+5. **Shared bilingual glossary.** One version-controlled file that drives the website's translations, the MCP's search and the MCP's answers:
+   - **Items:** item code, official BM name (kept exactly as published), English name, synonyms in both languages (chicken / ayam), and `reviewed` (yes/no).
+   - **Shop types:** official BM label plus English, e.g. Pasar Basah = Wet market, Kedai Runcit = Sundry shop, Pasar Mini = Mini market, Pasar Raya / Supermarket = Supermarket, Hypermarket = Hypermarket.
+   - **Key terms**, fixed before anything else is translated: median, typical range, low confidence, data as of, and so on.
+   - English names are drafted with ILMU and **reviewed by hand**. A wrong name sends people to the wrong product, so check the tricky ones carefully (e.g. "SAWI PENDEK/JEPUN/SIOW PAK CHOY", "IKAN KEMBUNG KECIL/PELALING").
+   - Shop names and addresses are **never translated**.
+
+**Stop point:** trace 20 random raw rows to their cleaned rows by hand.
+
+## Phase 4: Summaries (the numbers users see)
+
+1. **Fixed, written definitions:**
+   - **"One shop, one vote":** first take each shop's median price for the item over the window, then the median and typical range (p25–p75) across shops. Otherwise frequent reporters dominate: a wet market reports each item about 4× as often as a sundry shop.
+   - number of shops and number of price reports
+   - time window
+   - data-as-of date
+   - **Never pool different items in one median.** Eggs, chicken and detergent never share a median. Every number is for one item code.
+2. **Confidence rule:**
+
+   | Shops behind the number | What users see |
+   |---|---|
+   | Fewer than 5 | No number: "not enough data, try the state level" |
+   | 5–14 | The number, labelled **low confidence** |
+   | 15 or more | The number, normal |
+3. **Trends compare like with like:** the **same shops** (present in both periods) and the **same items** (codes present in both periods). Shops or items joining and leaving can't create a trend.
+4. **Overall price level (e.g. "groceries are X% dearer than last year"): an item-level index.**
+   - Compute each item's price change on its own, on the same shops in both periods.
+   - Combine the changes across a fixed set of items with a geometric mean.
+   - Never use the median of all prices: a shrinking item list can make it look flat while the prices underneath change.
+5. **Shop rankings** need at least 4 reports in the window, and leave out shops flagged as suspicious low prices (Phase 2).
+
+**Stop point (the most important one):**
+- **Independent recomputation:** CI runs separate SQL directly on the raw files, and it must match the pipeline's numbers.
+- **Golden answers:** about 20 frozen results from past months (e.g. Nov 2026 Petaling chicken). Past months should never change, so any difference fails the build.
+
+## Phase 5: Publish safely
+
+1. Write each day's output to its own folder (`/v/2026-12-12/…`), with a manifest holding:
+   - data-as-of date
+   - pipeline git commit
+   - quality report
+2. Point "latest" at the new folder **only after every gate passes**.
+3. Keep 30 days of folders, so a rollback is one change.
+
+**Stop point:** do a practice rollback to yesterday's folder.
+
+## Phase 6: Website (Route 2)
+
+**Features:**
+- price check
+- trends
+- where to buy
+- shop types
+- basket cost
+
+**On every page:**
+- the data-as-of date, number of shops and confidence label
+- a "Copy for AI" button
+- a clean URL per answer
+- a CSV download
+
+**Also:**
+- a Methods page: how each number is calculated
+- a Status page: last successful update and current warnings
+
+**English and Malay (EN | BM):**
+- **URLs:** `/en/…` and `/ms/…` (`ms` is the standard code for Malay). Each page links to its other-language version.
+- **Toggle:** defaults to the browser's language, and remembers the visitor's choice.
+- **Format:** "RM8.60" in both. Dates as "12 Dec 2026" / "12 Dis 2026".
+- **Interface text:** a translations file (key, EN, BM). ILMU drafts the BM, then it's reviewed by hand.
+- **Item names and shop types:** from the shared glossary (Phase 3). Official BM names are kept exactly.
+- **Methods page and disclaimers:** ILMU drafts, then a line-by-line review. These carry the trust and legal weight.
+- **Guardrails:**
+  - Translate once, at build time. **Never translate live** per visitor.
+  - CI checks that every key has both languages.
+  - CI checks that placeholders such as `{n_shops}` and `RM{price}` come back **unchanged**. A translation that changes a number is the worst possible failure.
+
+**Stop point:**
+- watch 2–3 non-technical people use it, in **both** languages, and note where they get confused
+- have a native Malay speaker read the BM Methods page
+
+## Phase 7: Remote MCP (Route 1)
+
+**Tools.** All read-only, and all reading only the published summary files:
+
+| Tool | Purpose |
+|---|---|
+| `search_items` | English or Malay search through the shared glossary ("ayam", "chicken", "telur gred A"), ranked by how often each item is reported |
+| `price_summary` | Median, range, shop count and confidence for an item in an area |
+| `price_trend` | Trend over time, following the same shops |
+| `cheapest_shops` | Shop ranking for an item in an area |
+| `compare_shop_types` | Prices by type of shop |
+| `basket_cost` | Cost of a shopping list in an area |
+| `data_status` | Freshness, coverage and known problems right now |
+| `about_data` | Method, caveats and licence |
+
+**Language:** there's no separate BM version of the MCP. The user's AI answers in the language they ask in. Tool descriptions and field names stay in English, because they're written for the AI.
+
+**Every answer includes:**
+- `item_name_bm` (official) and `item_name_en`, plus the shop type in both languages. The user can match the official BM name to shelf labels.
+- source and licence
+- data-as-of date
+- shop count
+- method
+- confidence
+- caveats ("survey prices, not guaranteed shelf prices")
+- **`verify_sql`**: a DuckDB query that recomputes the number straight from data.gov.my
+
+**Guardrails:**
+- **No free-form SQL in version 1.** The only questions possible are the fixed tools.
+- **Strict inputs:**
+  - states and districts from a fixed list
+  - item codes checked
+  - date ranges of at most 24 months
+  - at most 50 rows per answer
+- **Helpful errors**, e.g. "Only 2 shops in Kuala Langat. Try Selangor."
+- **Tool descriptions** tell the AI to quote the data-as-of date and shop count, and never to state a price without them.
+
+**Stop point:** add it to Claude (Settings → Connectors → Add custom connector) and ask the 20 golden questions. Every answer must match Phase 4.
+
+## Security
+
+| Risk | Protection |
+|---|---|
+| Abuse or floods | Cloudflare in front. Rate limits plus caps on response size and CPU time. Usage alerts on the Cloudflare bill. |
+| Rate limits can't be per user | Claude connects from Anthropic's cloud, not from each user's device. Limit per MCP session, with an overall cap, not per IP. |
+| Prompt injection from the data | Shop names and addresses are third-party text. Strip control characters, cap the length, and return them as labelled data fields. |
+| Leaked credentials | The MCP needs no runtime secrets. The Cloudflare token lives only in GitHub Actions secrets, limited to R2 write and Worker deploy. Nothing secret goes in the repo. |
+| Supply chain | Locked dependencies, Dependabot, Actions pinned to exact commits, minimal workflow permissions, branch protection on `main`. |
+| Privacy (PDPA) | No accounts and no personal data. Short-lived logs with IPs hashed or not stored. A privacy note on the site. |
+| Mistaken for official | A "not affiliated" line, and a disclaimer that these are survey prices, not guaranteed shelf prices. |
+
+## Phase 8: Monitoring
+
+1. **"No news is bad news" alert:** notify if there's been no successful update in 36 hours.
+2. **Uptime checks** on the website and the MCP.
+3. **Daily end-to-end test:** CI calls the live MCP with fixed questions and compares the answers against SQL computed on the raw data.
+4. **The `data_status` tool and the Status page** always show the truth, including bad news.
+
+## How to verify the data yourself
+
+1. **Hashes:** re-download a file and match it against the manifest.
+2. **Recompute:** run any answer's `verify_sql` in DuckDB against data.gov.my.
+3. **Golden answers:** these run on every build, and you can add your own.
+4. **Official sources:** spot-check against KPDN's own PriceCatcher app or dashboard. Not checked yet.
+5. **Real shops:** once a month, photograph shelf prices at 2–3 listed shops, and log them against the reported prices.
+
+## Order and cost
+
+| Stage | Result | Cost |
+|---|---|---|
+| Phases 0–5 | Tested daily pipeline and published summaries | RM0 |
+| Phase 6 | Public website (Route 2) | Domain ~USD 10–15/year |
+| Phases 7–8 | Remote MCP plus monitoring | ~USD 5/month (Cloudflare Workers Paid) |
+
+**To confirm when we reach them:**
+- Cloudflare R2's current free-tier limits
+- the rate-limiting options for Workers
+- whether OpenAI has opened custom connectors to ChatGPT Free, Plus and Pro
