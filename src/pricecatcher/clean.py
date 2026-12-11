@@ -251,9 +251,12 @@ def main(argv: list[str] | None = None) -> int:
     print("Rows: " + ", ".join(f"{t} {n:,}" for t, n in m["rows"].items()))
     print(f"Unknown codes shown as 'Unknown …': {m['unknown_items']} item(s), {m['unknown_shops']} shop(s)")
     print(f"Glossary: {g['with_english']} of {g['priced_items']} priced items have an English name, {g['reviewed']} reviewed")
-    if g["items_missing_from_glossary"] or g["shop_types_missing"]:
-        print(f"WARN  not in the glossary yet: {len(g['items_missing_from_glossary'])} item(s), "
-              f"shop types {g['shop_types_missing']}. Run: uv run pricecatcher-glossary-sync")
+    if g["items_missing_from_glossary"]:
+        print(f"WARN  not in the glossary yet: {len(g['items_missing_from_glossary'])} item(s). "
+              "Run: uv run pricecatcher-glossary-sync")
+    if g["shop_types_missing"]:
+        print(f"WARN  shop types with no English name yet: {g['shop_types_missing']} "
+              "(run pricecatcher-glossary-sync, then fill in glossary/shop_types.csv)")
     return 0
 
 

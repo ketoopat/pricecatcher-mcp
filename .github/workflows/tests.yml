@@ -1,0 +1,20 @@
+# Runs the test suite on every push and pull request. Tests use small made-up data,
+# so no source data, secrets or accounts are needed. Public repo: GitHub Actions minutes are free.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run --frozen pytest -q

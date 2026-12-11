@@ -11,10 +11,11 @@ It's also portfolio work: Aiman is a data engineer aiming for a higher level of 
 
 ## Where things are
 - `PLAN.md`: the agreed plan (Phases 0–8). It's the source of truth for decisions. Update it when a decision changes.
-- `docs/data-contract.md`: the approved data contract (v1.1). Later tests check against it. Changes need a new version and Aiman's approval.
+- `docs/data-contract.md`: the approved data contract (v1.2). Later tests check against it. Changes need a new version and Aiman's approval.
 - `explore/contract_checks.sql`: queries behind the contract's source facts.
 - `src/pricecatcher/gates.py`: Phase 2 quality checks. Run: `uv run pricecatcher-gates` (writes to `data/quality/`; `accepted.json` = last good load).
 - `src/pricecatcher/clean.py`: Phase 3 clean tables. Run: `uv run pricecatcher-clean` (writes `data/clean/` from the accepted data only).
+- `src/pricecatcher/summaries.py`: Phase 4 summaries. Run: `uv run pricecatcher-summarise` (writes `data/summary/`). `uv run pricecatcher-verify` checks them against `checks/recompute.sql` (independent SQL on the raw files) and `checks/golden.csv` (frozen past answers).
 - `glossary/`: shared BM ↔ EN glossary (items, shop types, terms). `uv run pricecatcher-glossary-sync` adds new rows. English item names are Aiman's (ILMU + hand review).
 - `config/`: hand-edited holiday corrections and item-hold releases (see `config/README.md`).
 - `src/pricecatcher/ingest.py`: Phase 1 ingest. Run: `uv run pricecatcher-ingest` (writes to `data/raw/`, gitignored). Tests: `uv run pytest`.
@@ -48,4 +49,4 @@ It's also portfolio work: Aiman is a data engineer aiming for a higher level of 
 - **Language:** EN | BM website, translated at build time with Aiman's ILMU model and reviewed by hand. One shared glossary (Kedai Runcit = Sundry shop). No separate BM version of the MCP.
 
 ## Next step
-Phase 3 is built and runs nightly (ingest → checks → clean → backup). Waiting for Aiman: the Phase 3 stop point (`docs/phase3-stop-point.md`). Glossary English names are Aiman's task (ILMU + hand review) and don't block Phase 4. Committed 2026-12-12. Then Phase 4: Summaries.
+Phase 4 is built and runs nightly (ingest → checks → clean → summaries → verify → backup). Contract v1.2 approved and a year of history loaded (Nov 2025 onwards). Waiting for Aiman: the Phase 4 stop point (`docs/phase4-stop-point.md`). Committed 2026-12-12. Then Phase 5: Publish safely.

@@ -66,7 +66,7 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 
 **Stop point:** approve the contract, especially the minimum-shops rule and the definitions.
 
-**Done 2026-12-12:** [docs/data-contract.md](docs/data-contract.md) v1.0 approved (now v1.1). C4 (overall price level details) deferred to Phase 4. Remaining for Phase 0: accounts (step 4).
+**Done 2026-12-12:** [docs/data-contract.md](docs/data-contract.md) v1.0 approved (now v1.2). C4 (overall price level details) was decided in Phase 4 (v1.2). Remaining for Phase 0: accounts (step 4).
 
 ## Phase 1: Ingest (keep an untouched copy)
 
@@ -182,6 +182,8 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 - **Glossary** in `glossary/` as three CSV files (items, shop types, terms) rather than one file, so each can be reviewed in a spreadsheet. `uv run pricecatcher-glossary-sync` adds new priced items and shop types and never changes existing rows. Filled so far: the 5 shop types (from this plan) and the English terms (credit and disclaimers from the contract). BM terms: all 14 done. Drafted with ILMU by two models (`ilmu-v3.1` and `ilmu-glm-5.3`, `scripts/translate_terms.py`), compared row by row, and chosen by Aiman on 2026-12-12 (`reviewed = yes`). GLM once produced a non-word ("Bidakaitan"), so every draft still needs a human check. **Still to do:** English item names (327 rows), drafted with ILMU and reviewed by hand.
 - Units aren't translated: they're mostly universal sizes ("1kg", "250 g").
 
+**Stop point passed 2026-12-12:** Aiman traced 20 random rows plus 3 tricky ones (unknown item 2053, `'Pasar Basah '` with a trailing space, `b\t%` repaired to `≥`) from the raw files to `data/clean/`. Date, shop, item and price were identical in every pair; names and shop types were tidied as expected. A full check also matched every row: 3,777,617 raw rows = 3,777,617 clean rows, 0 differences either way on date, shop, item and price.
+
 ## Phase 4: Summaries (the numbers users see)
 
 1. **Fixed, written definitions:**
@@ -207,6 +209,19 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 **Stop point (the most important one):**
 - **Independent recomputation:** CI runs separate SQL directly on the raw files, and it must match the pipeline's numbers.
 - **Golden answers:** about 20 frozen results from past months (e.g. Nov 2026 Petaling chicken). Past months should never change, so any difference fails the build.
+
+**Build notes (2026-12-12):**
+- `uv run pricecatcher-summarise` (`src/pricecatcher/summaries.py`) builds `data/summary/` from `data/clean/` and refuses clean tables from another accepted run. Tables: `item_prices`, `item_trends`, `price_index`, `price_index_items`, `shop_rankings`, plus `manifest.json`. Areas: national, state, district (with its state). Full precision; rounding is left to the website and MCP.
+- The slip and low-price rules now live in one place (`src/pricecatcher/outliers.py`), used by both the quality checks and the summaries, so a window ending on any day gets its own flags.
+- Trends: change = median of the matched shops' prices now ÷ median of the same shops' prices before − 1. Comparisons: `prev_28d` (the 28 days before) and `year_ago` (the same 28 days 52 weeks earlier, so weekdays line up). An earlier window is used only if every month it touches has an accepted file; days missing inside a month are source gaps (B3), not missing history.
+- **History loaded (C9, 2026-12-12):** Nov 2025 – Sep 2026 through the normal ingest (one run with all 14 months, so the latest date never goes backwards) and checks: all blocking checks passed. 22,994,676 price rows now. `year_ago` works: +0.85% nationally over 308 items (28 days to 11 Dec 2026).
+- **Found while loading history:** one Borong shop (18707, PASAR AWAM REMBAU) has 369 prices, Nov 2025 – Feb 2026. Contract Part A said Borong had none (corrected in v1.2). Summaries now keep to the 5 shop types of B2, in both the pipeline and the recomputation, and count what's left out.
+- **Data fact:** shops are surveyed more often now. In the 28 days to 31 Dec 2025 only 19% of shop–item pairs had 4+ reports (enough for a cheapest-shop list, B7); in the 28 days to 30 Nov 2026, 70%. So older windows have far fewer rankings (about 81,000 rows vs 303,000).
+- **Independent recomputation:** `uv run pricecatcher-verify` runs `checks/recompute.sql` (separate SQL on the raw files, no shared code) and compares every row of the four tables. First real run, 28 days to 11 Dec 2026: 41,969 price rows, 40,830 trend rows, 17 index rows and 302,275 ranking rows, all matching. Also matched on the windows ending 30 Nov and 31 Oct. It found one real bug on the way: the first-day-of-data rule treated the 1–9 Oct source gap as missing history.
+- **Golden answers:** `checks/golden.csv`, 22 frozen results for windows ending 31 Dec 2025, 31 Oct and 30 Nov 2026 (Petaling chicken, the Perak ginger slip, exactly 4/5/14 shops, Labuan, an unknown item code, the index vs the previous 28 days and vs a year ago). Written once by `pricecatcher-verify --freeze`, which refuses to overwrite. Checked nightly; past windows are checked with no holds. **Re-frozen once, 2026-12-12**, after v1.2: loading the year of history changed none of the first 20 answers; only Labuan's index lost its number (9 items, under the new 50-item rule C4c), and 2 answers were added.
+- Nightly run: ingest → checks → clean → summaries → verify → backup. `data/summary/` isn't backed up (it can be rebuilt).
+- CI: `.github/workflows/tests.yml` runs the tests on every push (made-up data, no secrets). Real-data checks run nightly on the PC, where the data is.
+- Contract v1.2 approved 2026-12-12 (C4a–c, C7, C8, C9). Waiting for Aiman: the stop point (`docs/phase4-stop-point.md`).
 
 ## Phase 5: Publish safely
 

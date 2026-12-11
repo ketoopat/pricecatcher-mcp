@@ -1,0 +1,23 @@
+as_of,table,comparison,level,state,district,item_code,n_shops,n_reports,median_price,p25,p75,confidence,n_items,change,note
+2025-12-31,item_prices,,district,Selangor,Petaling,1,30,547,8.565,8.18625,9.8,normal,,,Petaling chicken in Dec 2025 (loaded with the year of history)
+2026-10-31,item_prices,,national,,,1,1179,19069,8.9,8.19,10.0,normal,,,chicken nationwide (window holds the 1-9 Oct source gap)
+2026-10-31,item_prices,,district,Selangor,Petaling,1,29,426,8.99,8.59,9.9,normal,,,Petaling chicken
+2026-10-31,item_prices,,state,Selangor,,1109,89,1152,15.49,15.0,15.6,normal,,,eggs in Selangor
+2026-10-31,item_prices,,state,Perak,,95,170,2313,8.9,6.49,10.0,normal,,,ginger in Perak
+2026-11-30,item_prices,,national,,,1,1189,23283,8.49,7.99,9.8,normal,,,chicken (AYAM BERSIH) nationwide
+2026-11-30,item_prices,,district,Selangor,Petaling,1,29,550,8.39,7.99,9.5,normal,,,Petaling chicken (PLAN example)
+2026-11-30,item_prices,,state,Selangor,,1109,87,1583,15.0,14.7,15.6,normal,,,eggs x30 grade A in Selangor
+2026-11-30,item_prices,,state,W.P. Kuala Lumpur,,1589,162,619,2.85,2.85,2.85,normal,,,sugar in KL
+2026-11-30,item_prices,,state,Johor,,918,109,315,2.5,2.5,2.5,normal,,,cooking oil in Johor
+2026-11-30,item_prices,,state,Perak,,95,171,2649,9.0,6.49,10.0,normal,,,ginger in Perak: RM6049 decimal slip left out (contract B6 example)
+2026-11-30,item_prices,,state,Johor,,1132,186,3003,7.0,5.99,9.0,normal,,,lime in Johor: RM499 decimal slip left out
+2026-11-30,item_prices,,district,Kelantan,Pasir Puteh,1,7,166,7.99,7.84,8.299999999999999,low,,,low confidence (7 shops)
+2026-11-30,item_prices,,district,Perlis,Padang Besar,1,5,106,8.85,7.9,9.65,low,,,exactly 5 shops: lowest shown number
+2026-11-30,item_prices,,district,Sabah,Sandakan,1,14,261,12.89,12.5225,12.9,low,,,exactly 14 shops: still low confidence
+2026-11-30,item_prices,,district,Kelantan,Machang,1,4,108,,,,none,,,exactly 4 shops: no number
+2026-11-30,item_prices,,state,W.P. Labuan,,1,1,25,,,,none,,,1 shop: no number
+2026-11-30,item_prices,,national,,,2057,778,2945,5.9,5.49,6.69,normal,,,unknown item code still summarised
+2026-11-30,price_index,prev_28d,national,,,,,,,,,,317,0.0022352735959798586,overall price level vs previous 28 days
+2026-11-30,price_index,prev_28d,state,Selangor,,,,,,,,,256,0.00502479419887325,Selangor price level vs previous 28 days
+2026-11-30,price_index,prev_28d,state,W.P. Labuan,,,,,,,,,9,,Labuan: under 50 items so no number (C4c)
+2026-11-30,price_index,year_ago,national,,,,,,,,,,310,0.0151381155653727,overall price level vs the same 28 days a year earlier

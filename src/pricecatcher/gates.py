@@ -29,14 +29,12 @@ from pathlib import Path
 
 import duckdb
 
+from pricecatcher import outliers
+from pricecatcher.outliers import SLIP_FACTOR, WINDOW_DAYS  # contract B3 and B6, shared
 from pricecatcher.holiday_calendar import holiday_calendar
 from pricecatcher.ingest import MYT, read_jsonl, append_jsonl
 from pricecatcher.text import text_problems
 
-WINDOW_DAYS = 28              # contract B3 / C2
-MIN_SHOPS = 5                 # contract B4 / C5
-SLIP_FACTOR = 20              # contract B6: a report >= 20x the state median price
-# contract B6: a shop price <= 1/3 of the state median price (see check_outliers)
 ORPHAN_ITEM_WARN = 0.025      # PLAN Phase 2: warn above 2.5% of a month's rows
 STATE_DAY_DROP = 0.30         # a state-day below 30% of that state's usual daily shops
 STATE_WINDOW_DROP = 0.80      # a state's 28-day shops below 80% of the previous 28 days
@@ -53,9 +51,6 @@ LOOKUP_KEYS = {"lookup_item": "item_code", "lookup_premise": "premise_code"}
 CATEGORY_COLUMNS = {"lookup_item": ["unit", "item_group", "item_category"],
                     "lookup_premise": ["premise_type", "state", "district"]}
 SAMPLES = 10
-# Prices are compared as floating point numbers. Rules say "or more" / "or less", so a value
-# exactly on the line must count; this margin absorbs rounding (e.g. 8.7 / 3 vs 2.9).
-EPS = 1e-9
 
 DEFAULT_RELEASES = Path(__file__).resolve().parents[2] / "config" / "item_holds_released.csv"
 
@@ -365,31 +360,11 @@ class Gates:
     # --- warn: outliers (contract B6) ---
 
     def check_outliers(self) -> None:
-        start = self.as_of - timedelta(days=WINDOW_DAYS - 1)
-        self.con.execute(f"""
-            CREATE TABLE win AS
-            SELECT f.date, f.premise_code, f.item_code, f.price, p.state
-            FROM prices f JOIN lookup_premise p USING (premise_code)
-            WHERE f.date BETWEEN DATE '{start}' AND DATE '{self.as_of}' AND p.state IS NOT NULL""")
-        # State median price = median across shops of each shop's median ("one shop, one vote").
         self.con.execute("""
-            CREATE TABLE state_med AS
-            SELECT item_code, state, median(shop_price) AS state_median, count(*) AS n_shops
-            FROM (SELECT item_code, state, premise_code, median(price) AS shop_price FROM win GROUP BY ALL)
-            GROUP BY ALL""")
-        self.con.execute(f"""
-            CREATE TABLE slips AS
-            SELECT w.*, s.state_median, round(w.price / s.state_median, 1) AS times_median
-            FROM win w JOIN state_med s USING (item_code, state)
-            WHERE s.n_shops >= {MIN_SHOPS} AND w.price >= {SLIP_FACTOR} * s.state_median - {EPS}""")
-        # Shop prices with decimal slips left out (slips are out of all summaries).
-        self.con.execute(f"""
-            CREATE TABLE low_shops AS
-            SELECT x.*, s.state_median, round(x.shop_price / s.state_median, 2) AS share_of_median
-            FROM (SELECT item_code, state, premise_code, median(price) AS shop_price, count(*) AS reports
-                  FROM win ANTI JOIN slips USING (date, premise_code, item_code) GROUP BY ALL) x
-            JOIN state_med s USING (item_code, state)
-            WHERE x.shop_price <= s.state_median / 3 + {EPS}""")
+            CREATE TEMP VIEW priced_with_state AS
+            SELECT f.date, f.premise_code, f.item_code, f.price, p.state
+            FROM prices f JOIN lookup_premise p USING (premise_code)""")
+        outliers.flag(self.con, "priced_with_state", self.as_of)
         self.flags_dir.mkdir(parents=True, exist_ok=True)
         for table in ("slips", "low_shops"):
             self.con.execute(f"COPY (SELECT * FROM {table} ORDER BY ALL) TO {_q(self.flags_dir / (table + '.parquet'))} (FORMAT parquet)")

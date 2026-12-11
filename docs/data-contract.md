@@ -1,6 +1,6 @@
 # Data contract
 
-**Status:** APPROVED v1.1 (signed off by Aiman, 2026-12-12). C4 (overall price level details) deferred to Phase 4. Any change from here needs a new version and Aiman's approval. Changes are listed at the end.
+**Status:** APPROVED v1.2 (signed off by Aiman, 2026-12-12). Any change from here needs a new version and Aiman's approval. Changes are listed at the end.
 **Scope:** what the source gives us (Part A), and what this project promises (Part B). Every later test checks against this page. If the data or a decision changes, change this page first.
 
 Facts in Part A were checked on 2026-12-12 against `explore/data` (Jun 2023, Nov 2025 – 11 Dec 2026) and the server's HTTP headers. You can re-run the queries in `explore/contract_checks.sql`.
@@ -39,7 +39,7 @@ Facts in Part A were checked on 2026-12-12 against `explore/data` (Jun 2023, Nov
 | **Monthly size** | 1.36–1.98M rows; 2,122–2,142 shops; 323–353 items (501 in Jun 2023) |
 | **Orphan items** | **17 codes** with no lookup entry: 2023, 2035, 2048, 2053, 2057, 2059, 2064, 2065, 2070, 2089–2096. 1.30–1.72% of rows a month (Nov 2025 – Dec 2026); 0% in Jun 2023. |
 | **Orphan shops** | 0 rows in the months checked. An outside report found 273 rows in Feb 2024 (code 20927). |
-| **Shop types** | `"Pasar Basah "` (22 shops) alongside `"Pasar Basah"` (338). Only 5 types have prices: Pasar Raya / Supermarket, Pasar Mini, Kedai Runcit, Pasar Basah, Hypermarket. Restaurants, food courts, Borong and Kedai Serbaneka have none. |
+| **Shop types** | `"Pasar Basah "` (22 shops) alongside `"Pasar Basah"` (338). Only 5 types have prices: Pasar Raya / Supermarket, Pasar Mini, Kedai Runcit, Pasar Basah, Hypermarket. Restaurants, food courts and Kedai Serbaneka have none. **Corrected in v1.2:** one Borong shop (18707, PASAR AWAM REMBAU) reported 369 prices from 21 Nov 2025 to 9 Feb 2026 and none since; the earlier check didn't reach back that far. It stays out of summaries (B2). |
 | **Same product, several codes** | e.g. eggs Grade A ×10 (code 118) vs ×30 (code 1109) |
 | **Outliers** | Highs that look like decimal slips (RM6,049 ginger); lows that look like a different pack size, repeated by the same shop |
 | **Holidays** | National holidays remove the whole country; state holidays remove one or more states, while the rest report normally. 167 state-days fell below 30% of the state's usual shop count (Nov 2025 – 11 Dec 2026). Examples: Selangor on 11 Dec 2025 and 2026 (Sultan's birthday); all states except Johor, Kedah, Kelantan and Terengganu on 1 Jan 2026; Thaipusam states on 1–2 Feb 2026; all except Sarawak and Terengganu on 8–9 Nov 2026 (Deepavali); Sabah and Sarawak on 3 Apr 2026 (Good Friday). Past files are final, so these gaps are never filled in. Some gaps are outages, not holidays (1–9 Oct 2026, 2–3 Dec 2026, 15 Nov 2025). The holiday matches are by eye, not yet checked against a gazetted calendar. |
@@ -69,8 +69,8 @@ Facts in Part A were checked on 2026-12-12 against `explore/data` (Jun 2023, Nov
 ### B3. Definitions
 | Term | Definition |
 |---|---|
-| **Area** | A state, or a district within a state (from `lookup_premise`, trimmed). District names are always paired with their state. |
-| **Window** | A range of calendar days ending on the data-as-of date. **Default: 28 days** (approved, C2). Missing source days are not filled in. |
+| **Area** | The whole country (national), a state, or a district within a state (from `lookup_premise`, trimmed). District names are always paired with their state. Shops with no state in the lookup are left out of every area, and counted. *(National added in v1.2, C7.)* |
+| **Window** | A range of calendar days ending on the data-as-of date. **Default: 28 days** (approved, C2). Missing source days are not filled in. An earlier window (for a trend) is used only if every month it touches has an accepted month file: days missing inside a month are source gaps, not missing history. |
 | **Report** | One price row (one shop, one item, one day) |
 | **Shop count** | Distinct shops with at least one report for that item, in that area and window, after excluding decimal slips |
 | **Shop price** | The median of a shop's reports for one item over the window |
@@ -101,11 +101,14 @@ The same rule applies to the typical range, trends (counted on matched shops, B5
 At state level, only W.P. Labuan (and Perlis for eggs) falls under 15. Labuan has 1 shop for chicken.
 
 ### B5. Trends and price level
-- **Trend** for one item: compare the **same shops** (with reports in both periods) and the same item code. Shops joining or leaving can't create a trend. The confidence rule uses the matched shop count.
-- **Overall price level** (e.g. "X% dearer than last year"):
-  1. compute each item's change on its own matched shops
-  2. combine the items with a **geometric mean**, over a fixed list of items present in both periods
-  3. an item only enters the index with ≥15 matched shops *(proposed, see C4)*
+- **Trend** for one item: compare the **same shops** (with reports in both windows) and the same item code. Shops joining or leaving can't create a trend. The confidence rule uses the matched shop count. *(Defined in v1.2, C8.)*
+  - change = median of the matched shops' prices now ÷ median of the same shops' prices before − 1
+  - compared against: the **previous 28 days**, and the **same 28 days 52 weeks earlier** (364 days back, so each window holds the same weekdays)
+- **Overall price level** (e.g. "X% dearer than last year"), for the whole country and each state:
+  1. compute each item's change on its own matched shops (as above)
+  2. an item enters only with **≥15 matched shops** in that area *(C4a)*
+  3. combine **every item that qualifies**, each counted equally, with a **geometric mean** *(C4b)*. There are no spending weights, so this is not a CPI, and the methods page says so.
+  4. an area's index is shown only if **≥50 items** qualify; otherwise the item count is shown with no number *(C4c)*
 - Never the median of all prices pooled together.
 
 ### B6. Outliers
@@ -145,7 +148,10 @@ Shown on every page, every MCP answer and every CSV. The BM versions are to be d
 | C3 | **Data-as-of** = the latest date. 11 Dec 2026's low count was the Selangor state holiday, not a partial day. Phase 1 snapshots will still show whether late reports arrive. | Resolved 2026-12-12 |
 | C5 | **Minimum shops:** fewer than 5 = no number; 5–14 = low confidence; 15 or more = normal. About half of districts will say "try the state level" for common items. | Approved 2026-12-12 |
 | C6 | **Holidays:** Python `holidays` library, pinned to one version. Used **only** to label gaps and to set what the quality checks expect, never in calculating a number. A state with no shops on a day is a warning: "expected (holiday)" or "unexplained". Islamic dates are checked each year against the JPM gazette (kabinet.gov.my), and a small override file holds one-off special holidays. Evidence: for Nov 2025 – 11 Dec 2026, all 362 state-days the library lists as holidays were empty in the data. It missed 15 single-state gaps plus the nationwide outages (v0.110, tested 2026-12-12). | Approved 2026-12-12 |
-| C4 | **Overall price level:** is 15 or more matched shops the bar for an item to enter the index? Which item list: everything that qualifies, or a hand-picked basket? | **Deferred to Phase 4** |
+| C4 | **Overall price level:** (a) an item enters the index with **≥15 matched shops** (314 of about 340 items qualify nationally, 28 days to 11 Dec 2026); (b) **every qualifying item, equally weighted**, not a hand-picked basket; (c) an area's index is shown only with **≥50 items** (Labuan had 8–9; every other state 102 or more). | Approved 2026-12-12 (v1.2) |
+| C7 | **National level:** the whole country is an area, alongside states and districts. | Approved 2026-12-12 (v1.2) |
+| C8 | **Trend definition:** median of matched shops now ÷ median of the same shops before − 1; compared against the previous 28 days and the same 28 days 52 weeks earlier. | Approved 2026-12-12 (v1.2) |
+| C9 | **History:** load Nov 2025 – Sep 2026 so year-on-year trends work, through the normal ingest and checks. | Approved 2026-12-12 (v1.2) |
 
 ---
 
@@ -155,3 +161,4 @@ Shown on every page, every MCP answer and every CSV. The BM versions are to be d
 |---|---|---|
 | v1.0 | 2026-12-12 | First approved version |
 | v1.1 | 2026-12-12 | C1b: per-state volume compares **28-day** shop counts (warn below 80% of the previous 28 days) instead of rolling 7-day totals. Measured on Jan–Dec 2026: 7-day counts halve in any week without its big survey day, giving 127 false alarms in a year; the 28-day rule gave none, including through the 9-day October outage. |
+| v1.2 | 2026-12-12 | Phase 4 decisions. C4: index items need ≥15 matched shops, every qualifying item counts equally, an area index needs ≥50 items. C7: national level added to Area (B3). C8: trend formula and comparison windows (B5). C9: load a year of history. B3 Window: when an earlier window counts as covered. Part A fact corrected: one Borong shop did report prices (Nov 2025 – Feb 2026); B2 already keeps it out. |
