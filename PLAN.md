@@ -40,8 +40,10 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 ```
 
 **Stack:**
-- Pipeline: Python + DuckDB, in a daily GitHub Action.
-- Summary files: Cloudflare R2.
+- Pipeline: Python + DuckDB, run daily at 21:00 MYT on Aiman's Ubuntu PC (systemd timer, see `ops/`). Raw copies stay on the PC, backed up nightly to Google Drive (rclone).
+- GitHub Actions (free for public repos): tests on every push, and a daily watchdog that alerts if the PC stops updating.
+- Summary files: uploaded from the PC to Cloudflare from Phase 6.
+- *(Changed 2026-12-12: previously "pipeline in a daily GitHub Action, summaries on R2". The PC is free and already running; R2 isn't needed before Phase 6.)*
 - Website: Cloudflare (static).
 - MCP: Cloudflare Workers.
 
@@ -80,6 +82,17 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 4. **Restatement check.** Hash each past day's rows. If an old price changes, the hash changes and a warning is raised.
 
 **Stop point:** re-download any raw file, run `sha256sum` on it, and match the result against the manifest.
+
+**Built 2026-12-12** (`src/pricecatcher/ingest.py`, tests in `tests/test_ingest.py`):
+- Raw copies live in `data/raw/<file>/<run time UTC>.parquet`, read-only, never overwritten.
+- **Lookups:** a dated copy every run. **Price files:** a new copy only when the content changed. Last month's file usually stays the same, so it isn't copied again each day; the manifest points to the existing copy.
+- A download counts only if it arrived complete (byte count matches) and opens as Parquet. Otherwise nothing is stored and the run fails (exit code 1).
+- The current month's file missing (early in a month) is a warning; any other missing file is an error.
+- Restatement check: one fingerprint per day in `day_hashes.jsonl`. A changed day is labelled **late_reports** if it was the latest day in the previous copy, otherwise **restated**. A day that disappears is **day_removed**.
+- Months are chosen by the Malaysian date, not UTC.
+- First real run: 2026-12-12 01:12 MYT. Lookup history starts here.
+- Runs daily at 21:00 MYT on Aiman's Ubuntu PC (systemd user timer, `ops/`). If the PC was off, it runs when the PC is back on.
+- **Backup (2026-12-12):** after each run, `ops/daily.sh` copies `data/raw/` to Google Drive (`pricecatcher-backup/raw`) with rclone, using Aiman's own Google sign-in app (`drive.file` scope, published "In production" so the login doesn't expire). Raw copies are uploaded with `--immutable`; nothing is deleted from Drive. Restore checked: a file downloaded from Drive matched its manifest SHA-256.
 
 ## Phase 2: Quality gates (a bad load never reaches users)
 

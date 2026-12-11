@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Daily job: download the source files (Phase 1), then back up data/raw to Google Drive.
+# The backup runs even if the download had an error, so what we have is always saved.
+# Exits 1 if either step failed.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+
+REMOTE="${PRICECATCHER_BACKUP_REMOTE:-gdrive:pricecatcher-backup}"
+RCLONE="${RCLONE:-$HOME/.local/bin/rclone}"
+UV="${UV:-$HOME/.local/bin/uv}"
+status=0
+
+echo "== ingest"
+"$UV" run --frozen pricecatcher-ingest || status=1
+
+echo "== backup raw copies -> $REMOTE/raw"
+# Raw copies never change. --immutable makes rclone refuse to change one already in Drive,
+# so a problem on the PC can't overwrite the backup. Nothing is ever deleted from Drive.
+"$RCLONE" copy data/raw "$REMOTE/raw" --immutable --include "*.parquet" --stats-one-line -v || status=1
+
+echo "== backup logs -> $REMOTE/raw"
+# The logs grow every day, so they are replaced in Drive. Drive keeps recent old versions.
+"$RCLONE" copy data/raw "$REMOTE/raw" --include "*.jsonl" --include "runs/*.json" --stats-one-line -v || status=1
+
+exit $status

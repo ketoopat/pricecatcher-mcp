@@ -1,0 +1,10 @@
+# Daily job: Phase 1 ingest + Google Drive backup (ops/daily.sh). Runs on Aiman's Ubuntu PC.
+# Install: see ops/README.md
+[Unit]
+Description=PriceCatcher daily job (download source files, then back up to Google Drive)
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Documents/pricecatcher-mcp
+ExecStart=%h/Documents/pricecatcher-mcp/ops/daily.sh
+TimeoutStartSec=30min

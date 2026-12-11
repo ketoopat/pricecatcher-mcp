@@ -13,6 +13,7 @@ It's also portfolio work: Aiman is a data engineer aiming for a higher level of 
 - `PLAN.md`: the agreed plan (Phases 0–8). It's the source of truth for decisions. Update it when a decision changes.
 - `docs/data-contract.md`: the approved data contract (v1.0). Later tests check against it. Changes need a new version and Aiman's approval.
 - `explore/contract_checks.sql`: queries behind the contract's source facts.
+- `src/pricecatcher/ingest.py`: Phase 1 ingest. Run: `uv run pricecatcher-ingest` (writes to `data/raw/`, gitignored). Tests: `uv run pytest`.
 - `explore/tests.sql`: Aiman's reliability test queries (T0–T6). Run them from `explore/data`.
 - `explore/data/`: sample Parquet files (lookups, Jun 2023, Nov 2025 – Dec 2026). Gitignored, and re-downloadable from `https://storage.data.gov.my/pricecatcher/`.
 
@@ -24,7 +25,7 @@ It's also portfolio work: Aiman is a data engineer aiming for a higher level of 
 
 ## Decisions already made (details in PLAN.md)
 - **Order:** pipeline (Phases 0–5) → website with "Copy for AI" (Route 2) → remote MCP (Route 1).
-- **Stack:** Python + DuckDB in GitHub Actions; summaries on Cloudflare R2; website on Cloudflare; MCP on Cloudflare Workers (~USD 5/month). Netlify and BoxCompute were ruled out.
+- **Stack:** Python + DuckDB, run daily on Aiman's Ubuntu PC (systemd timer, `ops/`). GitHub Actions (public repo, free) only for tests and a watchdog alert. Website and MCP on Cloudflare from Phase 6 (MCP on Workers, ~USD 5/month). Netlify and BoxCompute were ruled out. (Changed 2026-12-12 from "pipeline in GitHub Actions, summaries on R2".)
 - **Data rules:**
   - "One shop, one vote" medians.
   - Never pool different items in one median.
@@ -43,4 +44,4 @@ It's also portfolio work: Aiman is a data engineer aiming for a higher level of 
 - **Language:** EN | BM website, translated at build time with Aiman's ILMU model and reviewed by hand. One shared glossary (Kedai Runcit = Sundry shop). No separate BM version of the MCP.
 
 ## Next step
-Phase 0: the data contract is approved (v1.0, 2026-12-12). Still to do: accounts (a public GitHub repo first; Cloudflare and a domain aren't needed until Phase 6). Then Phase 1: Ingest.
+Phase 1 is built and running nightly (21:00 MYT, then a Google Drive backup; see `ops/README.md`). Waiting for Aiman to do the Phase 1 stop point (re-download a file and match its SHA-256 to the manifest). Phase 1 code isn't committed yet. Then Phase 2: Quality gates.
