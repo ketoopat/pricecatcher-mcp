@@ -245,6 +245,8 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 - Keeps the newest 30 folders, and never removes the live one. Drive keeps every folder (`--immutable`).
 - Nightly run: ingest → checks → clean → summaries → verify → publish → backup.
 
+**Stop point passed 2026-12-12:** the first nightly run with every phase (21:00) went through ingest → checks → clean → summaries → verify (OK) → publish → backup and published `2026-12-12`. Aiman then rolled back to `2026-12-11` (live numbers read through `latest.json` switched from 12 Dec to 11 Dec), confirmed it stayed pinned (`nothing new to publish`, live still 11 Dec), released it back to `2026-12-12`, and read the four lines in `history.jsonl` (publish, publish, rollback with his reason, release). Writing to a published file gave `Permission denied`.
+
 ## Phase 6: Website (Route 2)
 
 **Features:**

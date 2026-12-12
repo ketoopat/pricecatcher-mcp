@@ -50,4 +50,4 @@ It's also portfolio work: Aiman is a data engineer aiming for a higher level of 
 - **Language:** EN | BM website, translated at build time with Aiman's ILMU model and reviewed by hand. One shared glossary (Kedai Runcit = Sundry shop). No separate BM version of the MCP.
 
 ## Next step
-Phase 5 is built, committed 2026-12-12 and added to the nightly run. Waiting for Aiman: the Phase 5 stop point (`docs/phase5-stop-point.md`), once two days are published. Then Phase 6: Website (needs Cloudflare: ask first).
+Phase 5 stop point passed 2026-12-12: the pipeline (Phases 0–5) is done and publishes nightly to `data/publish/`. Next: Phase 6: Website. It needs Cloudflare (account, maybe a domain): ask Aiman before creating anything or anything that costs money.
