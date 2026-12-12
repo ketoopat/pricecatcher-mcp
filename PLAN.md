@@ -236,6 +236,15 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 
 **Stop point:** do a practice rollback to yesterday's folder.
 
+**Build notes (2026-12-12):**
+- `uv run pricecatcher-publish` (`src/pricecatcher/publish.py`) copies the summaries into `data/publish/v/<data-as-of>/`, with the item and shop names (so a rollback brings back the names that went with the numbers), the summaries' manifest, `verify.json` and the quality report. Its `manifest.json` holds the data-as-of date, the git commit, the accepted run, the checks' warnings and every file's sha256. Files are made read-only. About 2.4 MB a day.
+- **"latest"** is `data/publish/latest.json`, replaced in one step (write, then rename). Every change is logged in `history.jsonl`. A file, not a symlink, so it works the same on Cloudflare later.
+- **Gates** (all must pass, or nothing is published and latest stays): clean and summaries come from the accepted load; the summaries end on the data-as-of date (an `--as-of` build is never published); `verify.json` passed and checked this exact build; the quality report exists; **no uncommitted changes to the pipeline code** (`src/`, `checks/`, `pyproject.toml`, `uv.lock`), so every published number traces to a commit; and the data is not older than what's live.
+- A folder is never rewritten. The same load and commit again = "nothing new" (e.g. a stale source). The same date with new code or data = a new folder `<date>-r2`.
+- **Rollback** (`--rollback --reason …`, optionally `--to <folder>`) checks the target's sha256s first, then points latest at it and **pins** it: nightly runs still publish new folders but don't move latest until `--release`. So a bad day can't come back by itself.
+- Keeps the newest 30 folders, and never removes the live one. Drive keeps every folder (`--immutable`).
+- Nightly run: ingest → checks → clean → summaries → verify → publish → backup.
+
 ## Phase 6: Website (Route 2)
 
 **Features:**

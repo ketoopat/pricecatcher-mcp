@@ -16,6 +16,7 @@ It's also portfolio work: Aiman is a data engineer aiming for a higher level of 
 - `src/pricecatcher/gates.py`: Phase 2 quality checks. Run: `uv run pricecatcher-gates` (writes to `data/quality/`; `accepted.json` = last good load).
 - `src/pricecatcher/clean.py`: Phase 3 clean tables. Run: `uv run pricecatcher-clean` (writes `data/clean/` from the accepted data only).
 - `src/pricecatcher/summaries.py`: Phase 4 summaries. Run: `uv run pricecatcher-summarise` (writes `data/summary/`). `uv run pricecatcher-verify` checks them against `checks/recompute.sql` (independent SQL on the raw files) and `checks/golden.csv` (frozen past answers).
+- `src/pricecatcher/publish.py`: Phase 5 publish. `uv run pricecatcher-publish` writes `data/publish/v/<date>/` and moves `latest.json` only if every gate passes (including no uncommitted pipeline code). `--status`, `--rollback --reason`, `--release`.
 - `glossary/`: shared BM ↔ EN glossary (items, shop types, terms). `uv run pricecatcher-glossary-sync` adds new rows. English item names are Aiman's (ILMU + hand review).
 - `config/`: hand-edited holiday corrections and item-hold releases (see `config/README.md`).
 - `src/pricecatcher/ingest.py`: Phase 1 ingest. Run: `uv run pricecatcher-ingest` (writes to `data/raw/`, gitignored). Tests: `uv run pytest`.
@@ -49,4 +50,4 @@ It's also portfolio work: Aiman is a data engineer aiming for a higher level of 
 - **Language:** EN | BM website, translated at build time with Aiman's ILMU model and reviewed by hand. One shared glossary (Kedai Runcit = Sundry shop). No separate BM version of the MCP.
 
 ## Next step
-Phase 4 stop point passed 2026-12-12; the pipeline runs nightly (ingest → checks → clean → summaries → verify → backup) over Nov 2025 onwards. Glossary English item names are Aiman's task (ILMU + hand review). Next: Phase 5: Publish safely, when Aiman says so.
+Phase 5 is built, committed 2026-12-12 and added to the nightly run. Waiting for Aiman: the Phase 5 stop point (`docs/phase5-stop-point.md`), once two days are published. Then Phase 6: Website (needs Cloudflare: ask first).

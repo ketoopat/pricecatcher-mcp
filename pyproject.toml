@@ -19,6 +19,7 @@ pricecatcher-clean = "pricecatcher.clean:main"
 pricecatcher-glossary-sync = "pricecatcher.glossary:main"
 pricecatcher-summarise = "pricecatcher.summaries:main"
 pricecatcher-verify = "pricecatcher.verify:main"
+pricecatcher-publish = "pricecatcher.publish:main"
 
 [build-system]
 requires = ["uv_build>=0.9.26,<0.10.0"]

@@ -182,6 +182,7 @@ def run(raw: Path, clean: Path, quality: Path, summary: Path, golden: Path = GOL
     tables = {t: compare_table(con, t, summary / f"{t}.parquet") for t in COMPARED}
     gold = golden_check(clean, quality, golden)
     result = {"as_of": manifest["as_of"], "accepted_run": accepted["run_id"],
+              "summary_built_at": manifest["built_at"],   # which build of the summaries was checked
               "recompute": tables, "golden": gold,
               "ok": all(t["differences"] == 0 for t in tables.values()) and gold["differences"] == 0}
     (summary / "verify.json").write_text(json.dumps(result, indent=2, sort_keys=True, default=str) + "\n")

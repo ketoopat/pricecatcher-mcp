@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Daily job: download the source files (Phase 1), run the quality checks (Phase 2),
 # rebuild the clean tables (Phase 3), build the summaries and check them two independent
-# ways (Phase 4), then back up data/raw and data/quality to Google Drive.
+# ways (Phase 4), publish them into a dated folder and move "latest" only if every check
+# passed (Phase 5), then back up data/raw, data/quality and data/publish to Google Drive.
 # data/clean and data/summary aren't backed up: they can be rebuilt from data/raw and data/quality.
 # Every step runs even if an earlier one failed, so what we have is always checked and saved.
 # Exits 1 if any step failed (including a blocked load).
@@ -28,6 +29,9 @@ echo "== summaries"
 echo "== verify summaries (independent recomputation + golden answers)"
 "$UV" run --frozen pricecatcher-verify || status=1
 
+echo "== publish (latest moves only if every gate passes)"
+"$UV" run --frozen pricecatcher-publish || status=1
+
 echo "== backup raw copies -> $REMOTE/raw"
 # Raw copies never change. --immutable makes rclone refuse to change one already in Drive,
 # so a problem on the PC can't overwrite the backup. Nothing is ever deleted from Drive.
@@ -39,5 +43,13 @@ echo "== backup logs -> $REMOTE/raw"
 
 echo "== backup quality reports -> $REMOTE/quality"
 "$RCLONE" copy data/quality "$REMOTE/quality" --stats-one-line -v || status=1
+
+echo "== backup published folders -> $REMOTE/publish"
+# Published folders never change, so --immutable as for the raw copies. Folders removed
+# locally after 30 days stay in Drive. latest.json and history.jsonl are replaced.
+if [ -d data/publish/v ]; then
+  "$RCLONE" copy data/publish/v "$REMOTE/publish/v" --immutable --stats-one-line -v || status=1
+  "$RCLONE" copy data/publish "$REMOTE/publish" --include "latest.json" --include "history.jsonl" --stats-one-line -v || status=1
+fi
 
 exit $status
