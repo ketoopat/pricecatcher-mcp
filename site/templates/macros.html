@@ -1,0 +1,46 @@
+{% macro price_card(b, t, heading=None) %}
+<div class="card">
+  {% if heading %}<h2 id="{{ b.anchor }}">{{ heading }}</h2>{% endif %}
+  {% set n = b.number %}
+  {% if n.show %}
+    <div class="median">{{ n.median }}</div>
+    <div class="sub">{{ t('median_price') }} · {{ n.shops_text }} · {{ n.reports_text }}</div>
+    <div class="conf conf-{{ n.confidence }}">{{ n.label }}{% if n.confidence == 'low' %} <span class="muted">({{ t('confidence_low_help') }})</span>{% endif %}</div>
+    <div class="range">{{ t('p25_p75', low=n.low, high=n.high) }}</div>
+  {% else %}
+    <div class="nonum">{{ n.message }}</div>
+  {% endif %}
+  <ul class="trends">
+  {% for tr in b.trends %}
+    {% if tr.show %}
+    <li><span class="chg {{ tr.direction }}">{{ tr.change }}</span> {{ tr.comparison }} <span class="muted">({{ tr.matched }}{% if tr.low %}; {{ t('low_confidence') }}{% endif %})</span></li>
+    {% else %}
+    <li class="muted">{{ tr.comparison }}: {{ t('trend_none') }}</li>
+    {% endif %}
+  {% endfor %}
+  </ul>
+</div>
+{% endmacro %}
+
+{% macro ranking(r, t, show_district=True) %}
+{% if r.shops %}
+<table class="rank">
+  <thead><tr><th>{{ t('rank') }}</th><th>{{ t('shop') }}</th><th>{{ t('shop_type') }}</th>{% if show_district %}<th>{{ t('district') }}</th>{% endif %}<th class="num">{{ t('price') }}</th><th class="num">{{ t('reports') }}</th></tr></thead>
+  <tbody>
+  {% for s in r.shops %}
+  <tr><td>{{ s.rank }}</td><td>{{ s.name }}</td><td>{{ s.type }}</td>{% if show_district %}<td>{{ s.district }}</td>{% endif %}<td class="num">{{ s.price }}</td><td class="num">{{ s.reports }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if r.note %}<p class="muted">{{ r.note }}</p>{% endif %}
+{% else %}
+<p class="muted">{{ t('cheapest_none') }}</p>
+{% endif %}
+{% endmacro %}
+
+{% macro copy_for_ai(ai, t) %}
+<details class="ai">
+  <summary><button type="button" class="copy" data-target="ai-text" data-done="{{ t('copied') }}">{{ t('copy_for_ai') }}</button> <span class="muted">{{ t('copy_for_ai_help') }}</span></summary>
+  <pre id="ai-text">{{ ai }}</pre>
+</details>
+{% endmacro %}

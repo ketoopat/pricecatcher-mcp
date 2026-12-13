@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "macros.html" import price_card, ranking, copy_for_ai %}
+{% block main %}
+<p class="crumbs"><a href="/{{ lang }}/">{{ t('nav_home') }}</a> › {{ item.group }}{% if state %} › <a href="{{ national_url }}">{{ item.name }}</a>{% endif %}</p>
+<h1>{{ item.name }} <span class="area">· {{ area }}</span></h1>
+<p class="meta">
+  {{ t('official_name') }}: <strong>{{ item.bm }}</strong> · {{ t('unit') }}: {{ item.unit }} · {{ t('item_group') }}: {{ item.group }}
+</p>
+<p class="meta muted">{{ window }}</p>
+
+<div class="actions">
+  {{ copy_for_ai(ai, t) }}
+  <a class="btn" href="{{ csv }}" download>{{ t('download_csv') }}</a>
+</div>
+
+{{ price_card(main, t) }}
+
+<h2>{{ t('cheapest_title') }}</h2>
+<p class="muted">{{ t('cheapest_intro') }}</p>
+{{ ranking(main.ranking, t, show_district=True) }}
+
+<h2>{{ rows_title }}</h2>
+<table class="areas">
+  <thead><tr><th>{{ t('area') }}</th><th class="num">{{ t('median_price') }}</th><th class="num">{{ t('shops') }}</th><th class="num">{{ t('change_28d') }}</th><th class="num">{{ t('change_year') }}</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr>
+    <td>{% if r.url %}<a href="{{ r.url }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}</td>
+    {% if r.number.show %}
+    <td class="num">{{ r.number.median }}{% if r.number.confidence == 'low' %} <span class="tag">{{ t('low_confidence') }}</span>{% endif %}</td>
+    {% else %}
+    <td class="num muted">–</td>
+    {% endif %}
+    <td class="num">{{ r.number.n_shops }}</td>
+    <td class="num">{{ r.prev_28d }}</td>
+    <td class="num">{{ r.year_ago }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+{% for d in districts %}
+<section class="district">
+  {{ price_card(d, t, heading=d.name) }}
+  {% if d.ranking.shops %}
+  <h3>{{ t('cheapest_title') }} · {{ d.name }}</h3>
+  {{ ranking(d.ranking, t, show_district=False) }}
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ t('methods_title') }}</h1>
+<div class="prose">
+<p>{{ t('methods_p1') }}</p>
+<h2>{{ t('methods_h_median') }}</h2>
+<p>{{ t('methods_p2') }}</p>
+<p>{{ t('methods_p3') }}</p>
+<h2>{{ t('methods_h_confidence') }}</h2>
+<p>{{ t('methods_p4') }}</p>
+<h2>{{ t('methods_h_trends') }}</h2>
+<p>{{ t('methods_p5') }}</p>
+<h2>{{ t('methods_h_index') }}</h2>
+<p>{{ t('methods_p6') }}</p>
+<h2>{{ t('methods_h_outliers') }}</h2>
+<p>{{ t('methods_p7') }}</p>
+<h2>{{ t('methods_h_check') }}</h2>
+<p>{{ t('methods_p8') }} <a href="{{ repo_url }}">{{ t('footer_code') }}</a></p>
+<h2>{{ t('methods_h_limits') }}</h2>
+<p>{{ t('methods_p9') }}</p>
+</div>
+{% endblock %}

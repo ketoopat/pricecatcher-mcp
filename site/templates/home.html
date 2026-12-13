@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ t('site_name') }}</h1>
+<p class="lead">{{ t('site_tagline') }}</p>
+
+<div class="search">
+  <label for="q">{{ t('search_label') }}</label>
+  <input id="q" type="search" placeholder="{{ t('search_placeholder') }}" autocomplete="off">
+  <p id="q-none" class="muted" hidden>{{ t('search_none') }}</p>
+</div>
+
+{% for g in groups %}
+<section class="group">
+  <h2>{{ g.name }} <span class="muted">· {{ t('group_count', n=g['items']|length) }}</span></h2>
+  <ul class="items">
+  {% for it in g['items'] %}
+    <li data-search="{{ it.search }}"><a href="{{ it.url }}">{{ it.name }}</a> <span class="muted">{{ it.unit }}</span>
+      {% if it.number.show %}<span class="p">{{ it.number.median }}</span>{% if it.number.confidence == 'low' %} <span class="tag">{{ t('low_confidence') }}</span>{% endif %}{% endif %}</li>
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+
+<section>
+  <h2>{{ t('price_level_title') }}</h2>
+  <p class="muted">{{ t('price_level_intro', min_items=min_items) }}</p>
+  <table class="areas">
+    <thead><tr><th>{{ t('area') }}</th><th class="num">{{ t('vs_prev_28d') }}</th><th class="num">{{ t('vs_year_ago') }}</th></tr></thead>
+    <tbody>
+    {% for r in level %}
+    <tr{% if r.national %} class="strong"{% endif %}><td>{{ r.area }}</td>
+      <td class="num">{% if r.prev_28d.change %}{{ r.prev_28d.change }} <span class="muted">({{ t('n_items', n=r.prev_28d.n_items) }})</span>{% else %}<span class="muted">–</span>{% endif %}</td>
+      <td class="num">{% if r.year_ago.change %}{{ r.year_ago.change }} <span class="muted">({{ t('n_items', n=r.year_ago.n_items) }})</span>{% else %}<span class="muted">–</span>{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

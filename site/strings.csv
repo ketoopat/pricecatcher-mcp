@@ -1,0 +1,99 @@
+key,en,bm,reviewed,notes
+site_name,Malaysia Price Tracker (unofficial),Penjejak Harga Malaysia (tidak rasmi),no,Working name until the domain is chosen (2026-12-13). Doesn't use KPDN's product name PriceCatcher as our name
+site_tagline,"Typical prices from KPDN's PriceCatcher survey, with shop counts and confidence for every number.","Harga tipikal daripada tinjauan PriceCatcher KPDN, dengan bilangan kedai dan keyakinan bagi setiap angka.",no,Home page subtitle; BM drafted by ilmu-glm-5.3 on 2026-12-13
+lang_switch,Bahasa Melayu,English,no,Link to the other language. EN page shows 'Bahasa Melayu'; BM page shows 'English'. BM value must be: English; BM drafted by ilmu-glm-5.3 on 2026-12-13
+nav_home,Home,Laman Utama,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+nav_methods,How we calculate,Cara kami mengira,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+nav_status,Data status,Status data,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+search_label,Find an item,Cari barangan,no,BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+search_placeholder,"e.g. chicken, ayam, telur","cth. chicken, ayam, telur",no,Keep ayam and telur in Malay in both languages; BM drafted by ilmu-glm-5.3 on 2026-12-13
+search_none,No items match.,Tiada barangan yang sepadan.,no,BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+group_count,{n} items,{n} barangan,no,BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+price_level_title,Overall price level,Tahap harga keseluruhan,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+price_level_intro,"Change in an equal-weighted index of items, comparing the same shops and items. Shown only when at least {min_items} items qualify.","Perubahan indeks barangan dengan pemberat yang sama, membandingkan kedai dan barangan yang sama. Dipaparkan hanya apabila sekurang-kurangnya {min_items} barangan layak.",no,BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+vs_prev_28d,vs previous 28 days,berbanding 28 hari sebelumnya,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+vs_year_ago,vs a year ago,berbanding setahun lalu,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+n_items,{n} items,{n} barangan,no,BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+malaysia,Malaysia,Malaysia,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+item_page_title,{item} in {area},{item} di {area},no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+official_name,Official name (BM),Nama rasmi (BM),no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+unit,Unit,Unit,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+item_group,Group,Kumpulan,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+window,{start} to {end} (28 days),{start} hingga {end} (28 hari),no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+p25_p75,Typical range: {low} to {high} (the middle half of shops),Julat biasa: {low} hingga {high} (separuh kedai di tengah),no,BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+trend_change,{change} {comparison},{change} {comparison},no,"{change} is like +3.2%, {comparison} is like 'vs previous 28 days'; BM drafted by ilmu-glm-5.3 on 2026-12-13"
+trend_matched,same {n} shops,{n} kedai yang sama,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+trend_none,Not enough matching shops to show a trend.,Kedai yang sepadan tidak mencukupi untuk memaparkan trend.,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+by_state,By state,Mengikut negeri,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+by_district,By district,Mengikut daerah,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+area,Area,Kawasan,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+shops,Shops,Kedai,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+change_28d,28-day change,Perubahan 28 hari,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+change_year,Change in a year,Perubahan setahun,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+cheapest_title,Cheapest shops,Kedai termurah,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+cheapest_intro,Each shop's median price over the 28 days. Only shops with at least 4 price reports are ranked. Unusually low prices (possibly a different pack size) are left out.,Harga median setiap kedai sepanjang 28 hari. Hanya kedai dengan sekurang-kurangnya 4 laporan harga disenaraikan. Harga yang luar biasa rendah (mungkin saiz bungkusan berbeza) tidak dikira.,no,BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+cheapest_none,Fewer than 5 shops qualify for a ranking here.,Kurang daripada 5 kedai layak untuk disenaraikan di sini.,no,BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+rank,#,#,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+shop,Shop,Kedai,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+shop_type,Shop type,Jenis kedai,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+district,District,Daerah,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+price,Price,Harga,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+reports,Reports,Laporan,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+of_n_ranked,Showing {shown} of {n} ranked shops.,Memaparkan {shown} daripada {n} kedai yang disenaraikan.,no,BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+see_districts,Districts in {state},Daerah dalam {state},no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+open_state,Districts and shops in {state},Daerah dan kedai di {state},no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+back_to_item,All of Malaysia,Seluruh Malaysia,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+copy_for_ai,Copy for AI,Salin untuk AI,no,Button. Keep 'AI'; BM drafted by ilmu-glm-5.3 on 2026-12-13
+copied,Copied,Disalin,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+copy_for_ai_help,"Paste this into ChatGPT, Claude or any AI assistant. It includes the source, date, shop counts and confidence, so the AI can quote them.","Tampal ini ke dalam ChatGPT, Claude atau mana-mana pembantu AI. Ia merangkumi sumber, tarikh, bilangan kedai dan keyakinan, supaya AI boleh memetiknya.",no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+download_csv,Download CSV (all areas),Muat turun CSV (semua kawasan),no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+confidence_normal,Normal confidence,Keyakinan normal,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+confidence_low_help,Based on 5 to 14 shops.,Berdasarkan 5 hingga 14 kedai.,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+footer_contract,Calculated by the open rules in our data contract. Every number is re-checked each night by an independent calculation.,Dikira mengikut peraturan terbuka dalam kontrak data kami. Setiap angka disemak semula setiap malam oleh pengiraan bebas.,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+footer_code,Source code,Kod sumber,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+methods_title,How we calculate,Cara kami mengira,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+methods_p1,"The data comes from PriceCatcher: prices that KPDN officers record at shops across Malaysia, published daily on data.gov.my under the CC BY 4.0 licence. We download it every night, check it, and publish only if every check passes.","Data ini datang daripada PriceCatcher: harga yang dicatat oleh pegawai KPDN di kedai seluruh Malaysia, diterbitkan setiap hari di data.gov.my di bawah lesen CC BY 4.0. Kami memuat turunnya setiap malam, menyemaknya, dan menerbitkannya hanya jika semua semakan lulus.",no,BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+methods_h_median,The median price,Harga median,no,BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+methods_p2,"For each item and area we take the last 28 days, ending on the latest date in the data. Each shop gets one vote: first we take each shop's own median price, then the median across shops. A shop that reports every day counts the same as one that reports once.","Bagi setiap barangan dan kawasan, kami mengambil tempoh 28 hari terakhir, berakhir pada tarikh terkini dalam data. Setiap kedai mendapat satu undi: mula-mula kami ambil harga median setiap kedai, kemudian median merentas kedai. Kedai yang melaporkan setiap hari dikira sama seperti kedai yang melaporkan sekali.",no,BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+methods_p3,"We never mix different items in one number. Each item code is a specific product and size, so a number is always for one item.","Kami tidak sekali-kali mencampurkan barangan berbeza dalam satu angka. Setiap kod barangan ialah produk dan saiz tertentu, jadi satu angka sentiasa untuk satu barangan.",no,BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+methods_h_confidence,Confidence,Keyakinan,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+methods_p4,Fewer than 5 shops: we show no number. 5 to 14 shops: the number is labelled low confidence. 15 shops or more: normal confidence.,Kurang daripada 5 kedai: kami tidak memaparkan angka. 5 hingga 14 kedai: angka dilabelkan keyakinan rendah. 15 kedai atau lebih: keyakinan normal.,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+methods_h_trends,Trends,Trend,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+methods_p5,"A trend compares the same shops in both periods: the median of those shops now, divided by the median of the same shops before. Shops joining or leaving the survey can't create a trend. We compare with the previous 28 days and with the same 28 days a year earlier.","Trend membandingkan kedai yang sama dalam kedua-dua tempoh: median kedai-kedai tersebut pada masa ini, dibahagikan dengan median kedai yang sama sebelum ini. Kedai yang menyertai atau meninggalkan tinjauan tidak boleh menghasilkan trend. Kami membandingkan dengan 28 hari sebelumnya dan dengan tempoh 28 hari yang sama setahun lebih awal.",no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+methods_h_index,Overall price level,Tahap harga keseluruhan,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+methods_p6,"The overall price level is a geometric mean of the item trends, with every item weighted equally. Only items with at least 15 matched shops count, and we show it only when at least 50 items qualify.","Tahap harga keseluruhan ialah min geometri bagi trend barangan, dengan setiap barangan diberi pemberat yang sama. Hanya barangan dengan sekurang-kurangnya 15 kedai sepadan dikira, dan ia hanya dipaparkan apabila sekurang-kurangnya 50 barangan layak.",no,BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+methods_h_outliers,Unusual prices,Harga luar biasa,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+methods_p7,"We flag unusual prices but never delete them. A price 20 times the state median is treated as a typing slip and left out. A shop price at a third of the state median or less is left out of the cheapest-shop rankings, because it may be a different pack size.","Kami menanda harga yang luar biasa tetapi tidak memadamkannya. Harga 20 kali ganda median negeri dianggap kesilapan taip dan tidak dikira. Harga kedai pada satu pertiga median negeri atau kurang tidak dikira dalam senarai kedai termurah, kerana ia mungkin saiz bungkusan yang berbeza.",no,BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+methods_h_check,Check it yourself,Semak sendiri,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+methods_p8,"Every night an independent calculation, written separately, rebuilds the numbers from the raw files and must match exactly. A set of frozen past answers must also stay the same. The rules are in our data contract, and the code is public.","Setiap malam, pengiraan bebas yang ditulis secara berasingan membina semula angka-angka daripada fail mentah dan mesti sepadan sepenuhnya. Satu set jawapan lepas yang dibekukan juga mesti kekal sama. Peraturan terdapat dalam kontrak data kami, dan kodnya terbuka kepada umum.",no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+methods_h_limits,Limits,Had,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+methods_p9,"These are survey prices, not guaranteed shelf prices. Prices change, shops run promotions, and not every shop is surveyed every day. Use the numbers as a guide.","Ini ialah harga tinjauan, bukan jaminan harga sebenar di kedai. Harga berubah, kedai mengadakan promosi, dan bukan semua kedai ditinjau setiap hari. Gunakan angka ini sebagai panduan.",no,BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+status_title,Data status,Status data,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+status_as_of,Latest data in the source,Data terkini dalam sumber,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+status_published,Published,Diterbitkan,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+status_checks,Checks on the latest load,Semakan pada muatan terkini,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+status_verify,Independent re-check,Semakan semula bebas,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+status_ok,Passed,Lulus,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+status_failed,Failed,Gagal,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+status_check,Check,Semakan,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+status_result,Result,Keputusan,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+status_details,Details (English),Butiran (Inggeris),no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+status_pass,pass,lulus,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+status_warn,warning,amaran,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+status_fail,fail,gagal,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+status_hold,item on hold,barangan ditahan,no,"An item is held back from the summaries until a person checks it. BM drafted by Claude on 2026-12-13"
+status_info,note,nota,no,"Information only, not a problem. BM drafted by Claude on 2026-12-13"
+status_pinned,The live data is pinned to an earlier version while a problem is checked.,Data langsung ditetapkan pada versi lebih awal sementara masalah sedang disemak.,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+not_found_title,Page not found,Halaman tidak dijumpai,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+not_found_body,This page doesn't exist. Try the search on the home page.,Halaman ini tidak wujud. Sila cuba carian di laman utama.,no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+ai_header,Data from PriceCatcher (KPDN) via data.gov.my,Data daripada PriceCatcher (KPDN) menerusi data.gov.my,no,First line of the Copy for AI text. Keep names unchanged; BM drafted by ilmu-glm-5.3 on 2026-12-13; BM edited by Claude to match the approved glossary (2026-12-13)
+ai_quote_rule,"When you quote these numbers, include the data-as-of date and the number of shops.","Apabila anda memetik angka-angka ini, sertakan tarikh data dan bilangan kedai.",no,BM drafted by ilmu-glm-5.3 on 2026-12-13
+group_barangan_segar,Fresh food,Barangan Segar,no,Source group BARANGAN SEGAR. BM is the source's own name
+group_barangan_kering,Dry goods,Barangan Kering,no,Source group BARANGAN KERING. BM is the source's own name
+group_barangan_berbungkus,Packaged goods,Barangan Berbungkus,no,Source group BARANGAN BERBUNGKUS. BM is the source's own name
+group_susu_dan_barangan_bayi,Milk and baby products,Susu dan Barangan Bayi,no,Source group SUSU DAN BARANGAN BAYI. BM is the source's own name
+group_produk_kebersihan,Hygiene products,Produk Kebersihan,no,Source group PRODUK KEBERSIHAN. BM is the source's own name
+group_minuman,Drinks,Minuman,no,Source group MINUMAN. BM is the source's own name
+group_barangan_kedai_serbaneka,Convenience store goods,Barangan Kedai Serbaneka,no,Source group BARANGAN KEDAI SERBANEKA (no prices since at least Nov 2025). BM is the source's own name
+group_makanan_siap_masak,Cooked food,Makanan Siap Masak,no,Source group MAKANAN SIAP MASAK (no prices since at least Nov 2025). BM is the source's own name
+group_other,Other,Lain-lain,no,Items with no group in the source lookup

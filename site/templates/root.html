@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malaysia Price Tracker (unofficial) · Penjejak Harga Malaysia (tidak rasmi)</title>
+<link rel="alternate" hreflang="en" href="{{ base_url }}/en/">
+<link rel="alternate" hreflang="ms" href="{{ base_url }}/ms/">
+<script>
+  // The visitor's saved choice first, then the browser's language. Never translated live.
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  var lang = saved || ((navigator.language || "").toLowerCase().indexOf("ms") === 0 ? "ms" : "en");
+  location.replace("/" + (lang === "ms" ? "ms" : "en") + "/");
+</script>
+</head>
+<body>
+<p><a href="/en/">English</a> · <a href="/ms/">Bahasa Melayu</a></p>
+</body>
+</html>

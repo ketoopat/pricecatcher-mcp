@@ -1,7 +1,9 @@
-"""Draft BM for glossary/terms.csv with ILMU. Drafts only: a person reviews every line.
+"""Draft BM for glossary/terms.csv (or the website's site/strings.csv) with ILMU.
+Drafts only: a person reviews every line.
 
-  uv run python scripts/translate_terms.py            # fill empty BM cells
-  uv run python scripts/translate_terms.py --all      # redraft every BM cell (unreviewed rows only)
+  uv run python scripts/translate_terms.py                          # fill empty BM cells
+  uv run python scripts/translate_terms.py --all                    # redraft every unreviewed BM cell
+  uv run python scripts/translate_terms.py --file site/strings.csv  # the website's interface text
 
 Reads ILMU_API_KEY from .env (never printed, never committed). Sends all phrases in one
 request. Rejects a draft that drops or changes a placeholder ({n_shops}) or a protected name.
@@ -23,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TERMS = ROOT / "glossary" / "terms.csv"
 FIELDS = ["key", "en", "bm", "reviewed", "notes"]
 API = "https://api.ilmu.ai/v1/chat/completions"
-PROTECTED = ["PriceCatcher", "KPDN", "data.gov.my", "CC BY 4.0", "RM"]
+PROTECTED = ["PriceCatcher", "KPDN", "data.gov.my", "CC BY 4.0", "RM", "AI", "CSV", "ChatGPT", "Claude"]
 
 SYSTEM = """You translate interface text for a public Malaysian website that shows retail prices \
 from PriceCatcher (KPDN), published on data.gov.my.
@@ -31,12 +33,14 @@ from PriceCatcher (KPDN), published on data.gov.my.
 Translate from English into Bahasa Melayu as written on Malaysian government websites, such as \
 data.gov.my, www.kwsp.gov.my and www.bnm.gov.my/bm: formal, clear, standard Malaysian Malay with \
 Dewan Bahasa dan Pustaka spelling. Use Malaysian words, never Indonesian ones. Keep each \
-translation as short as the English: these are labels and short notices.
+translation about as short as the English: most are labels and short notices; a few are \
+paragraphs for a page explaining the method.
 
 Rules:
 - Keep every placeholder in curly braces exactly as it is, e.g. {n_shops}, {state}, {date}, {code}.
 - Keep these names unchanged: PriceCatcher, KPDN, data.gov.my, CC BY 4.0, RM.
-- Use the notes only as context; don't translate them.
+- Use the notes only as context; don't translate them. Follow any instruction in a note about
+  what the BM value must be or which words to keep.
 
 Answer with JSON only: an object mapping each key to its Malay translation."""
 
@@ -71,9 +75,11 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true", help="redraft every unreviewed row, not only empty ones")
     ap.add_argument("--model", default="ilmu-v3.1")
+    ap.add_argument("--file", type=Path, default=TERMS, help="CSV with key,en,bm,reviewed,notes")
     args = ap.parse_args()
+    terms = args.file if args.file.is_absolute() else ROOT / args.file
 
-    with TERMS.open(newline="") as f:
+    with terms.open(newline="") as f:
         rows = list(csv.DictReader(f))
     todo = [r for r in rows if r["reviewed"].strip().lower() != "yes" and (args.all or not r["bm"].strip())]
     if not todo:
@@ -107,7 +113,7 @@ def main() -> int:
         ok += 1
         print(f"OK     {r['key']:<24} {r['en']!r}\n       {'':<24} {bm!r}")
 
-    with TERMS.open("w", newline="") as f:
+    with terms.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)

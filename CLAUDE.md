@@ -17,6 +17,7 @@ It's also portfolio work: Aiman is a data engineer aiming for a higher level of 
 - `src/pricecatcher/clean.py`: Phase 3 clean tables. Run: `uv run pricecatcher-clean` (writes `data/clean/` from the accepted data only).
 - `src/pricecatcher/summaries.py`: Phase 4 summaries. Run: `uv run pricecatcher-summarise` (writes `data/summary/`). `uv run pricecatcher-verify` checks them against `checks/recompute.sql` (independent SQL on the raw files) and `checks/golden.csv` (frozen past answers).
 - `src/pricecatcher/publish.py`: Phase 5 publish. `uv run pricecatcher-publish` writes `data/publish/v/<date>/` and moves `latest.json` only if every gate passes (including no uncommitted pipeline code). `--status`, `--rollback --reason`, `--release`.
+- `src/pricecatcher/site.py`: Phase 6 website. `uv run pricecatcher-site` builds `data/site/` from the live published folder; `--serve` previews it on localhost. Interface text: `site/strings.csv`; templates: `site/templates/`; site address: `site/config.json`.
 - `glossary/`: shared BM ↔ EN glossary (items, shop types, terms). `uv run pricecatcher-glossary-sync` adds new rows. English item names are Aiman's (ILMU + hand review).
 - `config/`: hand-edited holiday corrections and item-hold releases (see `config/README.md`).
 - `src/pricecatcher/ingest.py`: Phase 1 ingest. Run: `uv run pricecatcher-ingest` (writes to `data/raw/`, gitignored). Tests: `uv run pytest`.
@@ -50,4 +51,4 @@ It's also portfolio work: Aiman is a data engineer aiming for a higher level of 
 - **Language:** EN | BM website, translated at build time with Aiman's ILMU model and reviewed by hand. One shared glossary (Kedai Runcit = Sundry shop). No separate BM version of the MCP.
 
 ## Next step
-Phase 5 stop point passed 2026-12-12: the pipeline (Phases 0–5) is done and publishes nightly to `data/publish/`. Next: Phase 6: Website. It needs Cloudflare (account, maybe a domain): ask Aiman before creating anything or anything that costs money.
+Phase 5 stop point passed 2026-12-12: the pipeline (Phases 0–5) is done and publishes nightly to `data/publish/`. Phase 6 (website) started 2026-12-13: the local build works (price check, trends, cheapest shops, Methods, Status, EN | BM, Copy for AI, CSV). Waiting on Aiman: review of the BM interface text, and a decision on contract v1.3 (shop types, latest shop price, basket). Going online needs Cloudflare and a domain: ask Aiman before creating anything or anything that costs money.

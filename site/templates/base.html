@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="{{ html_lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title == t('site_name') %}{{ title }}{% else %}{{ title }} · {{ t('site_name') }}{% endif %}</title>
+<meta name="description" content="{{ t('site_tagline') }}">
+<link rel="canonical" href="{{ base_url }}{{ path }}">
+<link rel="alternate" hreflang="{{ html_lang }}" href="{{ base_url }}{{ path }}">
+<link rel="alternate" hreflang="{{ 'en' if other_lang == 'en' else 'ms' }}" href="{{ base_url }}{{ other_path }}">
+<link rel="stylesheet" href="/static/site.css">
+<script src="/static/site.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/{{ lang }}/">{{ t('site_name') }}</a>
+    <nav>
+      <a href="/{{ lang }}/methods/">{{ t('nav_methods') }}</a>
+      <a href="/{{ lang }}/status/">{{ t('nav_status') }}</a>
+      <a class="lang" href="{{ other_path }}" hreflang="{{ other_lang }}" data-lang="{{ other_lang }}">{{ t('lang_switch') }}</a>
+    </nav>
+  </div>
+</header>
+<div class="asof"><div class="wrap">{{ t('data_as_of', date=as_of) }}{% if pinned %} · <strong>{{ t('status_pinned') }}</strong>{% endif %}</div></div>
+<main class="wrap">
+{% block main %}{% endblock %}
+</main>
+<footer class="wrap foot">
+  <p>{{ t('survey_prices') }}</p>
+  <p>{{ t('source_credit') }} · {{ t('not_affiliated') }}</p>
+  <p>{{ t('footer_contract') }} <a href="/{{ lang }}/methods/">{{ t('nav_methods') }}</a> · <a href="{{ repo_url }}">{{ t('footer_code') }}</a></p>
+</footer>
+</body>
+</html>

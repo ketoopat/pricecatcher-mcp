@@ -284,6 +284,16 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 
 **Noted for the build:** round for display only, and show a tiny negative change that rounds to zero as `0.0%`, not `-0.0%` (seen: Johor's index, Phase 4 stop point).
 
+**Build decisions (2026-12-13):**
+- **One built page per item per state, plus one for all of Malaysia, in each language.** Each district is a section of its state page (`/en/items/1-whole-dressed-chicken-standard/perak/#hulu-perak`). A page per district would be about 47,000 pages, over the roughly 20,000-file limit of free static hosting; this way it's about 9,500 files. A state page is made only when the state has a number (under 5 shops in a state means under 5 in each district too).
+- **Plain HTML built ahead of time** with Python + Jinja2 (`src/pricecatcher/site.py`, `site/templates/`). AI tools that fetch a link read the page without running code. The only JavaScript: language memory, the item search and the copy button.
+- **URLs:** `/en/items/<code>-<english-name>/` and `/ms/barangan/<code>-<nama-bm>/`, state slug after that. One CSV per item with every area: `/data/items/<code>.csv`.
+- **Reads only the live published folder** (`latest.json`) and calculates nothing new. Anything new to calculate goes into the summaries and the contract first.
+- **Interface text** in `site/strings.csv` (key, en, bm, reviewed, notes), drafted by ilmu-glm-5.3 with `scripts/translate_terms.py --file site/strings.csv`, checked against the approved glossary. The build stops if a key lacks EN or BM or a `{placeholder}` changed (tested in CI).
+- **Working name** "Malaysia Price Tracker (unofficial)" / "Penjejak Harga Malaysia (tidak rasmi)" until Aiman picks the domain. It avoids KPDN's product name. The site address lives in one place: `site/config.json`.
+- **Nightly:** `ops/daily.sh` rebuilds `data/site/` after publishing. Not uploaded anywhere yet.
+- **Needs contract v1.3 first** (proposal: `docs/contract-v1.3-proposal.md`): prices by shop type, each shop's latest price, basket cost.
+
 ## Phase 7: Remote MCP (Route 1)
 
 **Tools.** All read-only, and all reading only the published summary files:
