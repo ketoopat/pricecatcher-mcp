@@ -35,13 +35,27 @@ class Mismatch(Exception):
     pass
 
 
+HEADERS = {"content-type": "application/json", "accept": "application/json, text/event-stream",
+           "user-agent": "pricecatcher-mcp-check"}  # Cloudflare refuses Python's default user agent
+_sessions: dict[str, str | None] = {}
+
+
+def session(url: str) -> str | None:
+    """Connect once, like a real client: the server's rate limits count per session ID."""
+    if url not in _sessions:
+        body = json.dumps({"jsonrpc": "2.0", "id": 0, "method": "initialize",
+                           "params": {"protocolVersion": "2025-06-18", "capabilities": {},
+                                      "clientInfo": {"name": "pricecatcher-mcp-check", "version": "1"}}}).encode()
+        with urllib.request.urlopen(urllib.request.Request(url, body, HEADERS), timeout=60) as r:
+            _sessions[url] = r.headers.get("mcp-session-id")
+    return _sessions[url]
+
+
 def call(url: str, tool: str, args: dict) -> tuple[bool, object]:
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
                        "params": {"name": tool, "arguments": args}}).encode()
-    req = urllib.request.Request(url, body, {"content-type": "application/json",
-                                             "accept": "application/json, text/event-stream",
-                                             # Cloudflare refuses Python's default user agent
-                                             "user-agent": "pricecatcher-mcp-check"})
+    sid = session(url)
+    req = urllib.request.Request(url, body, HEADERS | ({"mcp-session-id": sid} if sid else {}))
     with urllib.request.urlopen(req, timeout=60) as r:
         d = json.load(r)
     if "error" in d:

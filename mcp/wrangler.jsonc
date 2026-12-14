@@ -1,11 +1,17 @@
 // The remote MCP server (Phase 7). Read-only: it serves 8 fixed tools from the data files the
-// nightly site build uploads to the website (/mcp/). No secrets, no storage of its own.
+// nightly site build uploads to the website (/mcp/). One secret, SESSION_KEY, signs session IDs for the rate limits (`wrangler secret put SESSION_KEY`).
 {
   "name": "harga-terbuka-mcp",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "rules": [{ "type": "Text", "globs": ["**/*.sql"], "fallthrough": true }],
+  // Rate limits (src/limits.ts): counted per Cloudflare location, approximate. Period must be 10 or 60 s.
+  "ratelimits": [
+    { "name": "SESSION_LIMIT", "namespace_id": "4101", "simple": { "limit": 60, "period": 60 } },
+    { "name": "IP_LIMIT", "namespace_id": "4102", "simple": { "limit": 60, "period": 60 } },
+    { "name": "ALL_LIMIT", "namespace_id": "4103", "simple": { "limit": 600, "period": 60 } }
+  ],
   "vars": {
     "DATA_BASE": "https://harga-terbuka.pages.dev/mcp",
     "SOURCE_FILES": "https://storage.data.gov.my/pricecatcher/"
