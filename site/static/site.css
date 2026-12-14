@@ -175,6 +175,11 @@ ol.shops li { grid-template-columns: 32px 1fr auto 48px; }
 .shopitems li { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .shopitems .typ { grid-column: 1 / -1; }
 .cardtitle { font-size: var(--fs-lg); margin: 0; }
+.basket { border: 1px solid var(--line); border-radius: 16px; padding: 16px 24px; margin: 24px 0 0; }
+.basket h3 { margin: 0 0 8px; }
+.basket p { margin: 8px 0 0; }
+.basket .total { font-size: var(--fs-lg); font-weight: 700; }
+.types { max-width: 480px; }
 .fixedbox { margin-top: 48px; }
 .fixedlist { list-style: none; padding: 0; margin: 8px 0; }
 .fixedlist li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); }
@@ -196,6 +201,7 @@ ol.shops li { grid-template-columns: 32px 1fr auto 48px; }
 .area-loading #home-sections .p * { visibility: hidden; }
 .area-loading .items.cards .p { width: 96px; }
 .area-loading #area-open { visibility: hidden; }
+.area-loading #basket { visibility: hidden; }
 
 .prose { max-width: 640px; }
 .prose h2 { margin-top: 48px; }

@@ -289,6 +289,41 @@ def test_ranking_ties_are_broken_by_shop_code(world):
     assert [r["premise_code"] for r in world.rows("shop_rankings", "level = 'state' ORDER BY rank")] == [1, 2, 3, 4, 5]
 
 
+# ---------- contract v1.3: prices by shop type (B7a) and latest shop price (B7) ----------
+
+def test_prices_by_shop_type_national_and_state_only(world):
+    shops = {**shops_in("Selangor", "Petaling", range(1, 6)), **shops_in("Johor", "Muar", range(6, 11)),
+             **shops_in("Selangor", "Klang", range(11, 14))}
+    world.types = {c: "Pasar Basah" for c in range(11, 14)}  # 3 wet markets; the rest are sundry shops
+    rows = [(day(0), s, 1, 10.0 + s) for s in range(1, 11)] + [(day(0), s, 1, 20.0) for s in range(11, 14)]
+    world.write(rows, shops)
+    world.build()
+    got = {(r["level"], r["state"], r["shop_type"]): r for r in world.rows("item_prices_by_type")}
+    assert set(got) == {("national", None, "Kedai Runcit"), ("national", None, "Pasar Basah"),
+                        ("state", "Selangor", "Kedai Runcit"), ("state", "Selangor", "Pasar Basah"),
+                        ("state", "Johor", "Kedai Runcit")}  # never by district
+    nat = got[("national", None, "Kedai Runcit")]
+    assert nat["n_shops"] == 10 and nat["median_price"] == 15.5 and nat["confidence"] == "low"
+    wet = got[("national", None, "Pasar Basah")]
+    assert wet["n_shops"] == 3 and wet["median_price"] is None and wet["confidence"] == "none"  # under 5: no number
+
+
+def test_latest_price_is_the_newest_report_and_the_rank_stays_on_the_28_day_price(world):
+    rows = []
+    for s in range(1, 6):
+        rows += [(day(i), s, 1, 10.0 + s) for i in (3, 6, 9, 12)]
+    rows += [(day(0), 5, 1, 9.0)]          # shop 5: dearest over 28 days, cheapest today
+    rows += [(day(1), 1, 1, 500.0)]         # shop 1: a decimal slip on its newest day is left out
+    world.write(rows, shops_in())
+    world.build()
+    ranked = world.rows("shop_rankings", "level = 'state' ORDER BY rank")
+    assert [r["premise_code"] for r in ranked] == [1, 2, 3, 4, 5]   # one cheap day doesn't move shop 5 up
+    last = {r["premise_code"]: (r["latest_price"], r["latest_date"]) for r in ranked}
+    assert last[5] == (9.0, day(0))
+    assert last[1] == (11.0, day(3))         # not the slip on day(1)
+    assert ranked[4]["shop_price"] == 15.0   # the 28-day shop price is unchanged
+
+
 # ---------- guards ----------
 
 def test_refuses_clean_tables_from_another_accepted_run(world):
@@ -334,6 +369,19 @@ def test_independent_recomputation_catches_a_wrong_number(world):
     assert r["recompute"]["item_prices"]["differences"] == 1
 
 
+@pytest.mark.parametrize("table, change", [
+    ("item_prices_by_type", "median_price + if(level = 'state' AND item_code = 1, 0.01, 0) AS median_price"),
+    ("shop_rankings", "latest_price + if(premise_code = 1 AND item_code = 1, 0.01, 0) AS latest_price"),
+])
+def test_independent_recomputation_catches_a_wrong_v13_number(world, table, change):
+    messy_world(world)
+    p = world.out / f"{table}.parquet"
+    duckdb.sql(f"COPY (SELECT * REPLACE ({change}) FROM '{p}') TO '{p}.new' (FORMAT parquet)")
+    Path(f"{p}.new").replace(p)
+    r = world.verify()
+    assert not r["ok"] and r["recompute"][table]["differences"] >= 1
+
+
 def test_golden_answers_catch_a_changed_past_number(world):
     messy_world(world)
     picks = world.root / "picks.csv"
@@ -353,6 +401,32 @@ def test_golden_answers_catch_a_changed_past_number(world):
         w.writerows(rows)
     g = world.verify(golden)["golden"]
     assert g["differences"] == 1 and g["samples"][0]["problem"] == "frozen answer changed"
+
+
+def test_golden_answers_can_be_added_but_never_changed(world):
+    messy_world(world)
+    golden = world.root / "golden.csv"
+    first = world.root / "first.csv"
+    first.write_text("as_of,table,comparison,level,state,district,item_code,note\n"
+                     "2026-12-11,item_prices,,state,Selangor,,1,x\n")
+    assert verify.freeze(world.clean, world.quality, golden, first) == 0
+    before = golden.read_text().splitlines()[1]
+    more = world.root / "more.csv"
+    more.write_text("as_of,table,comparison,level,state,district,item_code,shop_type,premise_code,note\n"
+                    "2026-12-11,item_prices_by_type,,national,,,1,Kedai Runcit,,a\n"
+                    "2026-12-11,shop_rankings,,state,Selangor,,1,,1,b\n")
+    assert verify.freeze(world.clean, world.quality, golden, more, add=True) == 0
+    rows = list(csv.DictReader(golden.open()))
+    assert len(rows) == 3 and rows[2]["latest_date"] and rows[2]["latest_price"]
+    assert golden.read_text().splitlines()[1].startswith(before)          # the old row kept its answers
+    assert verify.freeze(world.clean, world.quality, golden, more, add=True) == 1   # a pick frozen twice: refused
+    assert world.verify(golden)["golden"]["differences"] == 0
+    rows[2]["latest_price"] = "1.0"
+    with golden.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=verify.GOLDEN_FIELDS)
+        w.writeheader()
+        w.writerows(rows)
+    assert world.verify(golden)["golden"]["differences"] == 1
 
 
 def test_whole_chain_from_source_to_verified_summaries(src, gloss):  # noqa: F811

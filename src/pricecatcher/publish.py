@@ -42,7 +42,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 KEEP = 30
-SUMMARY_TABLES = ("item_prices", "item_trends", "price_index", "price_index_items", "shop_rankings")
+SUMMARY_TABLES = ("item_prices", "item_trends", "price_index", "price_index_items", "item_prices_by_type",
+                  "shop_rankings")
 # Code that decides the numbers. Uncommitted changes here mean the git commit in the
 # manifest wouldn't describe the code that made them, so publishing is refused.
 CODE_PATHS = ("src", "checks", "pyproject.toml", "uv.lock")

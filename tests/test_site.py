@@ -527,7 +527,7 @@ def test_shop_file_holds_each_shops_own_published_price(built):
     x = d["shops"]["99"]
     assert x["n"] == "<script>alert(1)</script>KEDAI X"  # data, escaped where it's shown (textContent)
     assert x["tb"] == "Pasar Basah" and x["te"] == "Wet Market" and x["d"] == "Kinta"
-    assert x["i"] == {"1": [6.99, 4]}
+    assert x["i"] == {"1": [6.99, 4, None, None]}  # a folder from before v1.3: no latest price
     assert set(d["shops"]) == {"99", "10", "11", "12", "13", "14"}
 
 
@@ -656,3 +656,63 @@ def test_national_page_explains_shops_are_ranked_by_state_not_too_few(built):
     assert "Shops are ranked within each state and district" in main and 'href="#areas"' in main
     assert "Fewer than 5 shops" not in main
     assert "Pilih negeri" in page(built, "/ms/barangan/1-ayam-bersih-standard/")
+
+
+# ---------- contract v1.3: shop types, latest shop price, basket ----------
+
+@pytest.fixture
+def built_v13(published, tmp_path) -> Path:
+    """The same folder as published after v1.3: a shop-type table and latest prices in the ranking."""
+    v = published / "v" / "2026-12-13"
+    con = duckdb.connect()
+    table(con, v / "item_prices_by_type.parquet",
+          "as_of DATE, window_start DATE, window_end DATE, level VARCHAR, state VARCHAR, district VARCHAR, "
+          "shop_type VARCHAR, item_code BIGINT, n_shops BIGINT, n_reports BIGINT, median_price DOUBLE, p25 DOUBLE, "
+          "p75 DOUBLE, confidence VARCHAR",
+          [(AS_OF, W0, W1, "national", None, None, "Kedai Runcit", 1, 15, 60, 8.5, 8.0, 9.0, "normal"),
+           (AS_OF, W0, W1, "national", None, None, "Pasar Basah", 1, 6, 24, 10.0, 9.5, 10.5, "low"),
+           (AS_OF, W0, W1, "national", None, None, "Hypermarket", 1, 3, 12, None, None, None, "none"),
+           (AS_OF, W0, W1, "state", "Perak", None, "Kedai Runcit", 1, 5, 20, 8.6, 8.1, 9.1, "low")])
+    table(con, v / "shop_rankings.parquet",
+          "as_of DATE, level VARCHAR, state VARCHAR, district VARCHAR, item_code BIGINT, premise_code BIGINT, "
+          "shop_price DOUBLE, n_reports BIGINT, rank BIGINT, n_ranked BIGINT, latest_price DOUBLE, latest_date DATE",
+          [(AS_OF, "state", "Perak", None, 1, 99, 6.99, 4, 1, 12, 6.49, date(2026, 12, 12))] +
+          [(AS_OF, "state", "Perak", None, 1, 10 + i, 7.0 + i, 26, 2 + i, 12, 7.0 + i, AS_OF) for i in range(5)])
+    con.close()
+    out = tmp_path / "site13"
+    site.build(out=out, publish=published, config=CONFIG, config_dir=write_everyday_config(tmp_path / "config13"))
+    return out
+
+
+def test_shop_types_table_on_national_and_state_cards_only_when_there_is_something_to_compare(built_v13):
+    en = page(built_v13, "/en/items/1-whole-dressed-chicken-standard/")
+    card = en[en.index('data-level="national"'): en.index('id="areas"')]
+    rows = re.findall(r"<tr><td>(.*?)</td><td class=\"num\">(.*?)</td><td class=\"num\">(\d+)</td></tr>", card, re.S)
+    assert [(n, text(p), k) for n, p, k in rows] == [("Sundry Shop", "RM8.50", "15"), ("Wet Market", "RM10.00 ⚠", "6"),
+                                                     ("Hypermarket", "too few shops", "3")]  # cheapest first, none last
+    assert "By type of shop" in card and "not a promise for any one shop" in card
+    perak = page(built_v13, "/en/items/1-whole-dressed-chicken-standard/perak/")
+    assert "By type of shop" not in perak  # one type with a number: nothing to compare
+    ms = page(built_v13, "/ms/barangan/1-ayam-bersih-standard/")
+    assert "Mengikut jenis kedai" in ms and "Kedai Runcit" in ms
+    assert "By type of shop: Sundry Shop RM8.50" in en  # Copy for AI
+    csv_text = (built_v13 / "data" / "items" / "1-shop-types.csv").read_text()
+    assert "national,,Kedai Runcit,1" in csv_text and csv_text.startswith('"# Source: PriceCatcher')
+
+
+def test_cheapest_shops_show_the_latest_price_with_its_date_only_when_it_differs(built_v13):
+    perak = text(page(built_v13, "/en/items/1-whole-dressed-chicken-standard/perak/"))
+    assert "4 price reports · latest RM6.49 on 12 Dec RM6.99" in perak
+    assert "26 price reports · latest" not in perak  # latest equals the 28-day price: nothing extra
+    assert "RM6.99, 4 price reports; latest RM6.49 on 12 Dec" in perak  # Copy for AI
+    assert "terkini RM6.49 pada 12 Dis" in text(page(built_v13, "/ms/barangan/1-ayam-bersih-standard/perak/"))
+    d = json.loads((built_v13 / "data" / "shops" / "perak.json").read_text())
+    assert d["shops"]["99"]["i"]["1"] == [6.99, 4, 6.49, "2026-12-12"]
+    assert d["shops"]["10"]["i"]["1"] == [7.0, 26, None, None]
+
+
+def test_basket_text_and_month_names_reach_the_page_script(built_v13):
+    i18n = json.loads(re.search(r'id="i18n">(.*?)</script>', page(built_v13, "/ms/"), re.S).group(1))
+    assert i18n["months"][11] == "Dis" and "{total}" in i18n["basket_total"] and "{items}" in i18n["basket_missing"]
+    home = page(built_v13, "/en/")
+    assert 'id="basket"' in home and ".area-loading #basket" in CSS_NO_COMMENTS

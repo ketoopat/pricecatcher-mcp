@@ -126,7 +126,10 @@ def main() -> int:
     stamp = f"BM drafted by {args.model} on {date.today()}"
     ok = rejected = 0
     for r in todo:
-        bm = (drafts.get(r["key"]) or "").strip()
+        bm = drafts.get(r["key"]) or ""
+        if isinstance(bm, dict):  # sometimes the model answers {"bm": "..."} instead of the text itself
+            bm = bm.get("bm") or bm.get("ms") or bm.get("translation") or ""
+        bm = bm.strip() if isinstance(bm, str) else ""
         issues = ["no translation returned"] if not bm else problems(r["en"], bm)
         if issues:
             rejected += 1

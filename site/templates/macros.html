@@ -40,7 +40,7 @@
 {% for s in r.shops %}
   <li data-type="{{ s.type_key }}"{% if not s.top %} class="extra"{% endif %}>
     <span class="rk">{{ s.rank }}</span>
-    <span class="nm">{{ s.name }}<small>{{ s.type }}{% if show_district %} · {{ s.district }}{% endif %} · {{ t('n_reports', n_reports=s.reports) }}</small></span>
+    <span class="nm">{{ s.name }}<small>{{ s.type }}{% if show_district %} · {{ s.district }}{% endif %} · {{ t('n_reports', n_reports=s.reports) }}{% if s.latest %} · {{ s.latest }}{% endif %}</small></span>
     <span class="pr">{{ s.price }}</span>
     <button type="button" class="star js-only" data-shop="{{ s.code }}" data-state="{{ s.state_slug }}" aria-pressed="false" aria-label="{{ t('add_shop') }}: {{ s.name }}">☆</button>
   </li>
@@ -58,6 +58,17 @@
 <section class="card"{% if b.anchor %} id="{{ b.anchor }}" data-district="{{ b.anchor }}"{% endif %} data-level="{{ b.level }}">
   {% if heading %}<h2 class="cardhead">{{ heading }}</h2>{% endif %}
   {{ answer(b, t) }}
+  {% if b.types %}
+  <h3>{{ t('types_title') }}</h3>
+  <table class="types">
+    <thead><tr><th>{{ t('type_col') }}</th><th class="num">{{ t('typical_price_col') }}</th><th class="num">{{ t('shops') }}</th></tr></thead>
+    <tbody>
+    {% for x in b.types %}<tr><td>{{ x.name }}</td><td class="num">{% if x.show %}{{ x.price }}{% if x.low %} <span class="tag" title="{{ t('confidence_low_help') }}">⚠</span>{% endif %}{% else %}<span class="muted">{{ t('no_number_here') }}</span>{% endif %}</td><td class="num">{{ x.n_shops }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="muted small">{{ t('types_note') }}</p>
+  {% endif %}
   {% if b.share %}
   <p class="share"><a class="btn sharebtn" href="{{ b.share.whatsapp }}" target="_blank" rel="noopener" data-text="{{ b.share.text }}" data-url="{{ b.share.url }}">{{ t('share') }} ↗</a></p>
   {% endif %}

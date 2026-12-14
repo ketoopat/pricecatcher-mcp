@@ -265,6 +265,11 @@
     price.textContent = mine_ ? money(mine_[0]) : T.shop_no_price;
     if (!mine_) price.className = "muted";
     li.appendChild(price);
+    if (mine_ && mine_[2] !== null && mine_[2] !== undefined) {  // latest report, when it differs (contract B7)
+      var dt = mine_[3].split("-");
+      li.appendChild(el("small", "muted typ", fill(T.latest_on, { price: money(mine_[2]),
+        date: Number(dt[2]) + " " + T.months[Number(dt[1]) - 1] })));
+    }
     var typical = ai && ((ai.d[sh.d] && ai.d[sh.d][0] !== null) ? [sh.d, ai.d[sh.d][0]] :
                          (ai.s[0] !== null ? [ar.state, ai.s[0]] : null));
     if (typical) li.appendChild(el("small", "muted typ", fill(T.typical_here, { area: typical[0], price: money(typical[1]) })));
@@ -564,6 +569,52 @@
     renderHearts();
     renderHomeShops();
   });
+  // Cost of my list (contract B7b): one area only, every item must have a number there, never a
+  // mix of areas; confidence is the lowest of its items. Sums published typical prices only.
+  function basketCell(code, level) {
+    var li = byCode[code];
+    if (level === "national") {
+      return li.dataset.price ? { price: Number(li.dataset.price), conf: li.dataset.conf } : null;
+    }
+    var it = areaData && areaData.items[code];
+    var c = it && (level === "district" ? it.d[area.district] : it.s);
+    return c && c[0] !== null ? { price: c[0], conf: c[1] } : null;
+  }
+  function basketFor(codes, level) {
+    var total = 0, low = false, missing = [];
+    codes.forEach(function (code) {
+      var c = basketCell(code, level);
+      if (!c) { missing.push(byCode[code].dataset.name); return; }
+      total += c.price;
+      if (c.conf === "low") low = true;
+    });
+    return { total: total, low: low, missing: missing };
+  }
+  function renderBasket(codes) {
+    var box = document.getElementById("basket");
+    box.textContent = "";
+    box.hidden = codes.length < 2;
+    if (box.hidden) return;
+    var level = !area || !area.stateSlug || !areaData ? "national" : (area.district ? "district" : "state");
+    var where = level === "national" ? T.malaysia : (level === "district" ? area.district : area.state);
+    box.appendChild(el("h3", "", fill(T.basket_title, { area: where })));
+    var b = basketFor(codes, level);
+    if (b.missing.length) {
+      box.appendChild(el("p", "", fill(T.basket_missing, { area: where, items: b.missing.join(", ") })));
+      if (level === "district") {
+        var st = basketFor(codes, "state");
+        if (!st.missing.length) {
+          box.appendChild(el("p", "total", fill(T.basket_in_state, { state: area.state, total: money(st.total) })));
+          if (st.low) box.appendChild(el("p", "small", T.basket_low));
+        }
+      }
+    } else {
+      box.appendChild(el("p", "total", fill(T.basket_total, { total: money(b.total), n: codes.length })));
+      if (b.low) box.appendChild(el("p", "small", T.basket_low));
+    }
+    box.appendChild(el("p", "muted small", T.basket_note));
+  }
+
   function renderList() {
     var box = document.getElementById("mylist"), ul = document.getElementById("mylist-items");
     list = store("mylist") || [];
@@ -592,6 +643,7 @@
     });
     listShown = shown;
     listClear.hidden = !shown;
+    renderBasket(list.filter(function (c) { return byCode[c]; }));
     if (!shown) {  // empty state: what goes here, and one action to start
       var li = el("li", "empty"), btn = el("button", "btn", T.find_item);
       li.appendChild(el("p", "", T.my_list_empty));

@@ -1,6 +1,6 @@
 # Data contract
 
-**Status:** APPROVED v1.2 (signed off by Aiman, 2026-12-12). Any change from here needs a new version and Aiman's approval. Changes are listed at the end.
+**Status:** APPROVED v1.3 (signed off by Aiman, 2026-12-14; v1.2 on 2026-12-12). Any change from here needs a new version and Aiman's approval. Changes are listed at the end.
 **Scope:** what the source gives us (Part A), and what this project promises (Part B). Every later test checks against this page. If the data or a decision changes, change this page first.
 
 Facts in Part A were checked on 2026-12-12 against `explore/data` (Jun 2023, Nov 2025 – 11 Dec 2026) and the server's HTTP headers. You can re-run the queries in `explore/contract_checks.sql`.
@@ -122,6 +122,21 @@ At state level, only W.P. Labuan (and Perlis for eggs) falls under 15. Labuan ha
 - A shop needs ≥ **4 reports** in the window.
 - Shops flagged as suspicious low prices are left out.
 - A ranking is shown only if **≥5 shops remain after** both filters above.
+- Rankings are per **state** and per **district** only, never across the whole country: the cheapest shop in Malaysia may be far from the visitor.
+- **Latest price (v1.3, C11):** each ranked shop also carries its most recent report in the window (`latest_price`, `latest_date`, after the decimal-slip exclusion). The rank stays on the 28-day shop price, so one odd day can't move a shop to the top. The date is always shown next to a latest price. A shop never reports one item twice on one day (the `key_uniqueness` check blocks it), so the latest report is never a tie.
+
+### B7a. Prices by shop type (v1.3, C10)
+- Table `item_prices_by_type`: the same numbers as `item_prices` (28-day window, one shop one vote, p25/p75, slips and held items out, confidence rule C5), split by the 5 shop types of B2.
+- **National and state only.** By district, 19% of item–type combinations would have 5 shops and 1% would have 15 (28 days to 13 Dec 2026), so districts are left out.
+- Shown with: "compared on the same item, but different shops: a guide to where prices tend to be lower, not a promise for any one shop."
+
+### B7b. Basket cost (v1.3, C12)
+- A basket is a list of items and **one** area. Areas are never mixed in one total.
+- Total = the sum of each item's published median in that area.
+- Shown only if **every** item has a number there; otherwise the items without one are named and the state is suggested.
+- Confidence = the lowest confidence among its items.
+- Shown with: "the cost if you paid the typical price for each item, not the price at any one shop."
+- No new table: built from published medians, so the website and the MCP (`basket_cost`) give the same answer.
 
 ### B8. Attribution and disclaimers
 Shown on every page, every MCP answer and every CSV. The BM versions are to be drafted with ILMU and reviewed by hand.
@@ -130,6 +145,11 @@ Shown on every page, every MCP answer and every CSV. The BM versions are to be d
 - **Not official:** "Not affiliated with KPDN or data.gov.my."
 - **Not shelf prices:** "These are survey prices reported to KPDN, not guaranteed shelf prices."
 - No government logos.
+
+### B8a. Numbers that don't come from PriceCatcher (v1.3, C13)
+- Shown only with their source named, from a hand-checked config file that records the date checked.
+- Today: KPDN's fixed prices (`config/price_controlled.csv`: packet cooking oil 1kg RM2.50, coarse white sugar 1kg RM2.85, fine white sugar 1kg RM2.95). An item is listed only when KPDN's list **and** the data agree (nearly every shop at that price).
+- The website build warns, without blocking, when an item's typical price stops matching its listed price.
 
 ### B9. What we don't promise
 - that a price is what you'll pay today in a given shop
@@ -152,6 +172,10 @@ Shown on every page, every MCP answer and every CSV. The BM versions are to be d
 | C7 | **National level:** the whole country is an area, alongside states and districts. | Approved 2026-12-12 (v1.2) |
 | C8 | **Trend definition:** median of matched shops now ÷ median of the same shops before − 1; compared against the previous 28 days and the same 28 days 52 weeks earlier. | Approved 2026-12-12 (v1.2) |
 | C9 | **History:** load Nov 2025 – Sep 2026 so year-on-year trends work, through the normal ingest and checks. | Approved 2026-12-12 (v1.2) |
+| C10 | **Prices by shop type** (B7a): national and state only. Checked 28 days to 13 Dec 2026: 87% of national and 67% of state combinations have a number; districts 19%. | Approved 2026-12-14 (v1.3) |
+| C11 | **Latest shop price** (B7): two columns in `shop_rankings`; the rank stays on the 28-day price. Checked: the latest price differs from the 28-day shop price by 5% or more for 16% of ranked pairs; 99% of latest reports are from the last 7 days. | Approved 2026-12-14 (v1.3) |
+| C12 | **Basket cost** (B7b): one area, every item must have a number, lowest confidence. Checked with the 12 everyday items: complete in 14 of 16 states but 68 of 165 districts. | Approved 2026-12-14 (v1.3) |
+| C13 | **Numbers not from PriceCatcher** (B8a): KPDN fixed prices, source named, hand-checked, build warns on mismatch. | Approved 2026-12-14 (v1.3) |
 
 ---
 
@@ -161,4 +185,5 @@ Shown on every page, every MCP answer and every CSV. The BM versions are to be d
 |---|---|---|
 | v1.0 | 2026-12-12 | First approved version |
 | v1.1 | 2026-12-12 | C1b: per-state volume compares **28-day** shop counts (warn below 80% of the previous 28 days) instead of rolling 7-day totals. Measured on Jan–Dec 2026: 7-day counts halve in any week without its big survey day, giving 127 false alarms in a year; the 28-day rule gave none, including through the 9-day October outage. |
+| v1.3 | 2026-12-14 | Phase 6 decisions. C10 / B7a: prices by shop type (national, state). C11 / B7: each ranked shop's latest price and date; rankings stated as state and district only. C12 / B7b: basket cost rule. C13 / B8a: KPDN fixed prices shown from a hand-checked file. |
 | v1.2 | 2026-12-12 | Phase 4 decisions. C4: index items need ≥15 matched shops, every qualifying item counts equally, an area index needs ≥50 items. C7: national level added to Area (B3). C8: trend formula and comparison windows (B5). C9: load a year of history. B3 Window: when an earlier window counts as covered. Part A fact corrected: one Borong shop did report prices (Nov 2025 – Feb 2026); B2 already keeps it out. |

@@ -8,14 +8,15 @@
 -- Inputs, set by pricecatcher-verify:
 --   views     raw_prices (date, premise_code, item_code, price), raw_premise (lookup_premise)
 --   variables as_of DATE, held INTEGER[] (items on hold)
--- Outputs: tables v_item_prices, v_item_trends, v_price_index, v_shop_rankings.
+-- Outputs: tables v_item_prices, v_item_trends, v_price_index, v_item_prices_by_type, v_shop_rankings.
 
 -- Areas: tidy spaces in state and district the same way the clean step promises to.
 -- Only the 5 shop types of contract B2 (the raw file spells one as 'Pasar Basah ').
 CREATE TEMP TABLE v_shops AS
 SELECT premise_code,
        nullif(trim(regexp_replace(state, '\s+', ' ', 'g')), '') AS state,
-       nullif(trim(regexp_replace(district, '\s+', ' ', 'g')), '') AS district
+       nullif(trim(regexp_replace(district, '\s+', ' ', 'g')), '') AS district,
+       trim(premise_type) AS shop_type
 FROM raw_premise
 WHERE premise_code <> -1
   AND trim(premise_type) IN ('Hypermarket', 'Kedai Runcit', 'Pasar Basah', 'Pasar Mini', 'Pasar Raya / Supermarket');
@@ -30,7 +31,7 @@ WHERE name = 'now'
    OR getvariable('as_of') - back - 27 >= (SELECT date_trunc('month', min(date))::DATE FROM raw_prices);
 
 CREATE TEMP TABLE v_reports AS
-SELECT w.name AS win, p.date, p.premise_code, p.item_code, p.price, s.state, s.district
+SELECT w.name AS win, p.date, p.premise_code, p.item_code, p.price, s.state, s.district, s.shop_type
 FROM raw_prices p
 JOIN v_windows w ON p.date >= w.lo AND p.date <= w.hi
 JOIN v_shops s ON s.premise_code = p.premise_code
@@ -50,7 +51,7 @@ WHERE NOT (f.k >= 5 AND r.price >= 20 * f.ref - 1e-9);
 -- Shop prices, held items out.
 CREATE TEMP TABLE v_sp AS
 SELECT win, item_code, premise_code, any_value(state) AS state, any_value(district) AS district,
-       median(price) AS price, count(*) AS n
+       any_value(shop_type) AS shop_type, median(price) AS price, count(*) AS n
 FROM v_no_slips
 WHERE NOT list_contains(getvariable('held'), item_code)
 GROUP BY win, item_code, premise_code;
@@ -66,6 +67,18 @@ SELECT CASE grouping(state, district) WHEN 3 THEN 'national' WHEN 1 THEN 'state'
 FROM v_sp WHERE win = 'now'
 GROUP BY GROUPING SETS ((item_code), (item_code, state), (item_code, state, district))
 HAVING NOT (grouping(district) = 0 AND district IS NULL);
+
+-- Prices by shop type (contract B7a): national and state only.
+CREATE TEMP TABLE v_item_prices_by_type AS
+SELECT if(grouping(state) = 1, 'national', 'state') AS level, state, NULL::VARCHAR AS district,
+       shop_type, item_code,
+       count(*) AS n_shops, sum(n) AS n_reports,
+       if(count(*) >= 5, median(price), NULL) AS median_price,
+       if(count(*) >= 5, quantile_cont(price, 0.25), NULL) AS p25,
+       if(count(*) >= 5, quantile_cont(price, 0.75), NULL) AS p75,
+       if(count(*) >= 15, 'normal', if(count(*) >= 5, 'low', 'none')) AS confidence
+FROM v_sp WHERE win = 'now'
+GROUP BY GROUPING SETS ((item_code, shop_type), (item_code, shop_type, state));
 
 -- Trends: only shops with reports in both windows.
 CREATE TEMP TABLE v_item_trends AS
@@ -107,20 +120,30 @@ FROM (SELECT item_code, state, premise_code, median(price) AS m FROM v_no_slips 
 JOIN v_state_ref f ON f.win = 'now' AND f.item_code = x.item_code AND f.state = x.state
 WHERE x.m <= f.ref / 3 + 1e-9;
 
+-- Each shop's latest report in the window (slips out): the newest row by date, found with a
+-- window function here (the pipeline uses arg_max).
+CREATE TEMP TABLE v_latest AS
+SELECT item_code, premise_code, price AS latest_price, date AS latest_date
+FROM (SELECT item_code, premise_code, price, date,
+             row_number() OVER (PARTITION BY item_code, premise_code ORDER BY date DESC) AS k
+      FROM v_no_slips WHERE win = 'now')
+WHERE k = 1;
+
 CREATE TEMP TABLE v_eligible AS
-SELECT * FROM v_sp s
-WHERE win = 'now' AND n >= 4
-  AND NOT EXISTS (SELECT 1 FROM v_low l WHERE l.item_code = s.item_code AND l.premise_code = s.premise_code);
+SELECT s.*, l.latest_price, l.latest_date FROM v_sp s JOIN v_latest l USING (item_code, premise_code)
+WHERE s.win = 'now' AND s.n >= 4
+  AND NOT EXISTS (SELECT 1 FROM v_low x WHERE x.item_code = s.item_code AND x.premise_code = s.premise_code);
 
 CREATE TEMP TABLE v_shop_rankings AS
-SELECT level, state, district, item_code, premise_code, price AS shop_price, n AS n_reports, rank, n_ranked
+SELECT level, state, district, item_code, premise_code, price AS shop_price, n AS n_reports, rank, n_ranked,
+       latest_price, latest_date
 FROM (
-    SELECT 'state' AS level, state, NULL::VARCHAR AS district, item_code, premise_code, price, n,
+    SELECT 'state' AS level, state, NULL::VARCHAR AS district, item_code, premise_code, price, n, latest_price, latest_date,
            row_number() OVER (PARTITION BY state, item_code ORDER BY price, premise_code) AS rank,
            count(*) OVER (PARTITION BY state, item_code) AS n_ranked
     FROM v_eligible
     UNION ALL
-    SELECT 'district', state, district, item_code, premise_code, price, n,
+    SELECT 'district', state, district, item_code, premise_code, price, n, latest_price, latest_date,
            row_number() OVER (PARTITION BY state, district, item_code ORDER BY price, premise_code),
            count(*) OVER (PARTITION BY state, district, item_code)
     FROM v_eligible WHERE district IS NOT NULL)

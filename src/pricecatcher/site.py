@@ -64,6 +64,16 @@ MONTHS = {
     "ms": ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogo", "Sep", "Okt", "Nov", "Dis"],
 }
 ITEMS_PATH = {"en": "items", "ms": "barangan"}
+
+
+def fmt_day(d: date, lang: str) -> str:
+    """A date inside the 28-day window, so no year: "9 Dec" / "9 Dis"."""
+    return f"{d.day} {MONTHS[lang][d.month - 1]}"
+
+
+def latest_differs(r: dict) -> bool:
+    """A ranked shop's latest price is worth showing only when it differs from its 28-day price."""
+    return r.get("latest_price") is not None and abs(r["latest_price"] - r["shop_price"]) > 0.005
 MY_SHOPS_PATH = {"en": "my-shops", "ms": "kedai-saya"}
 CONFIG_DIR = ROOT / "config"
 # "Everyday items" on the home page: chosen by a rule from spending weights, not by hand (Aiman, 2026-12-14).
@@ -82,7 +92,8 @@ JS_KEYS = ("trend_up", "trend_down", "trend_flat", "vs_prev_28d_short", "basis_l
            "show_all", "add_shop", "in_shops", "my_shops_none", "my_list_none_for_shops", "shop_no_price",
            "cheapest_of_yours", "typical_here", "no_shops_found", "set_area_first", "see_shop",
            "my_shops_title", "find_shop_btn", "n_items_priced", "confirm_clear_list", "confirm_clear_shops",
-           "shop_all_items")
+           "shop_all_items", "latest_on", "basket_title", "basket_total", "basket_note", "basket_missing",
+           "basket_in_state", "basket_low")
 
 
 class SiteError(Exception):
@@ -213,6 +224,7 @@ class Data:
     index: dict[tuple, dict]       # (comparison, level, state) -> row
     synonyms: dict[int, str] = field(default_factory=dict)
     shop_prices: list = field(default_factory=list)  # every shop's own price, state-level ranking rows
+    by_type: dict = field(default_factory=dict)     # (item, level, state) -> rows by shop type (contract B7a)
     as_of: date = None
     window: tuple = None
     by_item: dict[int, list] = field(default_factory=dict)
@@ -293,9 +305,18 @@ def load(publish: Path = PUBLISH, version: str | None = None) -> Data:
             ORDER BY r.item_code, r.level, r.state, r.district, r.rank"""):
         rankings.setdefault((r["item_code"], r["level"], r["state"], r["district"]), []).append(r)
     index = {(r["comparison"], r["level"], r["state"]): r for r in _rows(con, f"SELECT * FROM {pq('price_index')}")}
+    # Folders published before contract v1.3 have no shop-type table and no latest prices: the
+    # site still builds from them (a rollback must work), just without those parts.
+    by_type: dict[tuple, list] = {}
+    if (v / "item_prices_by_type.parquet").exists():
+        for r in _rows(con, f"SELECT * FROM {pq('item_prices_by_type')} ORDER BY item_code, level, state, shop_type"):
+            by_type.setdefault((r["item_code"], r["level"], r["state"]), []).append(r)
+    rank_cols = {c[0] for c in con.execute(f"DESCRIBE SELECT * FROM {pq('shop_rankings')}").fetchall()}
+    latest_cols = ("latest_price, latest_date" if "latest_price" in rank_cols
+                   else "NULL::DOUBLE AS latest_price, NULL::DATE AS latest_date")
     # Each shop's own 28-day price for each item: the shop_price of the published ranking. Every
     # ranked shop is ranked at state level, so the state rows hold all of them.
-    shop_prices = _rows(con, f"""SELECT state, premise_code, item_code, shop_price, n_reports
+    shop_prices = _rows(con, f"""SELECT state, premise_code, item_code, shop_price, n_reports, {latest_cols}
                                  FROM {pq('shop_rankings')} WHERE level = 'state'""")
     con.close()
     if not prices:
@@ -308,7 +329,7 @@ def load(publish: Path = PUBLISH, version: str | None = None) -> Data:
         quality=json.loads((v / "quality.json").read_text()),
         verify=json.loads((v / "verify.json").read_text()),
         items=items, premises=premises, prices=prices, trends=trends, rankings=rankings, index=index,
-        synonyms=load_synonyms(), shop_prices=shop_prices,
+        synonyms=load_synonyms(), shop_prices=shop_prices, by_type=by_type,
         as_of=any_row["as_of"], window=(any_row["window_start"], any_row["window_end"]),
     )
 
@@ -431,6 +452,8 @@ class Site:
     def ranking(self, code: int, level: str, state, district, lang: str) -> dict:
         rows = self.d.rankings.get((code, level, state, district), [])
         shops = [{"rank": r["rank"], "price": money(r["shop_price"]), "reports": r["n_reports"],
+                  "latest": self.s.get(lang, "latest_on", price=money(r["latest_price"]),
+                                       date=fmt_day(r["latest_date"], lang)) if latest_differs(r) else "",
                   "top": r["rank"] <= TOP_SHOPS, **self.shop(r["premise_code"], lang)} for r in rows]
         n = rows[0]["n_ranked"] if rows else 0
         shown = sum(1 for s in shops if s["top"])
@@ -468,13 +491,32 @@ class Site:
         full = f"{self.base_url}{url}"
         return {"text": text, "url": full, "whatsapp": "https://wa.me/?text=" + quote(f"{text} {full}")}
 
+    def type_name(self, bm: str, lang: str) -> str:
+        if lang == "en":
+            bm = next((p["premise_type_en"] for p in self.d.premises.values()
+                       if p.get("premise_type") == bm and p.get("premise_type_en")), bm)
+        return title_case(clean_text(bm), lang)
+
+    def types(self, code: int, level: str, state, lang: str) -> list[dict]:
+        """Prices by shop type (contract B7a): cheapest first; types without a number last."""
+        out = []
+        for r in self.d.by_type.get((code, level, state), []):
+            show = r["confidence"] != "none" and r["median_price"] is not None
+            out.append({"name": self.type_name(r["shop_type"], lang), "n_shops": r["n_shops"], "show": show,
+                        "price": money(r["median_price"]) if show else "", "low": r["confidence"] == "low",
+                        "value": r["median_price"] if show else None})
+        if sum(1 for x in out if x["show"]) < 2:
+            return []  # nothing to compare
+        return sorted(out, key=lambda x: (not x["show"], x["value"] or 0, x["name"]))
+
     def area_block(self, code: int, level: str, state, district, lang: str, page_path: str) -> dict:
         row = self.d.prices.get((code, level, state, district))
         name = district or state or self.s.get(lang, "malaysia")
         anchor = slugify(district) if district else ""
         b = {"number": self.number(row, lang), "trends": self.trend_lines(code, level, state, district, lang),
              "ranking": self.ranking(code, level, state, district, lang), "level": level,
-             "name": name, "anchor": anchor, "strip": self.strip(code, level, state, district, lang)}
+             "name": name, "anchor": anchor, "strip": self.strip(code, level, state, district, lang),
+             "types": self.types(code, level, state, lang) if level in ("national", "state") else []}
         area = f"{district}, {state}" if district else name
         b["share"] = self.share(code, b, area, page_path + (f"#{anchor}" if anchor else ""), lang)
         return b
@@ -502,9 +544,15 @@ class Site:
                 if tr["show"]:
                     lines.append(f"    {tr['change']} {tr['comparison']} ({tr['matched']}"
                                  f"{'; ' + t('low_confidence') if tr['low'] else ''})")
+            if b.get("types"):
+                lines.append(f"    {t('types_title')}: " + "; ".join(
+                    f"{x['name']} {x['price']} ({t('n_shops', n_shops=x['n_shops'])}"
+                    f"{', ' + t('low_confidence') if x['low'] else ''})" if x["show"]
+                    else f"{x['name']}: {t('n_shops', n_shops=x['n_shops'])}, {t('no_number_here')}"
+                    for x in b["types"]))
             for s in [s for s in b["ranking"]["shops"] if s["top"]][:5]:
                 lines.append(f"    {s['rank']}. {s['name']} ({s['type']}, {s['district']}): {s['price']}, "
-                             f"{t('n_reports', n_reports=s['reports'])}")
+                             f"{t('n_reports', n_reports=s['reports'])}" + (f"; {s['latest']}" if s["latest"] else ""))
         lines += ["", t("survey_prices"), t("source_credit"), t("not_affiliated"),
                   f"URL: {self.base_url}{url}", t("ai_quote_rule")]
         return "\n".join(lines)
@@ -525,7 +573,8 @@ class Site:
                 "window": t("window", start=fmt_date(self.d.window[0], lang), end=fmt_date(self.d.window[1], lang)),
                 "html_lang": "ms" if lang == "ms" else "en", "pinned": self.d.latest.get("pinned", False),
                 "i18n": json.dumps({k: self.s.get(lang, k) if "{" not in self.s.text[k][lang]
-                                    else self.s.text[k][lang] for k in JS_KEYS}, ensure_ascii=False),
+                                    else self.s.text[k][lang] for k in JS_KEYS} | {"months": MONTHS[lang]},
+                                   ensure_ascii=False),
                 "items_root": f"/{lang}/{ITEMS_PATH[lang]}/",
                 "my_shops_url": f"/{lang}/{MY_SHOPS_PATH[lang]}/", "assets": self.assets}
 
@@ -734,7 +783,8 @@ class Site:
 
     def shop_files(self, out: Path) -> None:
         """Per state, every ranked shop and its own 28-day price for each item, for "My shops":
-        {code: {n: name, tb/te: shop type BM/EN, d: district, i: {item: [price, reports]}}}.
+        {code: {n: name, tb/te: shop type BM/EN, d: district, i: {item: [price, reports, latest, latest date]}}}
+        (latest and its date only when they differ from the 28-day price, else null).
         Copied from the published ranking; shops with too few reports aren't in it."""
         folder = out / "data" / "shops"
         folder.mkdir(parents=True, exist_ok=True)
@@ -747,7 +797,10 @@ class Site:
                 "tb": title_case(clean_text(p.get("premise_type")), "ms"),
                 "te": title_case(clean_text(p.get("premise_type_en") or p.get("premise_type")), "en"),
                 "d": clean_text(p.get("district")), "i": {}})
-            shop["i"][str(r["item_code"])] = [r["shop_price"], r["n_reports"]]
+            diff = latest_differs(r)
+            shop["i"][str(r["item_code"])] = [r["shop_price"], r["n_reports"],
+                                              r["latest_price"] if diff else None,
+                                              str(r["latest_date"]) if diff else None]
         for state, shops in by_state.items():
             (folder / f"{slugify(state)}.json").write_text(json.dumps(
                 {"state": state, "slug": slugify(state), "as_of": str(self.d.as_of), "shops": shops},
@@ -777,6 +830,20 @@ class Site:
                         tr = self.d.trends.get((code, c, r["level"], r["state"], r["district"]))
                         row += [tr["change"], tr["n_matched_shops"], tr["confidence"]] if tr else [None, None, None]
                     w.writerow(["" if v is None else v for v in row])
+            rows = [r for k, rs in self.d.by_type.items() if k[0] == code for r in rs]
+            if not rows:
+                continue
+            with (folder / f"{code}-shop-types.csv").open("w", newline="") as f:
+                w = csv.writer(f, lineterminator="\n")
+                w.writerow(["# " + self.s.get("en", "source_credit") + ". " + self.s.get("en", "survey_prices")])
+                tcols = ["as_of", "window_start", "window_end", "level", "state", "shop_type", "item_code", "item_bm",
+                         "item_en", "unit", "n_shops", "n_reports", "median_price", "p25", "p75", "confidence"]
+                w.writerow(tcols)
+                for r in sorted(rows, key=lambda r: (order[r["level"]], r["state"] or "", r["shop_type"])):
+                    w.writerow(["" if v is None else v for v in
+                                [r["as_of"], r["window_start"], r["window_end"], r["level"], r["state"], r["shop_type"],
+                                 code, it.get("item_bm"), it.get("item_en"), it.get("unit"), r["n_shops"],
+                                 r["n_reports"], r["median_price"], r["p25"], r["p75"], r["confidence"]]])
 
 
 @dataclass

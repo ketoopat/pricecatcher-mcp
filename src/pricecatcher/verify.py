@@ -2,13 +2,14 @@
 
 1. Independent recomputation: checks/recompute.sql rebuilds every summary number straight
    from the raw files (not data/clean) with separately written SQL. Every row of
-   item_prices, item_trends, price_index and shop_rankings must match.
+   item_prices, item_trends, price_index, item_prices_by_type and shop_rankings must match.
 2. Golden answers: checks/golden.csv holds frozen results for past windows. Past windows
    should never change, so any difference fails (a code change, or the source rewriting
    history: either way a person has to look).
 
   uv run pricecatcher-verify                 # both checks; exit 1 on any difference
   uv run pricecatcher-verify --freeze PICKS  # write checks/golden.csv once (refuses to overwrite)
+  uv run pricecatcher-verify --freeze-add PICKS  # add new golden rows; existing rows never change
 
 Writes data/summary/verify.json.
 """
@@ -40,11 +41,19 @@ COMPARED = {
     "item_trends": (["comparison", "level", "state", "district", "item_code"],
                     ["n_matched_shops", "median_now", "median_before", "change", "confidence"]),
     "price_index": (["comparison", "level", "state"], ["n_items", "change"]),
+    "item_prices_by_type": (["level", "state", "shop_type", "item_code"],
+                            ["n_shops", "n_reports", "median_price", "p25", "p75", "confidence"]),
     "shop_rankings": (["level", "state", "district", "item_code", "premise_code"],
-                      ["shop_price", "n_reports", "rank", "n_ranked"]),
+                      ["shop_price", "n_reports", "rank", "n_ranked", "latest_price", "latest_date"]),
 }
 GOLDEN_FIELDS = ["as_of", "table", "comparison", "level", "state", "district", "item_code",
-                 "n_shops", "n_reports", "median_price", "p25", "p75", "confidence", "n_items", "change", "note"]
+                 "n_shops", "n_reports", "median_price", "p25", "p75", "confidence", "n_items", "change", "note",
+                 # contract v1.3 (added 2026-12-14): prices by shop type and each ranked shop's latest price
+                 "shop_type", "premise_code", "shop_price", "rank", "latest_price", "latest_date"]
+PRICE_FIELDS = ["n_shops", "n_reports", "median_price", "p25", "p75", "confidence"]
+GOLDEN_ANSWERS = {"item_prices": PRICE_FIELDS, "item_prices_by_type": PRICE_FIELDS,
+                  "price_index": ["n_items", "change"], "item_trends": ["n_items", "change"],
+                  "shop_rankings": ["shop_price", "n_reports", "rank", "latest_price", "latest_date"]}
 
 
 def _q(path: Path) -> str:
@@ -113,12 +122,16 @@ def _golden_actual(con, row: dict):
     if t != "price_index":
         where.append(f"district IS NOT DISTINCT FROM {repr(row['district']) if row['district'] else 'NULL'}")
         where.append(f"item_code = {int(row['item_code'])}")
-    if t != "item_prices":
+    if t in ("price_index", "item_trends"):
         where.append(f"comparison = '{row['comparison']}'")
-    fields = (["n_shops", "n_reports", "median_price", "p25", "p75", "confidence"] if t == "item_prices"
-              else ["n_items", "change"])
+    if t == "item_prices_by_type":
+        where.append(f"shop_type = {row['shop_type']!r}")
+    if t == "shop_rankings":
+        where.append(f"premise_code = {int(row['premise_code'])}")
+    fields = GOLDEN_ANSWERS[t]
     got = con.execute(f"SELECT {', '.join(fields)} FROM {t} WHERE {' AND '.join(where)}").fetchall()
-    return (dict(zip(fields, got[0])) if got else None), fields
+    # dates are kept as text in the golden file
+    return (dict(zip(fields, (v.isoformat() if isinstance(v, date) else v for v in got[0]))) if got else None), fields
 
 
 def golden_check(clean: Path, quality: Path, golden: Path) -> dict:
@@ -133,7 +146,8 @@ def golden_check(clean: Path, quality: Path, golden: Path) -> dict:
         summaries.compute(con, date.fromisoformat(as_of), held=[])
         for r in (r for r in rows if r["as_of"] == as_of):
             got, fields = _golden_actual(con, r)
-            label = {k: r[k] for k in ("as_of", "table", "comparison", "level", "state", "district", "item_code", "note") if r[k]}
+            label = {k: r[k] for k in ("as_of", "table", "comparison", "level", "state", "district", "item_code",
+                                       "shop_type", "premise_code", "note") if r.get(k)}
             if got is None:
                 problems.append({**label, "problem": "row no longer produced"})
                 continue
@@ -144,12 +158,29 @@ def golden_check(clean: Path, quality: Path, golden: Path) -> dict:
     return {"rows": len(rows), "differences": len(problems), "samples": problems[:SAMPLES * 2]}
 
 
-def freeze(clean: Path, quality: Path, golden: Path, picks: Path) -> int:
-    """Write golden.csv from a picks file (same columns, answers empty). Never overwrites."""
-    if golden.exists():
+def _key(r: dict) -> tuple:
+    return tuple(r.get(k) or "" for k in ("as_of", "table", "comparison", "level", "state", "district", "item_code",
+                                          "shop_type", "premise_code"))
+
+
+def freeze(clean: Path, quality: Path, golden: Path, picks: Path, add: bool = False) -> int:
+    """Write golden.csv from a picks file (same columns, answers empty). Never overwrites.
+    With add=True, append the picks to an existing golden.csv: existing rows are copied unchanged,
+    and a pick that is already frozen is refused."""
+    existing: list[dict] = []
+    if golden.exists() and not add:
         print(f"{golden} already exists. Golden answers are frozen; delete it by hand to re-freeze.", file=sys.stderr)
         return 1
+    if add:
+        if not golden.exists():
+            print(f"{golden} doesn't exist yet: use --freeze", file=sys.stderr)
+            return 1
+        existing = list(csv.DictReader(golden.open(newline="")))
     rows = list(csv.DictReader(picks.open(newline="")))
+    frozen = {_key(r) for r in existing}
+    if again := [r for r in rows if _key(r) in frozen]:
+        print(f"already frozen, refusing: {again[0]}", file=sys.stderr)
+        return 1
     out = []
     for as_of in sorted({r["as_of"] for r in rows}):
         con = duckdb.connect()
@@ -166,8 +197,9 @@ def freeze(clean: Path, quality: Path, golden: Path, picks: Path) -> int:
     with golden.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=GOLDEN_FIELDS)
         w.writeheader()
+        w.writerows({k: r.get(k) or "" for k in GOLDEN_FIELDS} for r in existing)
         w.writerows(out)
-    print(f"froze {len(out)} golden answers in {golden}")
+    print(f"froze {len(out)} golden answers in {golden}" + (f" ({len(existing)} kept unchanged)" if add else ""))
     return 0
 
 
@@ -197,9 +229,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--summary", type=Path, default=ROOT / "data" / "summary")
     p.add_argument("--golden", type=Path, default=GOLDEN)
     p.add_argument("--freeze", type=Path, metavar="PICKS", help="write the golden file from a picks CSV, once")
+    p.add_argument("--freeze-add", type=Path, metavar="PICKS", help="add golden rows; existing rows never change")
     args = p.parse_args(argv)
-    if args.freeze:
-        return freeze(args.clean, args.quality, args.golden, args.freeze)
+    if args.freeze or args.freeze_add:
+        return freeze(args.clean, args.quality, args.golden, args.freeze or args.freeze_add, add=bool(args.freeze_add))
     r = run(args.raw, args.clean, args.quality, args.summary, args.golden)
     print(f"independent recomputation, as of {r['as_of']}:")
     for t, x in r["recompute"].items():

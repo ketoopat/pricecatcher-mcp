@@ -8,7 +8,8 @@ Reads data/clean/ (Phase 3) and data/quality/accepted.json, and writes data/summ
                           on the same shops only (shops with reports in both windows)
   price_index.parquet     overall price level per area: geometric mean of item changes
   price_index_items.parquet   which items went into each index, and why others didn't
-  shop_rankings.parquet   cheapest shops per item and area
+  item_prices_by_type.parquet  the same as item_prices, split by shop type (national and state)
+  shop_rankings.parquet   cheapest shops per item and area, with each shop's latest price and date
   manifest.json           as-of date, windows, what was left out and why, rule values
 
 Rules (docs/data-contract.md):
@@ -19,6 +20,9 @@ Rules (docs/data-contract.md):
   - only the 5 shop types in B2; decimal slips and held items (unit changed) left out (B2, B6)
   - trends and the index use only shops with reports in both windows                 (B5)
   - an item enters an index with >= 15 matched shops; an index needs >= 50 items     (C4)
+  - prices by shop type: national and state only                                     (B7a, C10)
+  - a ranked shop's latest price: its most recent report in the window, slips out;
+    the rank stays on the 28-day shop price                                          (B7, C11)
   - full precision throughout; rounding happens only where numbers are shown          (B3)
 Areas: the whole country, a state, or a district within its state.
 """
@@ -53,7 +57,8 @@ SHOP_TYPES = ("Hypermarket", "Kedai Runcit", "Pasar Basah", "Pasar Mini", "Pasar
 LEVELS = {"national": [], "state": ["state"], "district": ["state", "district"]}
 RANK_LEVELS = ("state", "district")
 INDEX_LEVELS = ("national", "state")
-TABLES = ("item_prices", "item_trends", "price_index", "price_index_items", "shop_rankings")
+TYPE_LEVELS = ("national", "state")   # contract C10: by district, only 19% would have a number
+TABLES = ("item_prices", "item_trends", "price_index", "price_index_items", "item_prices_by_type", "shop_rankings")
 
 
 class SummaryError(Exception):
@@ -88,7 +93,8 @@ def _shown(n: str, expr: str) -> str:
 
 
 def load(con, clean: Path, quality: Path) -> dict:
-    """Create the view obs(date, premise_code, item_code, price, state, district, in_scope) and return accepted.json.
+    """Create the view obs(date, premise_code, item_code, price, state, district, premise_type, in_scope)
+    and return accepted.json.
 
     in_scope is false for shops of a type outside contract B2; state is NULL for shops not in the lookup.
     """
@@ -102,7 +108,7 @@ def load(con, clean: Path, quality: Path) -> dict:
                            f"run is {accepted['run_id']}: run pricecatcher-clean first")
     con.execute(f"""
         CREATE OR REPLACE VIEW obs AS
-        SELECT p.date, p.premise_code, p.item_code, p.price, s.state, s.district,
+        SELECT p.date, p.premise_code, p.item_code, p.price, s.state, s.district, s.premise_type,
                coalesce(s.premise_type IN {SHOP_TYPES}, FALSE) AS in_scope
         FROM read_parquet({_q(clean / 'prices.parquet')}) p
         LEFT JOIN read_parquet({_q(clean / 'premises.parquet')}) s USING (premise_code)""")
@@ -133,8 +139,9 @@ def compute(con, as_of: date, held: list[int]) -> dict:
         outliers.flag(con, "obs_in", end, prefix=f"{name}_")
         con.execute(f"""
             CREATE OR REPLACE TABLE shop_{name} AS
-            SELECT o.item_code, o.premise_code, o.state, o.district,
-                   median(o.price) AS shop_price, count(*) AS n_reports
+            SELECT o.item_code, o.premise_code, o.state, o.district, o.premise_type,
+                   median(o.price) AS shop_price, count(*) AS n_reports,
+                   arg_max(o.price, o.date) AS latest_price, max(o.date) AS latest_date
             FROM obs_in o ANTI JOIN {name}_slips s USING (date, premise_code, item_code)
             WHERE o.date BETWEEN DATE '{start}' AND DATE '{end}' AND o.state IS NOT NULL
               AND {held_filter}
@@ -150,6 +157,17 @@ def compute(con, as_of: date, held: list[int]) -> dict:
                {_shown('count(*)', 'quantile_cont(shop_price, 0.75)')} AS p75,
                {_confidence('count(*)')} AS confidence
         FROM shop_now WHERE {_level_filter(level)} GROUP BY ALL""" for level in LEVELS))
+
+    # Prices by shop type (B7a): the same numbers, split by the 5 shop types, national and state only.
+    con.execute("CREATE OR REPLACE TABLE item_prices_by_type AS " + " UNION ALL ".join(f"""
+        SELECT DATE '{as_of}' AS as_of, DATE '{start}' AS window_start, DATE '{end}' AS window_end,
+               {_area_cols(level)}, premise_type AS shop_type, item_code,
+               count(*) AS n_shops, sum(n_reports)::BIGINT AS n_reports,
+               {_shown('count(*)', 'median(shop_price)')} AS median_price,
+               {_shown('count(*)', 'quantile_cont(shop_price, 0.25)')} AS p25,
+               {_shown('count(*)', 'quantile_cont(shop_price, 0.75)')} AS p75,
+               {_confidence('count(*)')} AS confidence
+        FROM shop_now WHERE {_level_filter(level)} GROUP BY ALL""" for level in TYPE_LEVELS))
 
     trend_parts = []
     for name in available:
@@ -203,7 +221,7 @@ def compute(con, as_of: date, held: list[int]) -> dict:
         SELECT *, row_number() OVER (PARTITION BY state, district, item_code ORDER BY shop_price, premise_code) AS rank,
                count(*) OVER (PARTITION BY state, district, item_code) AS n_ranked
         FROM (SELECT DATE '{as_of}' AS as_of, {_area_cols(level, 's')}, s.item_code, s.premise_code,
-                     s.shop_price, s.n_reports
+                     s.shop_price, s.n_reports, s.latest_price, s.latest_date
               FROM shop_now s ANTI JOIN now_low_shops l USING (item_code, premise_code)
               WHERE {_level_filter(level, 's')} AND s.n_reports >= {RANK_MIN_REPORTS})
         QUALIFY n_ranked >= {RANK_MIN_SHOPS}""" for level in RANK_LEVELS))
