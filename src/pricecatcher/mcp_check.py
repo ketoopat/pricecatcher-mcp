@@ -39,7 +39,9 @@ def call(url: str, tool: str, args: dict) -> tuple[bool, object]:
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
                        "params": {"name": tool, "arguments": args}}).encode()
     req = urllib.request.Request(url, body, {"content-type": "application/json",
-                                             "accept": "application/json, text/event-stream"})
+                                             "accept": "application/json, text/event-stream",
+                                             # Cloudflare refuses Python's default user agent
+                                             "user-agent": "pricecatcher-mcp-check"})
     with urllib.request.urlopen(req, timeout=60) as r:
         d = json.load(r)
     if "error" in d:
