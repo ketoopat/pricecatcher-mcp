@@ -50,6 +50,8 @@ from urllib.parse import quote
 import duckdb
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+from pricecatcher import mcp_data
+
 ROOT = Path(__file__).resolve().parents[2]
 SITE_SRC = ROOT / "site"
 PUBLISH = ROOT / "data" / "publish"
@@ -278,6 +280,7 @@ class Data:
     shop_prices: list = field(default_factory=list)  # every shop's own price, state-level ranking rows
     by_type: dict = field(default_factory=dict)     # (item, level, state) -> rows by shop type (contract B7a)
     as_of: date = None
+    folder: Path = None             # the published folder these numbers come from
     window: tuple = None
     by_item: dict[int, list] = field(default_factory=dict)
 
@@ -382,7 +385,7 @@ def load(publish: Path = PUBLISH, version: str | None = None) -> Data:
         verify=json.loads((v / "verify.json").read_text()),
         items=items, premises=premises, prices=prices, trends=trends, rankings=rankings, index=index,
         synonyms=load_synonyms(), shop_prices=shop_prices, by_type=by_type,
-        as_of=any_row["as_of"], window=(any_row["window_start"], any_row["window_end"]),
+        as_of=any_row["as_of"], window=(any_row["window_start"], any_row["window_end"]), folder=v,
     )
 
 
@@ -688,6 +691,7 @@ class Site:
         (out / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"<url><loc>{self.base_url}{p}</loc></url>\n" for p in sitemap) + "</urlset>\n")
+        mcp_data.export(self, out / "mcp")  # the remote MCP's data (Phase 7), the same numbers as the pages
         (out / "_headers").write_text(headers_file(out))  # after every page is written: it hashes their scripts
         info = {"version": self.d.version, "data_as_of": str(self.d.as_of), "pages": self.pages,
                 "items": len(items), "files": sum(1 for f in out.rglob("*") if f.is_file())}

@@ -1,0 +1,21 @@
+id,question,tool,args,expect
+1,Find chicken (ayam),search_items,"{""query"": ""ayam""}",item 1
+2,Find grade A eggs in Malay,search_items,"{""query"": ""telur gred A""}",item 1109
+3,Find garlic in English,search_items,"{""query"": ""garlic""}",item 1564
+4,How much is a whole chicken in Malaysia?,price_summary,"{""item_code"": 1}",matches the published tables
+5,How much is chicken in Kinta?,price_summary,"{""item_code"": 1, ""state"": ""Perak"", ""district"": ""Kinta""}",matches the published tables
+6,Grade B eggs (30) in Petaling?,price_summary,"{""item_code"": 1110, ""state"": ""Selangor"", ""district"": ""Petaling""}",matches the published tables
+7,Chicken in Hulu Perak (few shops: low confidence),price_summary,"{""item_code"": 1, ""state"": ""Perak"", ""district"": ""Hulu Perak""}",matches the published tables
+8,Garlic in Kuala Lumpur (loose spelling),price_summary,"{""item_code"": 1564, ""state"": ""kuala lumpur""}",matches the published tables
+9,Is chicken going up in Perak?,price_trend,"{""item_code"": 1, ""state"": ""Perak""}",matches the published tables
+10,Onions vs a year ago in Malaysia,price_trend,"{""item_code"": 129, ""comparison"": ""year_ago""}",matches the published tables
+11,Cheapest chicken in Kinta,cheapest_shops,"{""item_code"": 1, ""state"": ""Perak"", ""district"": ""Kinta"", ""limit"": 5}",matches the published tables
+12,Cheapest wet market for chicken in Perak,cheapest_shops,"{""item_code"": 1, ""state"": ""Perak"", ""shop_type"": ""wet market"", ""limit"": 3}",matches the published tables
+13,Cheapest garlic in Selangor,cheapest_shops,"{""item_code"": 1564, ""state"": ""Selangor"", ""limit"": 10}",matches the published tables
+14,Cheapest chicken in all of Malaysia (needs a state),cheapest_shops,"{""item_code"": 1}",error: ranked per state or district
+15,Chicken by type of shop in Malaysia,compare_shop_types,"{""item_code"": 1}",matches the published tables
+16,Garlic by type of shop in Perak,compare_shop_types,"{""item_code"": 1564, ""state"": ""Perak""}",matches the published tables
+17,"Basket: chicken, eggs B, garlic in Kinta",basket_cost,"{""item_codes"": [1, 1110, 1564], ""state"": ""Perak"", ""district"": ""Kinta""}",matches the published tables
+18,"Basket in Hulu Perak, an item has too few shops",basket_cost,"{""item_codes"": [1, 1110, 1558], ""state"": ""Perak"", ""district"": ""Hulu Perak""}",no total; state total
+19,How fresh is the data?,data_status,{},matches the published tables
+20,Where does the data come from?,about_data,{},matches the published tables

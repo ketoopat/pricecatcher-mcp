@@ -18,6 +18,7 @@ It's also portfolio work: Aiman is a data engineer aiming for a higher level of 
 - `src/pricecatcher/summaries.py`: Phase 4 summaries. Run: `uv run pricecatcher-summarise` (writes `data/summary/`). `uv run pricecatcher-verify` checks them against `checks/recompute.sql` (independent SQL on the raw files) and `checks/golden.csv` (frozen past answers).
 - `src/pricecatcher/publish.py`: Phase 5 publish. `uv run pricecatcher-publish` writes `data/publish/v/<date>/` and moves `latest.json` only if every gate passes (including no uncommitted pipeline code). `--status`, `--rollback --reason`, `--release`.
 - `src/pricecatcher/site.py`: Phase 6 website. `uv run pricecatcher-site` builds `data/site/` from the live published folder; `--serve` previews it on localhost. Interface text: `site/strings.csv`; templates: `site/templates/`; site address: `site/config.json`.
+- `mcp/`: Phase 7 remote MCP server (Cloudflare Worker, TypeScript). Data files come from `src/pricecatcher/mcp_data.py` (part of the site build, `/mcp/` on the site). Check: `uv run pricecatcher-mcp-check` against a running server (see `mcp/README.md`).
 - `glossary/`: shared BM ↔ EN glossary (items, shop types, terms). `uv run pricecatcher-glossary-sync` adds new rows. English item names are Aiman's (ILMU + hand review).
 - `config/`: hand-edited holiday corrections and item-hold releases (see `config/README.md`).
 - `src/pricecatcher/ingest.py`: Phase 1 ingest. Run: `uv run pricecatcher-ingest` (writes to `data/raw/`, gitignored). Tests: `uv run pytest`.

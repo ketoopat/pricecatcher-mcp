@@ -356,11 +356,12 @@ restraint (one effect per component); clear affordance (filled primary, outlined
 
 **Stop point:** add it to Claude (Settings → Connectors → Add custom connector) and ask the 20 golden questions. Every answer must match Phase 4.
 
-**Build plan (proposed 2026-12-14, waiting for Aiman):**
+**Build plan (approved by Aiman 2026-12-14; steps 1–4 built the same day):**
 1. **MCP data files.** The nightly site build also writes compact JSON for the MCP (`/mcp/` on the website): items with BM and English names and synonyms, areas, and per item the prices by area, trends, shop types and the top 50 shops per area, plus status and method notes. Same numbers as the pages, read only from the live published folder. No new storage, no new secrets: they go up with the site.
 2. **The server:** a Cloudflare Worker in TypeScript with the official MCP SDK, over streamable HTTP, stateless. The 8 tools above read those files. Strict inputs (states and districts from the list, item codes checked, at most 50 rows), helpful errors, shop names cleaned (no control characters, length capped) and returned as labelled data.
 3. **`verify_sql`** for each answer: a DuckDB query on data.gov.my's files that recomputes the number. Tested by running each query on the raw files and matching the answer.
 4. **The 20 golden questions** (`checks/mcp_golden.csv`), with answers taken from the published summaries, tested against the local server. Also tried in Claude Code against `localhost` before anything goes online.
+   Built: `src/pricecatcher/mcp_data.py` (data files: `index.json`, one file per item with numbers only, shop names per state; 35 MB; each area keeps its 50 cheapest shops plus the 20 cheapest of each shop type, so a shop-type filter finds some), the Worker in `mcp/` (TypeScript, MCP SDK, stateless Streamable HTTP), `verify_sql` templates in `mcp/sql/`, `checks/mcp_golden.csv` and `uv run pricecatcher-mcp-check`. Rankings exist per state and district only, so `cheapest_shops` asks for a state. On 14 Dec all 20 golden questions matched the published tables and every `verify_sql` gave the same numbers on our copies of data.gov.my's files; shop types wait for the first published folder made with v1.3.
 5. **Online (asks Aiman first):** deploy to Cloudflare. Free plan if it fits (100,000 requests a day and short CPU time per request), else Workers Paid (about USD 5/month). Rate limits per session plus an overall cap.
 6. **Stop point** as above, in Claude's connector settings.
 
