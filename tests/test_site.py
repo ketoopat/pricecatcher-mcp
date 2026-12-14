@@ -646,3 +646,13 @@ def test_build_warns_when_a_fixed_price_stops_matching(published, tmp_path, caps
     site.build(out=tmp_path / "site", publish=published, config=CONFIG,
                config_dir=write_everyday_config(tmp_path / "config", controlled="1,Chicken,7.00"))
     assert "item 1 is listed as price-controlled at RM7.00 but its typical price is RM8.90" in capsys.readouterr().err
+
+
+def test_national_page_explains_shops_are_ranked_by_state_not_too_few(built):
+    # rankings exist only per state and district (summaries.RANK_LEVELS), so "fewer than 5 shops"
+    # would be wrong on the all-Malaysia page (found 2026-12-14: 915 shops, "fewer than 5")
+    en = page(built, "/en/items/1-whole-dressed-chicken-standard/")
+    main = en[en.index('data-level="national"'): en.index('id="areas"')]
+    assert "Shops are ranked within each state and district" in main and 'href="#areas"' in main
+    assert "Fewer than 5 shops" not in main
+    assert "Pilih negeri" in page(built, "/ms/barangan/1-ayam-bersih-standard/")

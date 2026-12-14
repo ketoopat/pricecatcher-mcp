@@ -28,7 +28,7 @@
 {{ trend_list(b, t) }}
 {% endmacro %}
 
-{% macro cheapest(r, t, show_district=True) %}
+{% macro cheapest(r, t, show_district=True, level='') %}
 {% if r.shops %}
 {% if r.types|length > 1 %}
 <div class="chips js-only" role="group" aria-label="{{ t('filter_shop_type') }}">
@@ -47,6 +47,8 @@
 {% endfor %}
 </ol>
 <p class="muted small">{% if r.note %}{{ r.note }} {% endif %}{{ t('rank_note') }}</p>
+{% elif level == 'national' %}
+<p class="muted">{{ t('cheapest_by_area') }} <a href="#areas">{{ t('cheapest_pick_state') }}</a></p>
 {% else %}
 <p class="muted">{{ t('cheapest_none') }}</p>
 {% endif %}
@@ -61,7 +63,7 @@
   {% endif %}
   {% if b.number.show or b.ranking.shops %}
   <h3>{{ t('cheapest_title') }}</h3>
-  {{ cheapest(b.ranking, t, show_district) }}
+  {{ cheapest(b.ranking, t, show_district, b.level) }}
   {% endif %}
 </section>
 {% endmacro %}
