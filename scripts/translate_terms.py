@@ -47,7 +47,8 @@ STYLE = ROOT / "glossary" / "style-bm.md"
 # Words the style guide rules out. A draft containing one is rejected, not saved.
 BANNED = [(re.compile(r"\bitem\b", re.I), "uses 'item' (the glossary says 'barangan')"),
           (re.compile(r"\bkamu\b", re.I), "uses 'kamu' (the style guide says 'anda')"),
-          (re.compile(r"\bbarang\b", re.I), "uses 'barang' (the glossary says 'barangan')")]
+          (re.compile(r"\bbarang\b", re.I), "uses 'barang' (the glossary says 'barangan')"),
+          (re.compile(r"\bmedian\b|\bharga tengah", re.I), "uses 'median' or 'harga tengah' (the glossary says 'harga pertengahan')")]
 
 
 def system_prompt(skip: set[str]) -> str:

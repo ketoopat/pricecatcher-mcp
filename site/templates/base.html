@@ -14,6 +14,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="preload" href="/static/fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ assets['site.css'] }}">
 <script>
   // Before the page draws: mark that the script runs, and if the visitor has saved an area,
@@ -28,6 +29,10 @@
 </script>
 <script type="application/json" id="i18n">{{ i18n|safe }}</script>
 <script src="{{ assets['site.js'] }}" defer></script>
+<!-- Each language is its own page (translated once, at build time). Browsers that support it start
+     loading the other language's page when a finger or mouse goes onto EN | BM, so the switch is
+     near-instant; others simply load it on tap. -->
+<script type="speculationrules">{"prerender": [{"where": {"selector_matches": ".langs a"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-lang="{{ lang }}" data-items-root="{{ items_root }}" data-my-shops="{{ my_shops_url }}">
 <a class="skip" href="#main">{{ t('skip_to_content') }}</a>
@@ -37,7 +42,6 @@
     <nav>
       <a href="{{ my_shops_url }}">{{ t('my_shops_title') }}</a>
       <a href="/{{ lang }}/methods/">{{ t('nav_methods') }}</a>
-      <a href="/{{ lang }}/status/">{{ t('nav_status') }}</a>
       <span class="langs" aria-label="Language / Bahasa">
         {% if lang == 'en' %}<span class="cur" aria-current="true">EN</span><a href="{{ other_path }}" hreflang="ms" data-lang="ms" lang="ms" title="Bahasa Melayu">BM</a>
         {% else %}<a href="{{ other_path }}" hreflang="en" data-lang="en" lang="en" title="English">EN</a><span class="cur" aria-current="true">BM</span>{% endif %}
@@ -53,7 +57,7 @@
 <footer class="wrap foot">
   <p>{{ t('survey_prices') }}</p>
   <p>{{ t('source_credit') }} · {{ t('not_affiliated') }}</p>
-  <p>{{ t('footer_contract') }} <a href="/{{ lang }}/methods/">{{ t('nav_methods') }}</a> · <a href="{{ repo_url }}">{{ t('footer_code') }}</a></p>
+  <p>{{ t('footer_contract') }} <a href="/{{ lang }}/methods/">{{ t('nav_methods') }}</a> · <a href="/{{ lang }}/status/">{{ t('nav_status') }}</a> · <a href="{{ repo_url }}">{{ t('footer_code') }}</a></p>
 </footer>
 </body>
 </html>

@@ -5,8 +5,8 @@
     data-price="{{ it.number.median_value if it.number.show else '' }}" data-conf="{{ it.number.confidence }}"
     data-n="{{ it.number.n_shops }}" data-change="{{ it.change if it.change is not none else '' }}">
   <a href="{{ it.url }}">{{ it.name }}</a> <span class="muted">{{ it.unit }}</span>
-  {% if heart %}<button type="button" class="heart js-only" data-code="{{ it.code }}" aria-pressed="false" aria-label="{{ t('add_to_list') }}">♡</button>{% endif %}
   <span class="p">{% if it.number.show %}{{ it.number.median }}{% if it.number.confidence == 'low' %} <span class="tag" title="{{ it.number.basis }}">⚠</span>{% endif %}{% endif %}</span>
+  {% if heart %}<button type="button" class="heart js-only" data-code="{{ it.code }}" aria-pressed="false" aria-label="{{ t('add_to_list') }}">♡</button>{% endif %}
 </li>
 {% endmacro %}
 {% block main %}
@@ -91,7 +91,7 @@
     {% for g in groups %}<button type="button" class="chip" data-group="{{ g.key }}">{{ g.name }} <span class="muted">{{ g.count }}</span></button>{% endfor %}
   </div>
   <ul class="items" id="all-items">
-  {% for it in items %}{{ item_row(it, t) }}{% endfor %}
+  {% for it in items %}{{ item_row(it, t, heart=True) }}{% endfor %}
   </ul>
 </section>
 

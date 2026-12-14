@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Malaysia Price Tracker (unofficial) · Penjejak Harga Malaysia (tidak rasmi)</title>
+<title>Harga Terbuka (tidak rasmi · unofficial)</title>
 <link rel="alternate" hreflang="en" href="{{ base_url }}/en/">
 <link rel="alternate" hreflang="ms" href="{{ base_url }}/ms/">
 <script>
   // The visitor's saved choice first, then the browser's language. Never translated live.
   var saved = null;
-  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  try { saved = JSON.parse(localStorage.getItem("lang") || "null"); } catch (e) {}  // saved as JSON by site.js
   var lang = saved || ((navigator.language || "").toLowerCase().indexOf("ms") === 0 ? "ms" : "en");
   location.replace("/" + (lang === "ms" ? "ms" : "en") + "/");
 </script>

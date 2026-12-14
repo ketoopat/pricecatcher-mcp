@@ -15,7 +15,7 @@ UV="${UV:-$HOME/.local/bin/uv}"
 # Wrangler (Cloudflare's command-line tool), pinned. systemd doesn't load nvm, so name node's folder.
 NODE_BIN="${NODE_BIN:-$HOME/.nvm/versions/node/v22.17.1/bin}"
 WRANGLER_VERSION="4.172.1"
-PAGES_PROJECT="harga-malaysia"
+PAGES_PROJECT="harga-terbuka"
 status=0
 
 echo "== ingest"

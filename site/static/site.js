@@ -52,7 +52,13 @@
   var list = store("mylist") || [];  // item codes
 
   // ---------- language memory ----------
-  store("lang", LANG);
+  // Saved only when the page is really shown: a page loaded ahead in the background (see
+  // speculationrules in base.html) must not change the visitor's language before they tap.
+  if (document.prerendering) {
+    document.addEventListener("prerenderingchange", function () { store("lang", LANG); }, { once: true });
+  } else {
+    store("lang", LANG);
+  }
 
   // ---------- light / dark switch ----------
   // With no choice saved, the page follows the phone's setting. A choice that matches the phone's
@@ -730,14 +736,19 @@
     var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
     resultsList.textContent = "";
     if (!words.length) { results.hidden = true; sections.hidden = false; return; }
+    // each word must start a word in the item's names ("sawi" finds Sawi Hijau, not Vesawit)
+    var starts = words.map(function (w) {
+      return new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    });
     var hits = rows.filter(function (li) {
-      return words.every(function (w) { return li.dataset.search.indexOf(w) !== -1; });
+      return starts.every(function (re) { return re.test(li.dataset.search); });
     });
     hits.slice(0, 60).forEach(function (src) {
       var li = src.cloneNode(true);
       li.hidden = false;
       resultsList.appendChild(li);
     });
+    renderHearts();  // the copies carry ♡ too: show which are already in My list
     document.getElementById("q-none-text").textContent = fill(T.search_none, { q: q.value.trim() });
     document.getElementById("q-none").hidden = hits.length > 0;
     results.hidden = false;

@@ -385,7 +385,7 @@ def test_home_everyday_items_come_from_the_rule_and_skip_unknown_codes(built):
     assert 'href="/en/methods/#everyday"' in head and "Malaysian households spend most on" in head
     methods = text(page(built, "/en/methods/"))
     assert "DOSM" in methods and "Their price doesn't move" in methods and 'id="everyday"' in page(built, "/en/methods/")
-    assert "minyak masak paket" in text(page(built, "/ms/methods/"))
+    assert "minyak masak paket" in text(page(built, "/ms/methods/")).lower()
 
 
 def test_home_shows_kpdn_fixed_prices_apart_from_everyday_items(built):
@@ -725,3 +725,43 @@ def test_a_test_address_keeps_search_engines_out(built, published, tmp_path):
                config_dir=write_everyday_config(tmp_path / "config2"))
     robots = (out / "robots.txt").read_text()
     assert "Disallow: /" in robots and "\nAllow" not in robots
+
+
+def test_methods_page_invites_reuse_and_explains_the_v13_numbers(built):
+    s = text(page(built, "/en/methods/"))
+    assert "Use this data" in s and "Journalists" in s and "PriceCatcher (KPDN) via data.gov.my, CC BY 4.0" in s
+    assert "typical price is RM9.00" in s and "about RM8.14" in s  # the one-shop-one-vote example
+    assert "By type of shop" in s and "latest price" in s and "Your list's total" in s
+    raw = page(built, "/en/")
+    nav = raw[raw.index("<nav>"):raw.index("</nav>")]
+    foot = raw[raw.index('<footer'):]
+    assert "/en/status/" not in nav and 'href="/en/status/"' in foot  # Data status lives in the footer
+
+
+def test_public_sans_is_served_from_the_site_with_its_licence(built):
+    css = (built / "static" / "site.css").read_text()
+    for w in ("Regular", "SemiBold", "Bold"):
+        assert (built / "static" / "fonts" / f"PublicSans-{w}.woff2").stat().st_size > 20_000
+        assert f'url("/static/fonts/PublicSans-{w}.woff2")' in css
+    assert "SIL Open Font License" in (built / "static" / "fonts" / "OFL.txt").read_text()
+    assert 'font: var(--fs-base)/1.5 "Public Sans", system-ui' in css  # the phone's font fills in symbols
+    pages = [page(built, "/en/"), css]
+    assert not any("fonts.googleapis" in p or "fonts.gstatic" in p for p in pages)  # no third party
+
+
+def test_every_item_row_can_go_into_my_list_so_search_results_can_too(built):
+    s = page(built, "/en/")
+    rows = s[s.index('id="all-items"'):]
+    rows = rows[:rows.index("</ul>")]
+    assert rows.count("<li ") == rows.count('class="heart js-only"') > 0
+
+
+def test_the_main_address_reads_the_saved_language_as_site_js_saves_it(built):
+    s = (built / "index.html").read_text()
+    assert 'JSON.parse(localStorage.getItem("lang")' in s
+
+
+def test_the_other_language_page_starts_loading_when_the_switch_is_touched(built):
+    s = page(built, "/en/")
+    rules = re.search(r'<script type="speculationrules">(.*?)</script>', s, re.S)
+    assert rules and json.loads(rules.group(1))["prerender"][0]["where"] == {"selector_matches": ".langs a"}
