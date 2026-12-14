@@ -27,7 +27,7 @@ How much of a Malaysian household's spending goes on each kind of thing, from DO
 - Only the subclasses PriceCatcher items can fall into are kept (food and drinks at home, cleaning products, personal care). Check again when DOSM updates the weights (next Household Expenditure Survey).
 
 ## item_cpi_class.csv
-Which CPI subclass (from `cpi_weights.csv`) each PriceCatcher item belongs to. Drafted by ILMU with `uv run python scripts/match_cpi_classes.py`; every draft is `reviewed = no` until a person checks it. Rows marked `reviewed = yes` are never redrafted. `subclass = none` means no subclass fitted.
+Which CPI subclass (from `cpi_weights.csv`) each PriceCatcher item belongs to. Drafted by ILMU with `uv run python scripts/match_cpi_classes.py`; every draft is `reviewed = no` and is used as it is (Aiman, 2026-12-14: no hand review). Rows marked `reviewed = yes` are never redrafted. `subclass = none` means no subclass fitted.
 
 ## price_controlled.csv
 Goods with a standing (all-year) government price. The home page shows them apart, in a "Fixed prices set by KPDN" box below Everyday items, with the price listed here; they're never chosen as everyday items (their price doesn't move, so it's a guide to what shops may charge, not a price to compare). An item is listed only when **both** KPDN's own list of controlled goods says so **and** PriceCatcher shows nearly every shop at that price. Festive maximum price schemes (SHMMP: Chinese New Year, Hari Raya, Kaamatan/Gawai, Deepavali, Christmas) last about a week and aren't listed.

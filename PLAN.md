@@ -270,9 +270,9 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 - **URLs:** `/en/…` and `/ms/…` (`ms` is the standard code for Malay). Each page links to its other-language version.
 - **Toggle:** defaults to the browser's language, and remembers the visitor's choice.
 - **Format:** "RM8.60" in both. Dates as "12 Dec 2026" / "12 Dis 2026".
-- **Interface text:** a translations file (key, EN, BM). ILMU drafts the BM, then it's reviewed by hand.
+- **Interface text:** a translations file (key, EN, BM). ILMU drafts the BM. (Aiman, 2026-12-14: ILMU's drafts are used as they are, with no line-by-line hand review; `reviewed = no` stays on them, so they can still be redrafted when the prompt or style guide improves.)
 - **Item names and shop types:** from the shared glossary (Phase 3). Official BM names are kept exactly.
-- **Methods page and disclaimers:** ILMU drafts, then a line-by-line review. These carry the trust and legal weight.
+- **Methods page and disclaimers:** ILMU drafts, used as they are (same decision as above).
 - **Guardrails:**
   - Translate once, at build time. **Never translate live** per visitor.
   - CI checks that every key has both languages.
@@ -280,7 +280,7 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 
 **Stop point:**
 - watch 2–3 non-technical people use it, in **both** languages, and note where they get confused
-- have a native Malay speaker read the BM Methods page
+- ~~have a native Malay speaker read the BM Methods page~~ dropped 2026-12-14: Aiman chose to use ILMU's BM as it is; BM problems the testers notice still get fixed through the prompt or the style guide
 
 **Noted for the build:** round for display only, and show a tiny negative change that rounds to zero as `0.0%`, not `-0.0%` (seen: Johor's index, Phase 4 stop point).
 
@@ -300,7 +300,7 @@ data.gov.my ──► 1 Ingest ──► 2 Quality gates ──► 3 Clean ─�
 - **Plain words** (Aiman approved): "typical price" / "harga biasa" instead of "median price" on pages; "⚠ Based on only N shops" / "⚠ Berdasarkan N kedai sahaja" instead of "low confidence"; "Half the shops charge between X and Y"; "▲ Up 3.9% vs the 4 weeks before". Copy for AI, the CSV and the Methods page keep the precise words (median, confidence).
 - **Each area card:** the answer first, a comparison line (district · state · Malaysia), trends, Share, then the cheapest shops with a shop-type filter (the top 10 overall, plus the top 5 of each shop type, all from the published ranking with their published rank).
 - **Filters kept to three:** my area, item group chips on the home page, shop type on the cheapest shops. No filter panel.
-- **Home page:** search first (results replace the page while typing), my area, my list, everyday items (Aiman, 2026-12-14: chosen by rule, not by hand. The 12 kinds of goods households spend most on, from DOSM's CPI weights (`config/cpi_weights.csv`, Household Expenditure Survey 2022), one item each: the one sold in the most shops. Items are matched to kinds in `config/item_cpi_class.csv` (drafted by ILMU, reviewed by Aiman). Personal care is skipped (its share is mostly things PriceCatcher doesn't track); each item needs normal national confidence and a number in 12+ states), a "Fixed prices set by KPDN" box below it (packet cooking oil RM2.50, coarse sugar RM2.85, fine sugar RM2.95, from `config/price_controlled.csv`, checked against KPDN's list and the data; never in the everyday 12; the build warns if a typical price stops matching),  prices moving in the visitor's state (biggest rises and falls vs the 4 weeks before, normal confidence only), all items by group, then the price level. Items missing from the source lookup aren't listed (their pages stay).
+- **Home page:** search first (results replace the page while typing), my area, my list, everyday items (Aiman, 2026-12-14: chosen by rule, not by hand. The 12 kinds of goods households spend most on, from DOSM's CPI weights (`config/cpi_weights.csv`, Household Expenditure Survey 2022), one item each: the one sold in the most shops. Items are matched to kinds in `config/item_cpi_class.csv` (drafted by ILMU and used as they are, Aiman 2026-12-14). Personal care is skipped (its share is mostly things PriceCatcher doesn't track); each item needs normal national confidence and a number in 12+ states), a "Fixed prices set by KPDN" box below it (packet cooking oil RM2.50, coarse sugar RM2.85, fine sugar RM2.95, from `config/price_controlled.csv`, checked against KPDN's list and the data; never in the everyday 12; the build warns if a typical price stops matching),  prices moving in the visitor's state (biggest rises and falls vs the 4 weeks before, normal confidence only), all items by group, then the price level. Items missing from the source lookup aren't listed (their pages stay).
 - **Coming back:** ♡ My list (in the browser only), "prices moving", Share (the phone's share menu, else WhatsApp), add to home screen (web app manifest and a network-first service worker: always fresh online, last pages seen offline).
 - **Still plain HTML underneath:** everything the script adds is marked `js-only`; without it, every number is still on the page.
 - **Later:** a price-over-time chart would need a v1.4 series.
