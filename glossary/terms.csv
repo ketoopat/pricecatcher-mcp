@@ -3,6 +3,7 @@ source_credit,"Source: PriceCatcher (KPDN) via data.gov.my, CC BY 4.0","Sumber: 
 not_affiliated,Not affiliated with KPDN or data.gov.my.,Tidak berkaitan dengan KPDN atau data.gov.my.,yes,"BM drafted by ilmu-v3.1 and ilmu-glm-5.3, chosen by Aiman on 2026-12-12"
 survey_prices,"These are survey prices reported to KPDN, not guaranteed shelf prices.","Ini ialah harga tinjauan yang dilaporkan kepada KPDN, bukan jaminan harga sebenar di kedai.",yes,"BM drafted by ilmu-v3.1 and ilmu-glm-5.3, chosen by Aiman on 2026-12-12"
 median_price,Middle price,Harga pertengahan,yes,"Chosen by Aiman on 2026-12-14 (was 'Harga median', 2026-12-12). Also for 'median' and 'middle price' on their own. English 'Middle price' chosen by Aiman on 2026-12-14 (was 'Median price')."
+market_price,Market price,Harga pasaran,yes,Plain word for the median on pages. Chosen by Aiman on 2026-12-14 (was 'Typical price' / 'Harga biasa'; shoppers read 'harga biasa' as the price before a promotion). Never 'harga biasa' for a price.
 typical_range,Typical range,Julat biasa,yes,"BM drafted by ilmu-v3.1 and ilmu-glm-5.3, chosen by Aiman on 2026-12-12"
 low_confidence,Low confidence,Keyakinan rendah,yes,"BM drafted by ilmu-v3.1 and ilmu-glm-5.3, chosen by Aiman on 2026-12-12"
 not_enough_data,Not enough data ({n_shops} shops). Try {state}.,Data tidak mencukupi ({n_shops} kedai). Cuba {state}.,yes,"BM drafted by ilmu-v3.1 and ilmu-glm-5.3, chosen by Aiman on 2026-12-12"

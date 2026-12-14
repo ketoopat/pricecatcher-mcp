@@ -127,7 +127,7 @@ export function register(server: McpServer, env: Env) {
   }));
 
   server.registerTool("price_summary", {
-    title: "Typical price of an item in an area",
+    title: "Market price of an item in an area",
     description: "The middle price (median across shops), the range where half the shops are, the number of shops and reports, " +
       "and the confidence for one item in Malaysia, a state or a district, over the last 28 days. Also gives the state and Malaysia " +
       "for comparison. Always quote data_as_of and n_shops with the price, and say these are survey prices, not shelf prices.",

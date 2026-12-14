@@ -1,6 +1,6 @@
 # Data contract
 
-**Status:** APPROVED v1.3 (signed off by Aiman, 2026-12-14; v1.2 on 2026-12-12). Any change from here needs a new version and Aiman's approval. Changes are listed at the end.
+**Status:** APPROVED v1.3.1 (wording, Aiman, 2026-12-14; v1.3 signed off 2026-12-14; v1.2 on 2026-12-12). Any change from here needs a new version and Aiman's approval. Changes are listed at the end.
 **Scope:** what the source gives us (Part A), and what this project promises (Part B). Every later test checks against this page. If the data or a decision changes, change this page first.
 
 Facts in Part A were checked on 2026-12-12 against `explore/data` (Jun 2023, Nov 2025 – 11 Dec 2026) and the server's HTTP headers. You can re-run the queries in `explore/contract_checks.sql`.
@@ -135,7 +135,7 @@ At state level, only W.P. Labuan (and Perlis for eggs) falls under 15. Labuan ha
 - Total = the sum of each item's published median in that area.
 - Shown only if **every** item has a number there; otherwise the items without one are named and the state is suggested.
 - Confidence = the lowest confidence among its items.
-- Shown with: "the cost if you paid the typical price for each item, not the price at any one shop."
+- Shown with: "the cost if you paid the market price for each item, not the price at any one shop."
 - No new table: built from published medians, so the website and the MCP (`basket_cost`) give the same answer.
 
 ### B8. Attribution and disclaimers
@@ -149,7 +149,7 @@ Shown on every page, every MCP answer and every CSV. The BM versions are to be d
 ### B8a. Numbers that don't come from PriceCatcher (v1.3, C13)
 - Shown only with their source named, from a hand-checked config file that records the date checked.
 - Today: KPDN's fixed prices (`config/price_controlled.csv`: packet cooking oil 1kg RM2.50, coarse white sugar 1kg RM2.85, fine white sugar 1kg RM2.95). An item is listed only when KPDN's list **and** the data agree (nearly every shop at that price).
-- The website build warns, without blocking, when an item's typical price stops matching its listed price.
+- The website build warns, without blocking, when an item's market price stops matching its listed price.
 
 ### B9. What we don't promise
 - that a price is what you'll pay today in a given shop
@@ -186,4 +186,5 @@ Shown on every page, every MCP answer and every CSV. The BM versions are to be d
 | v1.0 | 2026-12-12 | First approved version |
 | v1.1 | 2026-12-12 | C1b: per-state volume compares **28-day** shop counts (warn below 80% of the previous 28 days) instead of rolling 7-day totals. Measured on Jan–Dec 2026: 7-day counts halve in any week without its big survey day, giving 127 false alarms in a year; the 28-day rule gave none, including through the 9-day October outage. |
 | v1.3 | 2026-12-14 | Phase 6 decisions. C10 / B7a: prices by shop type (national, state). C11 / B7: each ranked shop's latest price and date; rankings stated as state and district only. C12 / B7b: basket cost rule. C13 / B8a: KPDN fixed prices shown from a hand-checked file. |
+| v1.3.1 | 2026-12-14 | Wording only, no rule changes: the median is shown on pages as "market price" / "harga pasaran" (was "typical price" / "harga biasa", which shoppers read as the price before a promotion). Aiman. |
 | v1.2 | 2026-12-12 | Phase 4 decisions. C4: index items need ≥15 matched shops, every qualifying item counts equally, an area index needs ≥50 items. C7: national level added to Area (B3). C8: trend formula and comparison windows (B5). C9: load a year of history. B3 Window: when an earlier window counts as covered. Part A fact corrected: one Borong shop did report prices (Nov 2025 – Feb 2026); B2 already keeps it out. |

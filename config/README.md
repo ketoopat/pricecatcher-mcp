@@ -34,4 +34,4 @@ Goods with a standing (all-year) government price. The home page shows them apar
 
 - Checked 2026-12-14 against KPDN's "Barang-barang Kawalan" page (kpdn.gov.my, undated) and the data since Nov 2025.
 - Left out on purpose: wheat flour (KPDN lists RM1.35/kg, but the packed flour PriceCatcher tracks sells at RM2.89 to RM3.80, so it isn't that product); local rice "SST 5%" (a flat RM26.00/10kg in the data, but not on KPDN's list, and only 32 to 121 shops report it); chicken (a controlled good for supply, with no price); eggs (price control ended in 2025).
-- The site warns at build time if an item's typical price no longer equals `price_rm`, which may mean the control changed. Check KPDN when that happens.
+- The site warns at build time if an item's market price no longer equals `price_rm`, which may mean the control changed. Check KPDN when that happens.
