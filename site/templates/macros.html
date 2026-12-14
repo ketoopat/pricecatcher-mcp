@@ -1,41 +1,69 @@
-{% macro price_card(b, t, heading=None) %}
-<div class="card">
-  {% if heading %}<h2 id="{{ b.anchor }}">{{ heading }}</h2>{% endif %}
-  {% set n = b.number %}
-  {% if n.show %}
-    <div class="median">{{ n.median }}</div>
-    <div class="sub">{{ t('median_price') }} · {{ n.shops_text }} · {{ n.reports_text }}</div>
-    <div class="conf conf-{{ n.confidence }}">{{ n.label }}{% if n.confidence == 'low' %} <span class="muted">({{ t('confidence_low_help') }})</span>{% endif %}</div>
-    <div class="range">{{ t('p25_p75', low=n.low, high=n.high) }}</div>
-  {% else %}
-    <div class="nonum">{{ n.message }}</div>
-  {% endif %}
-  <ul class="trends">
-  {% for tr in b.trends %}
-    {% if tr.show %}
-    <li><span class="chg {{ tr.direction }}">{{ tr.change }}</span> {{ tr.comparison }} <span class="muted">({{ tr.matched }}{% if tr.low %}; {{ t('low_confidence') }}{% endif %})</span></li>
-    {% else %}
-    <li class="muted">{{ tr.comparison }}: {{ t('trend_none') }}</li>
-    {% endif %}
-  {% endfor %}
-  </ul>
-</div>
+{% macro trend_list(b, t) %}
+{% set shown = b.trends|selectattr('show')|list %}
+{% if shown %}
+<ul class="trends">
+{% for tr in shown %}
+  <li><span class="chg {{ tr.direction }}">{% if tr.arrow %}<span class="arrow" aria-hidden="true">{{ tr.arrow }}</span> {% endif %}{{ tr.words }}</span> {{ tr.comparison }} <span class="muted">· {{ tr.matched }}</span></li>
+{% endfor %}
+</ul>
+{% elif b.number.show %}
+<p class="muted small">{{ t('trend_none') }}</p>
+{% endif %}
 {% endmacro %}
 
-{% macro ranking(r, t, show_district=True) %}
+{% macro answer(b, t) %}
+{% set n = b.number %}
+{% if n.show %}
+  <div class="median">{{ n.median }} <span class="unitword">{{ t('typical_price') }}</span></div>
+  <div class="range">{{ n.range_text }}</div>
+  <div class="basis basis-{{ n.confidence }}">{{ n.basis }}</div>
+{% else %}
+  <div class="nonum">{{ n.message }}</div>
+{% endif %}
+{% if b.strip %}
+<p class="strip">
+{% for a in b.strip %}<span class="{{ 'cur' if a.current else '' }}">{{ a.name }} <strong>{{ a.price }}</strong></span>{% if not loop.last %} · {% endif %}{% endfor %}
+</p>
+{% endif %}
+{{ trend_list(b, t) }}
+{% endmacro %}
+
+{% macro cheapest(r, t, show_district=True) %}
 {% if r.shops %}
-<table class="rank">
-  <thead><tr><th>{{ t('rank') }}</th><th>{{ t('shop') }}</th><th>{{ t('shop_type') }}</th>{% if show_district %}<th>{{ t('district') }}</th>{% endif %}<th class="num">{{ t('price') }}</th><th class="num">{{ t('reports') }}</th></tr></thead>
-  <tbody>
-  {% for s in r.shops %}
-  <tr><td>{{ s.rank }}</td><td>{{ s.name }}</td><td>{{ s.type }}</td>{% if show_district %}<td>{{ s.district }}</td>{% endif %}<td class="num">{{ s.price }}</td><td class="num">{{ s.reports }}</td></tr>
-  {% endfor %}
-  </tbody>
-</table>
-{% if r.note %}<p class="muted">{{ r.note }}</p>{% endif %}
+{% if r.types|length > 1 %}
+<div class="chips js-only" role="group" aria-label="{{ t('filter_shop_type') }}">
+  <button type="button" class="chip on" data-type="">{{ t('all') }}</button>
+  {% for key, label in r.types %}<button type="button" class="chip" data-type="{{ key }}">{{ label }}</button>{% endfor %}
+</div>
+{% endif %}
+<ol class="shops">
+{% for s in r.shops %}
+  <li data-type="{{ s.type_key }}"{% if not s.top %} class="extra"{% endif %}>
+    <span class="rk">{{ s.rank }}</span>
+    <span class="nm">{{ s.name }}<small>{{ s.type }}{% if show_district %} · {{ s.district }}{% endif %} · {{ t('n_reports', n_reports=s.reports) }}</small></span>
+    <span class="pr">{{ s.price }}</span>
+    <button type="button" class="star js-only" data-shop="{{ s.code }}" data-state="{{ s.state_slug }}" aria-pressed="false" aria-label="{{ t('add_shop') }}: {{ s.name }}">☆</button>
+  </li>
+{% endfor %}
+</ol>
+<p class="muted small">{% if r.note %}{{ r.note }} {% endif %}{{ t('rank_note') }}</p>
 {% else %}
 <p class="muted">{{ t('cheapest_none') }}</p>
 {% endif %}
+{% endmacro %}
+
+{% macro area_card(b, t, show_district=True, heading=None) %}
+<section class="card"{% if b.anchor %} id="{{ b.anchor }}" data-district="{{ b.anchor }}"{% endif %} data-level="{{ b.level }}">
+  {% if heading %}<h2 class="cardhead">{{ heading }}</h2>{% endif %}
+  {{ answer(b, t) }}
+  {% if b.share %}
+  <p class="share"><a class="btn sharebtn" href="{{ b.share.whatsapp }}" target="_blank" rel="noopener" data-text="{{ b.share.text }}" data-url="{{ b.share.url }}">{{ t('share') }} ↗</a></p>
+  {% endif %}
+  {% if b.number.show or b.ranking.shops %}
+  <h3>{{ t('cheapest_title') }}</h3>
+  {{ cheapest(b.ranking, t, show_district) }}
+  {% endif %}
+</section>
 {% endmacro %}
 
 {% macro copy_for_ai(ai, t) %}

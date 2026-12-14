@@ -1,29 +1,53 @@
 <!DOCTYPE html>
-<html lang="{{ html_lang }}">
+<html lang="{{ html_lang }}" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title == t('site_name') %}{{ title }}{% else %}{{ title }} · {{ t('site_name') }}{% endif %}</title>
 <meta name="description" content="{{ t('site_tagline') }}">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="canonical" href="{{ base_url }}{{ path }}">
 <link rel="alternate" hreflang="{{ html_lang }}" href="{{ base_url }}{{ path }}">
 <link rel="alternate" hreflang="{{ 'en' if other_lang == 'en' else 'ms' }}" href="{{ base_url }}{{ other_path }}">
-<link rel="stylesheet" href="/static/site.css">
-<script src="/static/site.js" defer></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="stylesheet" href="{{ assets['site.css'] }}">
+<script>
+  // Before the page draws: mark that the script runs, and if the visitor has saved an area,
+  // show placeholders (not the all-Malaysia prices) until that area's prices arrive.
+  (function () {
+    var c = "js";
+    try { var a = JSON.parse(localStorage.getItem("area") || "null"); if (a && a.stateSlug) c += " has-area area-loading"; } catch (e) {}
+    document.documentElement.className = c;
+    // light or dark, if the visitor chose one with the switch; otherwise follow the phone's setting
+    try { var th = JSON.parse(localStorage.getItem("theme") || "null"); if (th === "light" || th === "dark") document.documentElement.setAttribute("data-theme", th); } catch (e) {}
+  })();
+</script>
+<script type="application/json" id="i18n">{{ i18n|safe }}</script>
+<script src="{{ assets['site.js'] }}" defer></script>
 </head>
-<body>
+<body data-lang="{{ lang }}" data-items-root="{{ items_root }}" data-my-shops="{{ my_shops_url }}">
+<a class="skip" href="#main">{{ t('skip_to_content') }}</a>
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="/{{ lang }}/">{{ t('site_name') }}</a>
     <nav>
+      <a href="{{ my_shops_url }}">{{ t('my_shops_title') }}</a>
       <a href="/{{ lang }}/methods/">{{ t('nav_methods') }}</a>
       <a href="/{{ lang }}/status/">{{ t('nav_status') }}</a>
-      <a class="lang" href="{{ other_path }}" hreflang="{{ other_lang }}" data-lang="{{ other_lang }}">{{ t('lang_switch') }}</a>
+      <span class="langs" aria-label="Language / Bahasa">
+        {% if lang == 'en' %}<span class="cur" aria-current="true">EN</span><a href="{{ other_path }}" hreflang="ms" data-lang="ms" lang="ms" title="Bahasa Melayu">BM</a>
+        {% else %}<a href="{{ other_path }}" hreflang="en" data-lang="en" lang="en" title="English">EN</a><span class="cur" aria-current="true">BM</span>{% endif %}
+      </span>
+      <button type="button" class="themebtn js-only" id="theme" aria-pressed="false" aria-label="{{ t('dark_mode') }}" title="{{ t('dark_mode') }}"><span aria-hidden="true">☾</span></button>
     </nav>
   </div>
 </header>
-<div class="asof"><div class="wrap">{{ t('data_as_of', date=as_of) }}{% if pinned %} · <strong>{{ t('status_pinned') }}</strong>{% endif %}</div></div>
-<main class="wrap">
+<div class="asof"><div class="wrap">{{ t('data_as_of', date=as_of) }} · {{ t('updated_nightly') }}{% if pinned %} · <strong>{{ t('status_pinned') }}</strong>{% endif %}</div></div>
+<main class="wrap" id="main">
 {% block main %}{% endblock %}
 </main>
 <footer class="wrap foot">

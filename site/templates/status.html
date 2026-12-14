@@ -4,7 +4,7 @@
 <table class="kv">
   <tr><th>{{ t('status_as_of') }}</th><td>{{ as_of }}</td></tr>
   <tr><th>{{ t('status_published') }}</th><td>{{ published }} (UTC) · {{ version }} · {{ git_commit }}</td></tr>
-  <tr><th>{{ t('status_verify') }}</th><td class="{{ 'ok' if verify_ok else 'bad' }}">{{ t('status_ok') if verify_ok else t('status_failed') }}</td></tr>
+  <tr><th>{{ t('status_verify') }}</th><td class="{{ '' if verify_ok else 'state-bad' }}">{{ '✓ ' ~ t('status_ok') if verify_ok else '✗ ' ~ t('status_failed') }}</td></tr>
 </table>
 {% if pinned %}<p><strong>{{ t('status_pinned') }}</strong></p>{% endif %}
 <h2>{{ t('status_checks') }}</h2>
@@ -12,7 +12,7 @@
   <thead><tr><th>{{ t('status_check') }}</th><th>{{ t('status_result') }}</th><th>{{ t('status_details') }}</th></tr></thead>
   <tbody>
   {% for c in checks %}
-  <tr><td><code>{{ c.name }}</code></td><td class="{{ c.css }}">{{ c.label }}</td><td>{{ c.summary }}</td></tr>
+  <tr><td><code>{{ c.name }}</code></td><td class="state-{{ c.css }}">{{ {'ok': '✓', 'warn': '!', 'bad': '✗'}[c.css] }} {{ c.label }}</td><td>{{ c.summary }}</td></tr>
   {% endfor %}
   </tbody>
 </table>

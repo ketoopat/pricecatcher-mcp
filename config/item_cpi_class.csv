@@ -1,0 +1,797 @@
+item_code,item_bm,item_en,unit,item_group,subclass,reviewed,notes
+1,AYAM BERSIH - STANDARD,Whole dressed chicken - standard,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2,AYAM BERSIH - SUPER,Whole dressed chicken - super,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+3,AYAM HIDUP,,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+9,DAGING KAMBING BEBIRI IMPORT BERTULANG (MUTTON) (AUSTRALIA - KOTAK),Imported bone-in mutton (Australia - box),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+10,DAGING KAMBING BEBIRI IMPORT BERTULANG (MUTTON) (NEW ZEALAND - KOTAK),Imported bone-in mutton (New Zealand - box),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+11,DAGING KAMBING BEBIRI IMPORT TANPA TULANG (MUTTON) (TIDAK TERMASUK PAHA - AUSTRALIA),Imported boneless mutton (excluding leg - Australia),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+12,DAGING KAMBING BEBIRI IMPORT TANPA TULANG (MUTTON) (TIDAK TERMASUK PAHA - NEW ZEALAND),Imported boneless mutton (excluding leg - New Zealand),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+14,DAGING KERBAU IMPORT (INDIA) * (TOP SIDE),Imported buffalo meat (India) (top side),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+16,BETIK BIASA,Papaya - regular,1kg,BARANGAN SEGAR,01161,no,drafted by ilmu-glm-5.3 on 2026-12-14
+18,PISANG BERANGAN,Banana (berangan),1kg,BARANGAN SEGAR,01161,no,drafted by ilmu-glm-5.3 on 2026-12-14
+19,PISANG EMAS,Banana (pisang emas),1kg,BARANGAN SEGAR,01161,no,drafted by ilmu-glm-5.3 on 2026-12-14
+20,TEMBIKAI MERAH BERBIJI,Red watermelon (seeded),1kg,BARANGAN SEGAR,01161,no,drafted by ilmu-glm-5.3 on 2026-12-14
+21,TEMBIKAI MERAH TANPA BIJI,Red watermelon (seedless),1kg,BARANGAN SEGAR,01161,no,drafted by ilmu-glm-5.3 on 2026-12-14
+22,DRAGON FRUIT MERAH,Red dragon fruit,1kg,BARANGAN SEGAR,01161,no,drafted by ilmu-glm-5.3 on 2026-12-14
+24,TEMBIKAI SUSU,Honeydew melon (tembikai susu),1kg,BARANGAN SEGAR,01161,no,drafted by ilmu-glm-5.3 on 2026-12-14
+25,NENAS BIASA (JOSAPINE/MORRIS/SARAWAK),Pineapple - regular (Josapine/Morris/Sarawak),1 biji,BARANGAN SEGAR,01161,no,drafted by ilmu-glm-5.3 on 2026-12-14
+26,ANGGUR HIJAU BERBIJI,Green grapes (seeded),1kg,BARANGAN SEGAR,01165,no,drafted by ilmu-glm-5.3 on 2026-12-14
+27,ANGGUR MERAH BERBIJI,Red grapes (seeded),1kg,BARANGAN SEGAR,01165,no,drafted by ilmu-glm-5.3 on 2026-12-14
+31,LAI KUNING (SAIZ M),Yellow jackfruit (lai) (size M),1 biji,BARANGAN SEGAR,01161,no,drafted by ilmu-glm-5.3 on 2026-12-14
+38,JAMBU BATU BERBIJI,Guava (jambu batu) - seeded,1kg,BARANGAN SEGAR,01161,no,drafted by ilmu-glm-5.3 on 2026-12-14
+39,JAMBU BATU TANPA BIJI,Guava (jambu batu) - seedless,1kg,BARANGAN SEGAR,01161,no,drafted by ilmu-glm-5.3 on 2026-12-14
+43,IKAN BAWAL HITAM (ANTARA 2 HINGGA 5 EKOR SEKILOGRAM),Black pomfret (2 to 5 fish per kilogram),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+47,IKAN CENCARU (ANTARA 4 HINGGA 6 EKOR SEKILOGRAM),Cencaru (4 to 6 fish per kilogram),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+49,IKAN GELAMA (ANTARA 5 HINGGA 10 EKOR SEKILOGRAM),Gelama (5 to 10 fish per kilogram),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+51,IKAN JENAHAK (≥ 1 KILOGRAM SEEKOR),,1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+52,KEPALA IKAN JENAHAK,Jenahak fish head,1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+55,IKAN KEMBUNG KECIL/PELALING (ANTARA 10 HINGGA 18 EKOR SEKILOGRAM),Indian mackerel kembung/pelaling (10 to 18 fish per kilogram),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+60,IKAN MERAH (≥ 1 KILOGRAM SEEKOR),Red snapper (≥ 1 kilogram per fish),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+64,KEPALA IKAN MERAH,Red snapper fish head,1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+65,IKAN KERAPU (ANTARA 2 HINGGA 5 EKOR SEKILOGRAM),,1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+66,IKAN PARANG (ANTARA 1 HINGGA 3 EKOR SEKILOGRAM),,1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+68,IKAN PARI (KEPINGAN),,1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+69,IKAN SELAR KUNING (≥ 11 EKOR SEKILOGRAM),Yellowstripe scad (≥ 11 fish per kilogram),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+70,IKAN SELAR/PELATA (≤ 7 EKOR SEKILOGRAM),Selar/pelata (≤ 7 fish per kilogram),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+71,IKAN SELAYANG/SARDIN (≥ 13 EKOR SEKILOGRAM),,1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+73,IKAN SENANGIN (ANTARA 2 HINGGA 8 EKOR SEKILOGRAM),,1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+78,IKAN TAMBAN BELURU (ANTARA 10 HINGGA 19 EKOR SEKILOGRAM),,1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+79,IKAN TENGGIRI PAPAN (ANTARA 1 HINGGA 2 EKOR SEKILOGRAM),,1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+82,IKAN TENGGIRI BATANG (ANTARA 1 HINGGA 2 EKOR SEKILOGRAM),,1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+83,IKAN TONGKOL/AYA/KAYU HITAM (ANTARA 1 HINGGA 2 EKOR SEKILOGRAM),,1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+87,IKAN HARUAN (ANTARA 2 HINGGA 5 EKOR SEKILOGRAM),,1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+88,IKAN KELI (ANTARA 2 HINGGA 5 EKOR SEKILOGRAM),Catfish (ikan keli) (2 to 5 fish per kg),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+89,IKAN TILAPIA HITAM (ANTARA 2 HINGGA 5 EKOR SEKILOGRAM),,1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+92,CILI HIJAU,Green chilli,1kg,BARANGAN SEGAR,01172,no,drafted by ilmu-glm-5.3 on 2026-12-14
+93,CILI MERAH - KULAI,Red chilli - kulai,1kg,BARANGAN SEGAR,01172,no,drafted by ilmu-glm-5.3 on 2026-12-14
+94,CILI MERAH - MINYAK,Red chilli - minyak,1kg,BARANGAN SEGAR,01172,no,drafted by ilmu-glm-5.3 on 2026-12-14
+95,HALIA BASAH (TUA),Mature ginger (fresh),1kg,BARANGAN SEGAR,01174,no,drafted by ilmu-glm-5.3 on 2026-12-14
+96,KACANG BENDI,Okra (lady's fingers),1kg,BARANGAN SEGAR,01172,no,drafted by ilmu-glm-5.3 on 2026-12-14
+97,KACANG BUNCIS,Green beans (buncis),1kg,BARANGAN SEGAR,01173,no,drafted by ilmu-glm-5.3 on 2026-12-14
+98,KACANG PANJANG,Long beans (kacang panjang),1kg,BARANGAN SEGAR,01173,no,drafted by ilmu-glm-5.3 on 2026-12-14
+101,KELAPA BIJI,Whole coconut,1 biji,BARANGAN SEGAR,01168,no,drafted by ilmu-glm-5.3 on 2026-12-14
+102,KELAPA PARUT (BIASA),Grated coconut (regular),1kg,BARANGAN SEGAR,01168,no,drafted by ilmu-glm-5.3 on 2026-12-14
+103,SANTAN KELAPA SEGAR (BIASA),Fresh coconut milk (regular),1kg,BARANGAN SEGAR,01169,no,drafted by ilmu-glm-5.3 on 2026-12-14
+104,KUBIS BULAT IMPORT (CHINA),Round cabbage imported (China),1kg,BARANGAN SEGAR,01171,no,drafted by ilmu-glm-5.3 on 2026-12-14
+105,KUBIS BULAT (TEMPATAN),Round cabbage (local),1kg,BARANGAN SEGAR,01171,no,drafted by ilmu-glm-5.3 on 2026-12-14
+108,KUNYIT HIDUP,Fresh turmeric,1kg,BARANGAN SEGAR,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+109,LOBAK MERAH,Carrot,1kg,BARANGAN SEGAR,01174,no,drafted by ilmu-glm-5.3 on 2026-12-14
+112,TERUNG PANJANG,Long brinjal (terung panjang),1kg,BARANGAN SEGAR,01172,no,drafted by ilmu-glm-5.3 on 2026-12-14
+113,TIMUN,Cucumber,1kg,BARANGAN SEGAR,01172,no,drafted by ilmu-glm-5.3 on 2026-12-14
+114,TOMATO,Tomato,1kg,BARANGAN SEGAR,01172,no,drafted by ilmu-glm-5.3 on 2026-12-14
+118,TELUR AYAM GRED A (BERAT 65.0 GM HINGGA 69.9 GM SEBIJI),Chicken eggs grade A (weight 65.0 g to 69.9 g each),10 biji,BARANGAN SEGAR,01148,no,drafted by ilmu-glm-5.3 on 2026-12-14
+119,TELUR AYAM GRED B (BERAT 60.0 GM HINGGA 64.9 GM),Chicken eggs grade B (weight 60.0 g to 64.9 g),10 biji,BARANGAN SEGAR,01148,no,drafted by ilmu-glm-5.3 on 2026-12-14
+120,TELUR AYAM GRED C (BERAT 55.0 GM HINGGA 59.9 GM SEBIJI),Chicken eggs grade C (weight 55.0 g to 59.9 g each),10 biji,BARANGAN SEGAR,01148,no,drafted by ilmu-glm-5.3 on 2026-12-14
+124,TELUR PUYUH,,15 Biji,BARANGAN SEGAR,01148,no,drafted by ilmu-glm-5.3 on 2026-12-14
+125,TELUR ITIK,,10 biji,BARANGAN SEGAR,01148,no,drafted by ilmu-glm-5.3 on 2026-12-14
+129,BAWANG BESAR KUNING/HOLLAND,Yellow onion/Holland onion,1kg,BARANGAN KERING,01174,no,drafted by ilmu-glm-5.3 on 2026-12-14
+131,BAWANG KECIL MERAH ROSE IMPORT (INDIA),Rose small red onion imported (India),1kg,BARANGAN KERING,01174,no,drafted by ilmu-glm-5.3 on 2026-12-14
+132,BAWANG KECIL MERAH IMPORT (THAILAND),Small red onion imported (Thailand),1kg,BARANGAN KERING,01174,no,drafted by ilmu-glm-5.3 on 2026-12-14
+148,IKAN BILIS GRED B (KOPEK),,1kg,BARANGAN KERING,01132,no,drafted by ilmu-glm-5.3 on 2026-12-14
+152,KACANG HIJAU (IMPORT),Green mung beans (kacang hijau) (imported),1kg,BARANGAN KERING,01199,no,drafted by ilmu-glm-5.3 on 2026-12-14
+154,SERBUK KUNYIT (TIDAK BERBUNGKUS),,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+155,SERBUK CILI (TIDAK BERBUNGKUS),,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+160,UBI KENTANG RUSSET,,1kg,BARANGAN KERING,01175,no,drafted by ilmu-glm-5.3 on 2026-12-14
+171,KORDIAL SUNQUICK (OREN),,840 ml,MINUMAN,01290,no,drafted by ilmu-glm-5.3 on 2026-12-14
+180,TEH BOH (UNCANG),Boh tea (tea bags),100 beg,MINUMAN,01230,no,drafted by ilmu-glm-5.3 on 2026-12-14
+190,SARDIN CAP AYAM (SOS TOMATO),,155 g,BARANGAN BERBUNGKUS,01133,no,drafted by ilmu-glm-5.3 on 2026-12-14
+191,SARDIN CAP AYAM (SOS TOMATO),Ayam brand sardines in tomato sauce (can),425 g,BARANGAN BERBUNGKUS,01133,no,drafted by ilmu-glm-5.3 on 2026-12-14
+192,SARDIN CAP KING CUP (SOS TOMATO),,155 g,BARANGAN BERBUNGKUS,01133,no,drafted by ilmu-glm-5.3 on 2026-12-14
+193,SARDIN CAP KING CUP (SOS TOMATO),King Cup brand sardines in tomato sauce (can),425 g,BARANGAN BERBUNGKUS,01133,no,drafted by ilmu-glm-5.3 on 2026-12-14
+195,MACKAREL CAP AYAM (SOS TOMATO),,425 g,BARANGAN BERBUNGKUS,01133,no,drafted by ilmu-glm-5.3 on 2026-12-14
+197,MACKAREL CAP KING CUP (SOS TOMATO),,425 g,BARANGAN BERBUNGKUS,01133,no,drafted by ilmu-glm-5.3 on 2026-12-14
+199,TUNA CAP TC BOY (SANDWICH DELITE),,150 g,BARANGAN BERBUNGKUS,01133,no,drafted by ilmu-glm-5.3 on 2026-12-14
+201,JEM STRAWBERI LADY'S CHOICE,Lady's Choice strawberry jam,400 g,BARANGAN BERBUNGKUS,01183,no,drafted by ilmu-glm-5.3 on 2026-12-14
+202,SERI KAYA YEO'S,,480 g,BARANGAN BERBUNGKUS,01183,no,drafted by ilmu-glm-5.3 on 2026-12-14
+203,MAINLAND CHESDALE CHEDDAR CHEESE SPREAD 12 CHEDDAR,Mainland Chesdale cheddar cheese spread 12 cheddar,250 g,BARANGAN BERBUNGKUS,01145,no,drafted by ilmu-glm-5.3 on 2026-12-14
+204,KRAFT HI - CALCIUM SINGLES PROCESSED CHEESE 12 SLICES,,250 g,BARANGAN BERBUNGKUS,01145,no,drafted by ilmu-glm-5.3 on 2026-12-14
+205,MARJERIN DAISY,Daisy margarine,480 g,BARANGAN BERBUNGKUS,01153,no,drafted by ilmu-glm-5.3 on 2026-12-14
+206,MARJERIN PLANTA,Planta margarine,480 g,BARANGAN BERBUNGKUS,01153,no,drafted by ilmu-glm-5.3 on 2026-12-14
+212,KICAP TAMIN (DARK SOY SAUCE),,330 ml,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+214,KICAP LEMAK MANIS CAP KIPAS UDANG,Kipas Udang brand sweet soy sauce,345ml,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+215,KICAP LEMAK MANIS CAP JALEN,,650 ml,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+217,SOS TOMATO MAGGI,Maggi tomato sauce,325 g,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+218,SOS CILI LIFE,Life chilli sauce,340 g,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+221,DRINHO SOYA (KOTAK),Drinho soya (box),250 ml,MINUMAN,01144,no,drafted by ilmu-glm-5.3 on 2026-12-14
+224,SUSU SEGAR DUTCH LADY,Dutch Lady fresh milk,1 liter,MINUMAN,01141,no,drafted by ilmu-glm-5.3 on 2026-12-14
+225,SUSU MARIGOLD HL,,1 liter,MINUMAN,01141,no,drafted by ilmu-glm-5.3 on 2026-12-14
+226,YEO'S LAICI (KOTAK),Yeo's laici (box),250 ml,MINUMAN,01210,no,drafted by ilmu-glm-5.3 on 2026-12-14
+228,COCA COLA (BOTOL),Coca Cola (bottle),1.5 liter,MINUMAN,01260,no,drafted by ilmu-glm-5.3 on 2026-12-14
+229,F&N OREN (TIN),F&N orange (can),325 ml,MINUMAN,01260,no,drafted by ilmu-glm-5.3 on 2026-12-14
+230,F&N OREN (BOTOL),F&N orange (bottle),1.5 liter,MINUMAN,01260,no,drafted by ilmu-glm-5.3 on 2026-12-14
+232,MIRINDA OREN (BOTOL),Mirinda orange (bottle),1.5 liter,MINUMAN,01260,no,drafted by ilmu-glm-5.3 on 2026-12-14
+235,JUS OREN PEEL FRESH (MARIGOLD),Peel Fresh orange juice (Marigold),1 liter,MINUMAN,01210,no,drafted by ilmu-glm-5.3 on 2026-12-14
+236,JUS OREN SUNKIST,,1 liter,MINUMAN,01210,no,drafted by ilmu-glm-5.3 on 2026-12-14
+239,RED BULL (BOTOL),Red Bull (bottle),150 ml,MINUMAN,01260,no,drafted by ilmu-glm-5.3 on 2026-12-14
+240,LIVITA WITH HONEY (BOTOL),Livita with honey (bottle),150 ml,MINUMAN,01260,no,drafted by ilmu-glm-5.3 on 2026-12-14
+246,MINYAK JAGUNG CAP MAZOLA,Mazola brand corn oil,1kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+254,MINYAK MASAK SEBATIAN CAP RED EAGLE,Red Eagle brand cooking oil blend,5 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+257,MINYAK MASAK SEBATIAN CAP NEPTUNE,,5 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+260,MINYAK MASAK SEBATIAN CAP KNIFE,Knife brand cooking oil blend,5 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+263,MINYAK MASAK TULEN CAP BURUH,Buruh brand pure cooking oil,5 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+266,MINYAK MASAK TULEN CAP SERI MURNI,Seri Murni brand pure cooking oil,5 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+267,MINYAK MASAK TULEN CAP VESAWIT,Vesawit brand pure cooking oil,1kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+271,MINYAK SAPI CAP QBB,QBB brand ghee,400 g,BARANGAN BERBUNGKUS,01152,no,drafted by ilmu-glm-5.3 on 2026-12-14
+272,ROTI SANDWICH GARDENIA ORIGINAL CLASSIC,,400 g,BARANGAN BERBUNGKUS,01113,no,drafted by ilmu-glm-5.3 on 2026-12-14
+292,UBAT GIGI COLGATE (PUDINA SEGAR),Colgate toothpaste (fresh mint),250 g,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+293,UBAT GIGI DARLIE DOUBLE ACTION (PUDINA ASLI),Darlie Double Action toothpaste (original mint),250 g,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+295,UBAT GIGI FRESH & WHITE (PUDINA SEGAR),Fresh & White toothpaste (fresh mint),160 g,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+299,LACTOGEN 1 RUMUSAN BAYI (KOTAK),Lactogen 1 infant formula (box),650g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+300,LACTOGEN 2 RUMUSAN SUSULAN (KOTAK),Lactogen 2 follow-up formula (box),650g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+303,ENFAGROW A+ MIND PRO LANGKAH 3 VANILLA (KOTAK),,600 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+320,SUSU SEJAT PENUH KRIM CAP IDEAL,,390g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+327,SUSU TEPUNG ISIAN KURANG LEMAK 'OMEGA PLUS',,1kg,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+332,SUSU TEPUNG SEGERA FERNLEAF (INSTANT),,550 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+334,SUSU ANLENE ACTIFIT 3X PERISA ASLI,,600 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+335,SUSU ANLENE GOLD 5X,,600 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+336,ANMUM MATERNA (BIASA/COKLAT),,650g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+343,KULIT KAYU MANIS,,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+344,SUSU TEPUNG SEGERA EVERYDAY,,550 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+345,SUSU TEPUNG ISIAN KURANG LEMAK 'OMEGA PLUS',,600 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+346,REMPAH KURMA (TIDAK BERBUNGKUS),,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+347,REMPAH SUP (TIDAK BERBUNGKUS),,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+350,SERBUK KARI IKAN BABAS,Babas fish curry powder,250 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+360,SUP BUNJUT ADABI,,8 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+361,SUP PUNJUT MAK SITI,,10 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+364,SERBUK CILI BABAS,Babas chilli powder,250 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+365,SERBUK KUNYIT CAMPURAN (SEBATIAN) ADABI,Adabi mixed turmeric powder,250 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+367,SERBUK KUNYIT BABAS,,250 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+368,KACANG TANAH (IMPORT),Peanuts (imported),1kg,BARANGAN KERING,01168,no,drafted by ilmu-glm-5.3 on 2026-12-14
+388,KRIMER MANIS CAP JUNJUNG,,500 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+716,CILI API/PADI HIJAU,Green bird's eye chilli (cili api/padi),1kg,BARANGAN SEGAR,01172,no,drafted by ilmu-glm-5.3 on 2026-12-14
+843,ANMUM LACTA (BIASA),,650g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+845,SOTONG (ANTARA 11 HINGGA17 EKOR SEKILOGRAM),Squid (11 to 17 pieces per kilogram),1kg,BARANGAN SEGAR,01134,no,drafted by ilmu-glm-5.3 on 2026-12-14
+847,KETAM RENJONG/BUNGA (≤ 4 EKOR SEKILOGRAM),Flower crab (≤ 4 pieces per kilogram),1kg,BARANGAN SEGAR,01134,no,drafted by ilmu-glm-5.3 on 2026-12-14
+849,UDANG PUTIH KECIL (≥ 61 EKOR SEKILOGRAM),Small white prawn (≥ 61 pieces per kilogram),1kg,BARANGAN SEGAR,01134,no,drafted by ilmu-glm-5.3 on 2026-12-14
+850,UDANG HARIMAU (ANTARA 20 HINGGA 30 EKOR SEKILOGRAM),Tiger prawn (20 to 30 pieces per kilogram),1kg,BARANGAN SEGAR,01134,no,drafted by ilmu-glm-5.3 on 2026-12-14
+861,UBI KENTANG HOLLAND,Holland potatoes,1kg,BARANGAN KERING,01175,no,drafted by ilmu-glm-5.3 on 2026-12-14
+863,JINTAN MANIS (KASAR),,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+864,BUNGA CENGKIH,,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+865,BUNGA LAWANG,,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+866,BUAH PELAGA,,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+867,BUAH KERAS,,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+868,BUAH PALA,,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+869,BIJI SAWI,Mustard seeds,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+870,BIJI KETUMBAR,,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+871,LADA HITAM,,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+873,LADA PUTIH,,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+883,KRIMER MANIS BERVITAMIN CAP F&N,F&N brand vitaminised sweetened creamer,500 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+884,KRIMER MANIS CAP GOLD COIN,Gold Coin brand sweetened creamer,500 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+896,HALBA,,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+904,BERAS SUPER CAP RAMBUTAN 5% (IMPORT),Rambutan brand Super 5% rice (imported),10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+910,KORDIAL F&N (PELBAGAI PERISA),F&N cordial (assorted flavours),2 liter,MINUMAN,01260,no,drafted by ilmu-glm-5.3 on 2026-12-14
+917,"TEPUNG GANDUM NGP (BERBUNGKUS, CAP SAUH)","NGP wheat flour (packed, Sauh brand)",1kg,BARANGAN BERBUNGKUS,01112,no,drafted by ilmu-glm-5.3 on 2026-12-14
+918,MINYAK MASAK PAKET (PELBAGAI JENAMA),"Cooking oil (packet, various brands)",1kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+919,SUSU TEPUNG PENUH KRIM DUTCHLADY,,600 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+929,NESCAFE CLASSIC (PAKET),Nescafe Classic (packet),200 g,MINUMAN,01220,no,drafted by ilmu-glm-5.3 on 2026-12-14
+957,SOS CILI KIMBALL,,340 g,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+992,BERAS CAP JATI (SST5%),Jati brand rice (SST 5%),10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1017,FISHERMAN'S FRIEND ORIGINAL,,25 g,BARANGAN KEDAI SERBANEKA,01189,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1019,MINYAK ANGIN CAP KAPAK,,3 ml,BARANGAN KEDAI SERBANEKA,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1020,VICKS VAPORUB,,10 g,BARANGAN KEDAI SERBANEKA,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1025,LISTERINE COOL MINT,,250 ml,BARANGAN KEDAI SERBANEKA,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1050,MAGGI MEE CURRY,,79 g,BARANGAN KEDAI SERBANEKA,01115,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1063,KINDER BUENO - MILK & HAZELNUT,,43 g,BARANGAN KEDAI SERBANEKA,01185,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1070,SOS CILI MAGGI,Maggi chilli sauce,340 g,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1080,SERBUK PENAIK ROYAL (TIN),,226g,BARANGAN BERBUNGKUS,01199,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1081,MACKAREL CAP KING CUP (SOS TOMATO),,155 g,BARANGAN BERBUNGKUS,01133,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1082,MACKAREL CAP AYAM (SOS TOMATO),,155 g,BARANGAN BERBUNGKUS,01133,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1084,TEH BOH (SERBUK),,500 g,MINUMAN,01230,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1086,MINYAK JAGUNG CAP DAISY,Daisy brand corn oil,1kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1087,MINYAK JAGUNG CAP DAISY,Daisy brand corn oil,3 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1088,MINYAK JAGUNG CAP MAZOLA,Mazola brand corn oil,3 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1089,MINYAK JAGUNG CAP VECORN,Vecorn brand corn oil,3 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1090,MINYAK JAGUNG CAP VECORN,Vecorn brand corn oil,1kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1091,MINYAK MASAK SEBATIAN CAP RED EAGLE,Red Eagle brand cooking oil blend,1kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1092,MINYAK MASAK SEBATIAN CAP NEPTUNE,,1kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1093,MINYAK MASAK SEBATIAN CAP KNIFE,Knife brand cooking oil blend,1kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1094,MINYAK MASAK TULEN CAP BURUH,Buruh brand pure cooking oil,1kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1095,MINYAK MASAK TULEN CAP VESAWIT,Vesawit brand pure cooking oil,5 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1097,SOS CILI MAGGI,,500 g,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1100,MINYAK MASAK TULEN CAP SERI MURNI,Seri Murni brand pure cooking oil,1kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1101,MINYAK MASAK TULEN CAP SERI MURNI,Seri Murni brand pure cooking oil,2 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1105,SUSU ANLENE ACTIFIT 3X COKLAT,,600 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1109,TELUR AYAM GRED A,Chicken eggs grade A,30 biji,BARANGAN SEGAR,01148,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1110,TELUR AYAM GRED B,Chicken eggs grade B,30 biji,BARANGAN SEGAR,01148,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1111,TELUR AYAM GRED C,Chicken eggs grade C,30 biji,BARANGAN SEGAR,01148,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1114,SOS TIRAM KIMBALL,,510 g,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1115,KICAP LEMAK MASIN CAP KIPAS UDANG,,345ml,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1116,SOS TIRAM NONA,,510 g,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1117,SOS TIRAM ADABI,,510 g,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1125,SERBUK CILI KIJANG,,250 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1127,AYAM BELANDA IMPORT,,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1128,LADA BENGGALA HIJAU (CAPSICUM),Green capsicum (bell pepper),1kg,BARANGAN SEGAR,01172,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1129,LADA BENGGALA MERAH (CAPSICUM),,1kg,BARANGAN SEGAR,01172,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1130,LADA BENGGALA KUNING (CAPSICUM),,1kg,BARANGAN SEGAR,01172,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1131,UBI KENTANG IMPORT (CHINA),Imported potatoes (China),1kg,BARANGAN KERING,01175,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1132,LIMAU NIPIS,Lime (limau nipis),1kg,BARANGAN SEGAR,01162,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1135,KICAP MANIS ADABI,Adabi sweet soy sauce,340ml,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1136,KICAP MASIN ADABI,,340ml,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1137,SOS CILI THAI LIFE,,360g,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1138,SOS TIRAM MAGGI,Maggi oyster sauce,340 g,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1139,SOS TOMATO LIFE,,330 g,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1140,MARJERIN PLANTA,,240 g,BARANGAN BERBUNGKUS,01153,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1141,MARJERIN DAISY,,240 g,BARANGAN BERBUNGKUS,01153,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1142,SARDIN CAP ADABI (SOS TOMATO DENGAN CILI),Adabi brand sardines (tomato sauce with chilli),425 g,BARANGAN BERBUNGKUS,01133,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1144,MENTEGA KACANG HALUS LADY'S CHOICE,Lady's Choice smooth peanut butter,340 g,BARANGAN BERBUNGKUS,01184,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1145,NESTLE CERELAC BERAS - TIN,Nestlé Cerelac rice (tin),500 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1151,SANTAN KELAPA JENAMA AYAM BRAND,Ayam Brand coconut milk (santan),1 liter,BARANGAN BERBUNGKUS,01169,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1153,PERENCAH TOM YAM ADABI,Adabi tom yam paste,40 g,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1157,NASI PUTIH KOSONG,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1158,NASI AYAM,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1159,NASI LEMAK (BERBUNGKUS),,sebungkus,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1160,NASI LEMAK (TIDAK BERBUNGKUS),,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1161,NASI + SAYUR + IKAN,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1162,NASI + SAYUR + AYAM,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1163,NASI + SAYUR + DAGING,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1164,NASI + SAYUR + SOTONG,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1165,NASI + SAYUR + UDANG,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1167,NASI GORENG KAMPUNG,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1168,NASI GORENG PAPRIK,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1169,NASI GORENG CINA,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1170,NASI GORENG PATAYA,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1172,NASI GORENG CILI PADI,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1173,NASI GORENG DAGING MERAH,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1174,NASI GORENG USA,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1175,NASI GORENG AYAM,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1183,BIHUN GORENG,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1184,BIHUN HAILAM,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1186,BIHUN TOMYAM,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1187,BIHUN BANDUNG,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1188,BIHUN LADNA,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1189,BIHUN KUNGFU,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1198,AYAM GORENG,,seketul,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1199,AYAM MASAK MERAH,,seketul,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1200,AYAM MASAK KICAP,,seketul,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1201,AYAM MASAK HALIA,,seketul,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1202,DAGING MASAK MERAH,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1203,DAGING MASAK KICAP,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1204,DAGING MASAK HALIA,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1205,DAGING MASAK PAPRIK,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1206,SOTONG GORENG,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1207,SOTONG MASAK MERAH,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1208,SOTONG MASAK KICAP,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1209,SOTONG MASAK HALIA,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1210,UDANG GORENG,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1211,UDANG MASAK MERAH,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1212,UDANG MASAK KICAP,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1213,UDANG MASAK HALIA,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1214,SAYUR CAMPUR,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1215,SAYUR KAILAN IKAN MASIN,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1216,SAYUR KANGKUNG GORENG BELACAN,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1232,TELUR MATA KERBAU,,sebiji,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1233,TELUR DADAR,,sebiji,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1234,TELUR BISTIK,,1 set,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1235,TELUR SETENGAH MASAK,,sebiji,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1236,TELUR REBUS,,sebiji,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1237,TELUR MASIN,,sebiji,MAKANAN SIAP MASAK,01148,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1238,SUP AYAM,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1239,SUP DAGING,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1240,SUP EKOR,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1241,SUP CAMPUR,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1242,TOM YAM CAMPUR,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1243,TOM YAM AYAM,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1244,TOM YAM DAGING,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1245,TOM YAM UDANG,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1246,TOM YAM SOTONG,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1247,MAGGI GORENG,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1248,MAGGI SUP,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1250,ROTI TELUR,,sekeping,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1252,KUIH LAPIS,,sebiji,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1253,KUIH SERI MUKA,,sebiji,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1254,PAU KACANG MERAH,,sebiji,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1255,PAU AYAM,,sebiji,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1256,PAU KAYA,,sebiji,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1264,AYAM SOS LEMON,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1265,SOTONG GORENG ASAM,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1266,UDANG BUTTER,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1277,SUP IKAN,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1278,SUP SAYUR MASIN,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1279,PAU DAGING,,sebiji,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1281,NASI BRIYANI AYAM,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1282,NASI BRIYANI KAMBING,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1284,NASI BRIYANI BUKHARA,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1285,AYAM MASAK KARI,,seketul,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1289,SUP TULANG,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1290,SUP KAMBING,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1291,ROTI PISANG,,sekeping,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1292,ROTI BAWANG,,sekeping,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1293,ROTI BOOM,,sekeping,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1294,RAWA TOSAI,,sekeping,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1295,ROTI TISU,,sekeping,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1296,CAPATI,,sekeping,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1297,Ayam Tandoori,,seketul,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1298,ROTI BAKAR,,1 set,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1299,MURTABAK AYAM,,sekeping,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1300,MURTABAK DAGING,,sekeping,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1301,MURTABAK KAMBING,,sekeping,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1307,AIR SUAM,,gelas kecil,MAKANAN SIAP MASAK,01250,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1309,Kopi Panas,,gelas kecil,MAKANAN SIAP MASAK,01220,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1311,TEH 'O' LIMAU PANAS,,gelas kecil,MAKANAN SIAP MASAK,01230,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1312,Teh Panas,,gelas kecil,MAKANAN SIAP MASAK,01230,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1314,TEH HALIA PANAS,,gelas kecil,MAKANAN SIAP MASAK,01230,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1315,NESCAFE PANAS,,gelas kecil,MAKANAN SIAP MASAK,01220,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1317,NESLO PANAS,,gelas kecil,MAKANAN SIAP MASAK,01220,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1318,HORLICKS PANAS,,gelas kecil,MAKANAN SIAP MASAK,01290,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1319,MILO PANAS,,gelas kecil,MAKANAN SIAP MASAK,01240,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1320,BARLI PANAS,,gelas kecil,MAKANAN SIAP MASAK,01290,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1321,MILO 'O' PANAS,,gelas kecil,MAKANAN SIAP MASAK,01240,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1322,AIR KOSONG,,gelas besar,MAKANAN SIAP MASAK,01250,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1339,JUS EPAL,,segelas,MAKANAN SIAP MASAK,01210,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1340,JUS MANGGA,,segelas,MAKANAN SIAP MASAK,01210,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1341,JUS TEMBIKAI,,segelas,MAKANAN SIAP MASAK,01210,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1343,JUS BELIMBING,,segelas,MAKANAN SIAP MASAK,01210,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1344,JUS LAICI,,segelas,MAKANAN SIAP MASAK,01210,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1355,100 PLUS (ORIGINAL),100Plus (original),1.5 liter,MINUMAN,01260,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1358,ROTI SARDIN,,sekeping,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1359,KOPI 'O' PANAS,,gelas kecil,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1360,TEH 'O' PANAS,,gelas kecil,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1364,AYAM TUA HIDUP,,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1367,DAGING PAHA KAMBING BEBIRI IMPORT BERTULANG (MUTTON) (AUSTRALIA),Imported bone-in mutton leg (Australia),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1368,DAGING PAHA KAMBING BEBIRI IMPORT BERTULANG (MUTTON) (NEW ZEALAND),Imported bone-in mutton leg (New Zealand),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1369,DAGING KAMBING TEMPATAN BERTULANG,"Local goat meat, bone-in",1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1370,DAGING LEMBU IMPORT (TOPSIDE),Imported beef (topside),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1371,DAGING LEMBU IMPORT (BLADE),Imported beef (blade),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1372,DAGING LEMBU IMPORT (CHUCKTENDER),Imported beef (chuck tender),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1373,DAGING LEMBU IMPORT (KNUCKLE),Imported beef (knuckle),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1374,DAGING KERBAU TEMPATAN,,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1375,DAGING KERBAU IMPORT (INDIA) * (SILVERSIDE),Imported buffalo meat (India) (silverside),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1376,DAGING KERBAU IMPORT (INDIA) * (RUMP),Imported buffalo meat (India) (rump),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1377,DAGING KERBAU IMPORT (INDIA) * (BLADE),Imported buffalo meat (India) (blade),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1378,DAGING KERBAU IMPORT (INDIA) * (CHUCK),Imported buffalo meat (India) (chuck),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1379,DAGING BABI (PERUT / BELLY),Pork belly (perut),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1380,DAGING BABI (DAGING & LEMAK / LEAN & FAT),Pork (lean & fat),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1381,DAGING BABI (ISI DAGING / PURE LEAN),,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1383,DAGING BABI (RUSUK DENGAN DAGING/ RIBS WITH MEAT),,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1384,BABI HIDUP (±100KG / SEEKOR),,±100kg/seekor,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1391,UDANG PUTIH BESAR (BERAT ANTARA 41 EKOR HINGGA 60 EKOR SEKILOGRAM),Large white prawns (41 to 60 pieces per kilogram),1kg,BARANGAN SEGAR,01134,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1396,KUBIS BULAT IMPORT (INDONESIA),Imported round cabbage (Indonesia),1kg,BARANGAN SEGAR,01171,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1399,BAWANG PERAI (LEEK) TEMPATAN,Local leek (bawang perai),1kg,BARANGAN SEGAR,01171,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1400,BAWANG PERAI (LEEK) IMPORT,Imported leek (bawang perai),1kg,BARANGAN SEGAR,01171,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1402,HORLICKS (PAKET),,400 g,MINUMAN,01290,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1412,KUBIS PANJANG CHINA - BESAR,Chinese long cabbage (napa) - large,1kg,BARANGAN SEGAR,01171,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1419,KACANG DAL BIASA (INDIA),Regular dhal (India),1kg,BARANGAN KERING,01168,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1420,KACANG DAL MALAVI (INDIA),Malavi dhal (India),1kg,BARANGAN KERING,01168,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1422,KACANG DAL (AUSTRALIA),Dhal (Australia),1kg,BARANGAN KERING,01168,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1431,DAGING LEMBU TEMPATAN (BAHAGIAN 1 DAGING PAHA (KECUALI BATANG PINANG - TENDERLOIN),"Local beef (part 1: leg, excluding tenderloin)",1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1432,DAGING LEMBU TEMPATAN (BAHAGIAN 2 DAGING PEJAL (KECUALI BATANG PINANG - TENDERLOIN),"Local beef (part 2: lean meat, excluding tenderloin)",1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1436,IKAN KERISI (ANTARA 5 HINGGA 10 EKOR SEKILOGRAM),Kerisi (5 to 10 fish per kilogram),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1437,IKAN SIAKAP (ANTARA 2 HINGGA 4 EKOR SEKILOGRAM),Siakap (2 to 4 fish per kilogram),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1438,IKAN TENGGIRI BATANG (KEPINGAN),Tenggiri batang (slices),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1440,BAWANG BESAR IMPORT (INDIA),Imported big onions (India),1kg,BARANGAN KERING,01174,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1441,BAWANG BESAR IMPORT (CHINA),Imported big onions (China),1kg,BARANGAN KERING,01174,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1442,BAWANG KECIL MERAH BIASA IMPORT (INDIA),Imported regular small red onions (India),1kg,BARANGAN KERING,01174,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1443,BAWANG KECIL MERAH IMPORT (CHINA),"Red shallot (imported, China)",1kg,BARANGAN KERING,01174,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1444,BAWANG KECIL MERAH IMPORT (MYANMAR),"Red shallot (imported, Myanmar)",1kg,BARANGAN KERING,01174,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1445,BERAS CAP FAIZA EMAS (SST5%),Faiza Emas brand rice (SST 5%),10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1458,KUBIS BULAT IMPORT (BEIJING),"Round cabbage (imported, Beijing)",1kg,BARANGAN SEGAR,01171,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1463,KRIMER SEJAT CARNATION,,390g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1468,PANADOL FOR CHILDREN SUSPENSION 1-6,,60ml,BARANGAN KEDAI SERBANEKA,none,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1469,NESCAFE ''O'' PANAS,,gelas kecil,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1474,BERAS BASMATHI - FAIZA (KASHMIR),,5 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1475,IKAN BAWAL PUTIH (ANTARA 2 HINGGA 5 EKOR SEKILOGRAM),White pomfret (2 to 5 fish per kilogram),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1476,IKAN KEMBUNG (ANTARA 8 HINGGA 12 EKOR SEKILOGRAM),Indian mackerel (kembung) (8 to 12 fish per kilogram),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1477,IKAN MABUNG (ANTARA 6 HINGGA 10 EKOR SEKILOGRAM),Mabung (6 to 10 fish per kilogram),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1479,BROKOLI,Broccoli,1kg,BARANGAN SEGAR,01174,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1481,KUBIS BUNGA (CAULIFLOWER),Cauliflower,1kg,BARANGAN SEGAR,01174,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1482,KUBIS PANJANG (TEMPATAN),Long cabbage (local),1kg,BARANGAN SEGAR,01171,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1483,MEE KUNING BASAH (PELBAGAI JENAMA),Wet yellow noodles (various brands),+-450g,BARANGAN SEGAR,01115,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1484,KUETIAU BASAH (PELBAGAI JENAMA),,+-450g,BARANGAN SEGAR,01115,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1485,EPAL HIJAU GRANNY SMITH (SAIZ M),,1 biji,BARANGAN SEGAR,01163,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1486,EPAL MERAH RED DELICIOUS (SAIZ M),Red Delicious apple (size M),1 biji,BARANGAN SEGAR,01163,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1487,OREN VALENCIA (SAIZ M),,1 biji,BARANGAN SEGAR,01162,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1489,ASAM JAWA (BERBIJI) PELBAGAI JENAMA,Tamarind (with seeds) (various brands),200 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1491,BERAS PULUT THAILAND (SUSU) PELBAGAI JENAMA,Thai glutinous rice (susu) (various brands),1kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1492,BERAS PULUT THAILAND (BIASA) PELBAGAI JENAMA,Thai glutinous rice (regular) (various brands),1kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1493,BIHUN KERING TEMPATAN (CAP JASMINE),,400 g,BARANGAN BERBUNGKUS,01115,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1494,ROTI GARDENIA BREAKTHRU - ROTI GANDUM PENUH,,400 g,BARANGAN BERBUNGKUS,01113,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1498,TEPUNG JAGUNG (PELBAGAI JENAMA),,400 g,BARANGAN BERBUNGKUS,01112,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1505,DUTCH LADY UHT COKLAT (KOTAK),,200 ml,MINUMAN,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1506,DUTCH LADY UHT FULL CREAM (KOTAK),,200 ml,MINUMAN,01141,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1507,COCA COLA (TIN),Coca Cola (can),320 ml,MINUMAN,01260,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1512,MAMEX LANGKAH 1 - RUMUSAN BAYI (KOTAK),,600 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1513,SUSTAGEN KID 3+ (VANILLA) - KOTAK,,600 g,SUSU DAN BARANGAN BAYI,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1514,SUSTAGEN JUNIOR 1+ (VANILLA ) - KOTAK,,600 g,SUSU DAN BARANGAN BAYI,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1515,HEINZ FARLEY RUSKS (PELBAGAI PERISA),Heinz Farley's Rusks (assorted flavours),120 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1517,HEINZ APPLE PUREE,Heinz apple purée,110 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1522,DRYPERS WEE WEE DRY,,M74,SUSU DAN BARANGAN BAYI,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1524,BERUS GIGI COLGATE (ZIG ZAG - SOFT),Colgate Zig Zag toothbrush (soft),1 batang,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1525,BERUS GIGI ORAL B (COMPLETE EASY CLEAN - SOFT),Oral-B Complete Easy Clean toothbrush (soft),1 batang,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1538,SABUN PENCUCI AXION PASTE (LEMON),,350 g,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1539,SABUN PENCUCI KUAT HARIMAU (LEMON),Kuat Harimau laundry soap (lemon),400 g,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1540,SABUN PENCUCI GLO (LEMON),,900ml,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1541,SABUN PENCUCI SUNLIGHT (LEMON),,1000 ml,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1543,KIUB SUP TOMYAM (MAGGI),,2 X 10G,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1544,SERBUK NASI GORENG CINA ADABI,Adabi Chinese fried rice powder,17 g,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1545,PERENCAH NASI GORENG IKAN BILIS SERI AJI,Seri Aji anchovy fried rice seasoning,26G,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1547,PEPSI COLA (TIN),Pepsi Cola (can),320 ml,MINUMAN,01260,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1550,PAHA AYAM (CHICKEN DRUMSTICK),Chicken drumstick,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1551,DADA AYAM (CHICKEN KEEL),Chicken breast (keel),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1552,THIGH AYAM,Chicken thigh,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1553,WHOLE LEG AYAM,Chicken whole leg,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1554,IKAN MERAH (KEPINGAN),Red snapper (sliced),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1555,UDANG PUTIH/VANNAMEI (TERNAK) (ANTARA 41 HINGGA 60 EKOR SEKILOGRAM),White/Vannamei prawn (farmed) (41 to 60 pieces per kilogram),1kg,BARANGAN SEGAR,01134,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1556,BAYAM HIJAU,Green spinach (bayam),1kg,BARANGAN SEGAR,01171,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1557,BAYAM MERAH,Red spinach (bayam merah),1kg,BARANGAN SEGAR,01171,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1558,SAWI HIJAU,Green mustard (sawi),1kg,BARANGAN SEGAR,01171,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1559,KANGKUNG,Water spinach (kangkung),1kg,BARANGAN SEGAR,01171,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1560,KAILAN,Chinese kale (kailan),1kg,BARANGAN SEGAR,01171,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1561,TAUGE KACANG HIJAU,,1kg,BARANGAN SEGAR,01171,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1562,UDANG KERING,Dried shrimp,100 g,BARANGAN KERING,01135,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1563,SOTONG KERING (SAIZ SERDAHANA),Dried squid (medium size),1kg,BARANGAN KERING,01135,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1564,BAWANG PUTIH IMPORT (CHINA),"Garlic (imported, China)",1kg,BARANGAN KERING,01174,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1566,SERBUK KARI IKAN (TIDAK BERBUNGKUS),,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1567,SERBUK KARI DAGING (TIDAK BERBUNGKUS),,100 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1568,SERBUK KARI IKAN ADABI,Adabi fish curry powder,250 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1569,SERBUK KARI IKAN ALAGAPPAS,,250 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1570,SERBUK KARI AYAM DAN DAGING ADABI,Adabi chicken and meat curry powder,250 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1571,SERBUK KARI DAGING ALAGAPPAS,,250 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1572,SERBUK KARI DAGING BABAS,Babas meat curry powder,250 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1573,SERBUK KURMA AYAM & DAGING ADABI,,250 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1575,SERBUK KURMA BABAS,,125 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1576,SERBUK KARI KURMA ALAGAPPAS,,200 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1577,SERBUK PERENCAH SUP ADABI,Adabi soup seasoning powder,250 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1578,SERBUK REMPAH SUP MAK SITI,,250 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1579,SERBUK SUP FAIZA,,220 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1581,BERAS CAP RAMBUTAN (SST5%),Rambutan brand rice (SST 5%),10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1582,BERAS CAP JASMINE (SST5%),Jasmine brand rice (SST 5%),10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1583,BERAS SUPER CAP JATI TWR 5% (IMPORT),Jati TWR brand super rice 5% (imported),10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1584,BIHUN KERING TEMPATAN (PELBAGAI JENAMA),"Dried vermicelli (bihun), local (various brands)",400 g,BARANGAN BERBUNGKUS,01115,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1585,BIHUN KERING IMPORT (PELBAGAI JENAMA),"Dried vermicelli (bihun), imported (various brands)",400 g,BARANGAN BERBUNGKUS,01115,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1586,ROTI SANDWICH MASSIMO DENGAN GERMA GANDUM,,400 g,BARANGAN BERBUNGKUS,01113,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1587,GULA HALUS CASTOR (PELBAGAI JENAMA),,+- 500g,BARANGAN BERBUNGKUS,01181,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1588,GULA MERAH LEMBUT (PELBAGAI JENAMA),Soft brown sugar (various brands),+- 500g,BARANGAN BERBUNGKUS,01181,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1589,GULA PUTIH BERTAPIS KASAR (PELBAGAI JENAMA),Coarse refined white sugar (various brands),1kg,BARANGAN BERBUNGKUS,01181,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1590,GULA PUTIH BERTAPIS HALUS (PELBAGAI JENAMA),Fine refined white sugar (various brands),1kg,BARANGAN BERBUNGKUS,01181,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1591,TEPUNG BERAS (PELBAGAI JENAMA),,500 g,BARANGAN BERBUNGKUS,01112,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1593,TEPUNG GANDUM GP (BERBUNGKUS) PELBAGAI JENAMA,,1kg,BARANGAN BERBUNGKUS,01112,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1594,TEPUNG PULUT (PELBAGAI JENAMA),,500 g,BARANGAN BERBUNGKUS,01112,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1595,MINYAK JAGUNG CAP DAISY,Daisy brand corn oil,2 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1596,MINYAK JAGUNG CAP MAZOLA,Mazola brand corn oil,2 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1597,MINYAK JAGUNG CAP VECORN,Vecorn brand corn oil,2 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1598,MINYAK MASAK SEBATIAN CAP RED EAGLE,Red Eagle brand cooking oil blend,2 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1599,MINYAK MASAK SEBATIAN CAP NEPTUNE,,2 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1600,MINYAK MASAK SEBATIAN CAP KNIFE,Knife brand cooking oil blend,2 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1601,MINYAK MASAK TULEN CAP BURUH,Buruh brand pure cooking oil,2 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1602,MINYAK MASAK TULEN CAP VESAWIT,Vesawit brand pure cooking oil,2 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1603,MINYAK SAPI CAP WINDMILL GHEEBLEND,Windmill GheeBlend brand ghee blend,400 g,BARANGAN BERBUNGKUS,01152,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1604,ASAM JAWA (TIDAK BERBIJI) ADABI,Adabi tamarind (seedless),200 g,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1605,GARAM HALUS BIASA (PELBAGAI JENAMA),Regular fine salt (various brands),+-350g,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1606,MENTEGA KACANG HALUS LADY'S CHOICE,Lady's Choice smooth peanut butter,500 g,BARANGAN BERBUNGKUS,01184,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1607,LEPAAN FARMCOWS,,250 g,BARANGAN BERBUNGKUS,01152,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1608,LEPAAN BUTTERCUP,,250 g,BARANGAN BERBUNGKUS,01152,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1609,MENTEGA SCS (SALTED),,250 g,BARANGAN BERBUNGKUS,01152,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1610,SANTAN KELAPA JENAMA M&S,M&S brand coconut milk (carton),500 ml,BARANGAN BERBUNGKUS,01199,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1611,SANTAN KELAPA JENAMA KARA,Kara brand coconut milk (carton),200 ml,BARANGAN BERBUNGKUS,01199,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1612,SANTAN KELAPA JENAMA HARMUNI,Harmuni brand coconut milk (carton),200 ml,BARANGAN BERBUNGKUS,01199,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1613,ESEN STAR BRAND 'PELBAGAI PERISA',Star Brand essence (assorted flavours),25 ml,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1615,MENTEGA ANCHOR (SALTED),Anchor butter (salted),227g,BARANGAN BERBUNGKUS,01152,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1616,MAURIPAN YIS SEGERA,,11g,BARANGAN BERBUNGKUS,01199,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1618,SUSU ISIAN PEKAT MANIS CAP F & N,,500 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1619,SUSU TEPUNG SEGERA DUTCHLADY (BIASA),Dutch Lady instant milk powder (regular),600 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1623,S-26 SMA RUMUSAN BAYI LANGKAH 1 - (KOTAK),,600 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1624,S-26 GOLD SMA RUMUSAN BAYI LANGKAH 1 - (KOTAK),,600 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1628,NESTLE CERELAC GANDUM DAN MADU - KOTAK,Nestlé Cerelac wheat and honey (box),225g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1629,NESTLE CERELAC BERAS MERAH & SUSU - TIN,,350 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1630,BERUS GIGI COLGATE (TWISTER - SOFT),Colgate Twister toothbrush (soft),1 batang,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1635,NESTLE COFFEE-MATE,Nestlé Coffee-Mate,450 g,MINUMAN,01220,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1636,MILO (PAKET),,400 g,MINUMAN,01240,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1637,MILO (PAKET),,1kg,MINUMAN,01240,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1638,MILO 3 IN 1 (PAKET) - ORIGINAL,,30x33g,MINUMAN,01240,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1645,SERBUK KOPI CAP KAPAL API (KASAR) (BERBUNGKUS),,180 g,MINUMAN,01220,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1646,SERBUK KOPI HANG TUAH ROBUSTA,,200 g,MINUMAN,01220,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1647,TEH LIPTON (SERBUK),,400 g,MINUMAN,01230,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1650,TEH LIPTON (UNCANG),Lipton tea (tea bags),100 beg,MINUMAN,01230,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1651,YEO'S SOYA (KOTAK),Yeo's soya milk (carton),250 ml,MINUMAN,01144,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1652,PAPERMATE LIQUID PAPER (PEN),,7ml,BARANGAN KEDAI SERBANEKA,none,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1653,UHU GLUE (GAM PELBAGAI KEGUNAAN),,20ml,BARANGAN KEDAI SERBANEKA,none,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1654,MAJALAH CLEO,,senaskah,BARANGAN KEDAI SERBANEKA,none,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1657,MAJALAH MINGGUAN WANITA,,senaskah,BARANGAN KEDAI SERBANEKA,none,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1658,COLGATE TOOTHBRUSH EXTRA CLEAN MEDIUM,,1 batang,BARANGAN KEDAI SERBANEKA,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1659,DARLIE TRAVEL KIT ADULT,,1 unit,BARANGAN KEDAI SERBANEKA,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1669,KOTEX SOFT AND SMOOTH OVERNIGHT WING 8 PADS (28CM),,paket,BARANGAN KEDAI SERBANEKA,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1670,KOTEX SOFT & SMOOTH MAXI WING 10 PADS,,paket,BARANGAN KEDAI SERBANEKA,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1671,REJOICE RICH SOFT SMOOTH SHAMPOO,,70ml,BARANGAN KEDAI SERBANEKA,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1673,HEAD AND SHOULDERS COOL MENTHOL SHAMPOO,,70ml,BARANGAN KEDAI SERBANEKA,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1677,KLEENEX FACIAL TISSUE VINTAGE SOFTPACK 50S X 3,,paket,BARANGAN KEDAI SERBANEKA,05619,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1678,FUMAKILLA D1 (LINGKARAN NYAMUK) - 1 X 10'S,,paket,BARANGAN KEDAI SERBANEKA,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1680,PANADOL ACTIFAST 10S,,paket,BARANGAN KEDAI SERBANEKA,none,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1682,STREPSILS ORIGINAL 6 LOZENGES,,paket,BARANGAN KEDAI SERBANEKA,none,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1683,MISTER POTATO CRISPS (PELBAGAI PERISA) - BOTOL,,160 g,BARANGAN KEDAI SERBANEKA,01199,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1684,PRINGLES POTATO CRISPS (PELBAGAI PERISA) - BOTOL,,110 g,BARANGAN KEDAI SERBANEKA,01199,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1685,MISTER POTATO CHIPS (PELBAGAI PERISA) - PAKET,,75 g,BARANGAN KEDAI SERBANEKA,01199,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1691,OREO BISKUT SANDWICH COKLAT JENAMA KRAFT (PELBAGAI PERISA),,paket,BARANGAN KEDAI SERBANEKA,01113,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1692,CREAM O BISKUT SANDWICH JENAMA JACK N JILL (PELBAGAI PERISA),,132g,BARANGAN KEDAI SERBANEKA,01113,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1693,CHIPSMORE ORIGINAL,,163.2g,BARANGAN KEDAI SERBANEKA,01113,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1695,ENO SACHET GINGER,,2x4.3g,BARANGAN KEDAI SERBANEKA,01290,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1696,CHIPSMORE MINI HAZELNUTS,,88g,BARANGAN KEDAI SERBANEKA,01113,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1697,TIGER BISKUAT SUSU,,75 g,BARANGAN KEDAI SERBANEKA,01113,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1699,CADBURY DAIRY MILK HAZELNUT,,40 g,BARANGAN KEDAI SERBANEKA,01185,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1700,KINDER JOY FOR BOYS/FOR GIRLS,,20 g,BARANGAN KEDAI SERBANEKA,01185,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1701,TOBLERONE (MILK CHOCOLATE),,50 g,BARANGAN KEDAI SERBANEKA,01185,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1704,NIPS CHOCOLATE COATED ROASTED PEANUT,,85g,BARANGAN KEDAI SERBANEKA,01185,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1710,MAGGI HOT CUP (CURRY),,64g,BARANGAN KEDAI SERBANEKA,01115,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1712,YAKULT (ACE/ACE LIGHT),,80ml,BARANGAN KEDAI SERBANEKA,01146,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1718,LIVITA WITH HONEY (TIN),,250 ml,BARANGAN KEDAI SERBANEKA,01290,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1719,SEVEN UP LEMON & LIME,,500 ml,BARANGAN KEDAI SERBANEKA,01260,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1725,THREE LEGS COOLING WATER,,200 ml,BARANGAN KEDAI SERBANEKA,01290,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1727,COOL RHINO COOLING WATER,,350ml,BARANGAN KEDAI SERBANEKA,01290,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1728,NASI GORENG BIASA,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1729,NASI GORENG SEAFOOD,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1730,MI GORENG BIASA,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1731,MI GORENG MAMAK,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1732,MI HAILAM,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1733,MI SUP (AYAM/DAGING),,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1734,MI TOM YAM,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1735,MI BANDUNG,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1736,MI LADNA,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1737,MI KUNGFU,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1738,BIHUN SUP (AYAM/DAGING),,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1739,KUETIAU GORENG BIASA,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1740,KUETIAU HAILAM,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1741,KUETIAU SUP (AYAM/DAGING),,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1742,KUETIAU TOM YAM,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1743,KUETIAU BANDUNG,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1744,KUETIAU LADNA,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1745,KUETIAU KUNGFU,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1746,CHAR KUETIAU,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1747,MI HOKKIEN,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1748,KON LOH MI (KICAP),,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1749,WAN TAN MI,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1750,MI UDANG,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1751,MI KARI,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1752,DAGING KAMBING MASAK KARI,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1753,PAK CHOY SOS TIRAM,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1754,SAYUR TAUGEH,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1755,BABI (PORK) GORENG,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1756,BABI (PORK) MASAM MANIS,,sepiring,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1757,IKAN SIAKAP GORENG (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1758,IKAN SIAKAP MASAM MANIS (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1759,IKAN SIAKAP TIGA RASA (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1760,IKAN SIAKAP KUKUS/STIM (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1761,IKAN KERAPU GORENG (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1762,IKAN KERAPU MASAM MANIS (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1763,IKAN KERAPU TIGA RASA (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1764,IKAN KERAPU KUKUS/STIM (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1765,IKAN BAWAL HITAM GORENG (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1766,IKAN BAWAL HITAM MASAM MANIS (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1767,IKAN BAWAL HITAM TIGA RASA (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1768,IKAN BAWAL HITAM KUKUS/STIM (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1769,IKAN BAWAL PUTIH GORENG (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1770,IKAN BAWAL PUTIH MASAM MANIS (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1771,IKAN BAWAL PUTIH KUKUS/STIM (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1772,IKAN KEMBUNG GORENG (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1773,IKAN KEMBUNG MASAK KICAP (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1774,IKAN KEMBUNG TIGA RASA (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1775,IKAN TENGGIRI GORENG,,sekeping,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1776,IKAN TENGGIRI MASAK KARI,,sekeping,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1777,IKAN TILAPIA GORENG BIASA (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1778,IKAN TILAPIA MASAM MANIS (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1779,IKAN TILAPIA KUKUS/STIM (SAIZ SEDERHANA),,1 ekor,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1780,SUP PERUT,,semangkuk,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1782,ROTI NAAN,,sekeping,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1783,ROTI CANAI BIASA,,sekeping,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1784,KUIH KARIPAP (KENTANG),,sebiji,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1785,VADAI MASALA,,sebiji,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1786,VADAI ULUNDHU,,sebiji,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1787,ROJAK BIASA,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1788,ROJAK MI,,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1789,TEH TARIK PANAS,,gelas kecil,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1790,"KOPI ""O"" AIS",,gelas besar,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1791,KOPI AIS,,gelas besar,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1792,TEH AIS,,gelas besar,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1793,NESCAFE AIS,,gelas besar,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1794,LIMAU AIS,,gelas besar,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1795,JUS OREN,,segelas,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1796,CARROT SUSU,,segelas,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1804,KEPAK AYAM (CHICKEN WING),Chicken wing,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1808,MENTOS (PELBAGAI PERISA),,37g,BARANGAN KEDAI SERBANEKA,01189,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1814,LIMAU PANAS,,gelas kecil,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1818,KACANG BOTOL,Winged bean (kacang botol),1kg,BARANGAN SEGAR,01173,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1819,LENGKUAS,Galangal (lengkuas),1kg,BARANGAN SEGAR,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1820,TELUR MASIN,,1 biji,BARANGAN SEGAR,01148,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1821,TELUR MASIN,,4 Biji,BARANGAN SEGAR,01148,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1822,BERAS PUTIH IMPORT SABAH RICE VAGAS TOKOU,Sabah Rice Vagas Tokou white rice (imported),10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1823,BERAS TKC SABAH CAP TQR 5%,TKC Sabah TQR brand rice 5%,10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1824,BERAS TKC SUPER HUMA CAP KELISA EMAS (SABAH),TKC Super Huma Kelisa Emas brand rice (Sabah),10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1825,BERAS SUPER SAZARICE CAP ANGGUR (BERAS PUTIH IMPORT ),Sazarice Anggur brand super white rice (imported),10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1826,BERAS SUPER SAZARICE CAP RODA (BERAS PUTIH IMPORT),Sazarice Roda brand super white rice (imported),10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1827,"TEPUNG GANDUM NGP (BERBUNGKUS, CAP MUHIBAH)","NGP wheat flour (Muhibah brand, packaged)",1kg,BARANGAN BERBUNGKUS,01112,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1828,KICAP SOYA PEKAT MANIS CAP AYAM,,330 ml,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1829,BUTTERLITE (LEPA SUSU ISTIMEWA),,250 g,BARANGAN BERBUNGKUS,01153,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1832,BERAS CAP BAO-BAO GOLDEN SARAWAK (SUPER IMPORT),"Bao-Bao Golden Sarawak brand rice (super, imported)",10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1833,BERAS PREMIUM CAP UNCLE TAN (SUPER IMPORT),"Uncle Tan brand premium rice (super, imported)",10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1835,BIHUN KERING (CAP SWALLOW KONG MOON),,400 g,BARANGAN BERBUNGKUS,01115,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1837,KICAP TONG NAM (DARK SOY SAUCE),,330 ml,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1838,SERBUK KARI IKAN ALAGAPPAS,,200 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1839,SERBUK KARI DAGING ALAGAPPAS,,200 g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1849,TEPUNG NAIK SENDIRI CAP 'BLUE KEY',Blue Key brand self-raising flour,1kg,BARANGAN BERBUNGKUS,01112,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1851,TENOM COFFEE WANG EMAS (SERBUK),,180 g,MINUMAN,01220,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1852,DESA FRESH MILK (KOTAK),Desa fresh milk (carton),1 liter,MINUMAN,01141,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1854,KORDIAL F&N SUN VALLEY (PELBAGAI PERISA),F&N Sun Valley cordial (assorted flavours),2 liter,MINUMAN,01260,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1856,SERBUK KOPIMAS COFFEE (BOLD TRADITIONS),,200 g,MINUMAN,01220,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1857,NASI KERABU (BIASA),,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1858,NASI DAGANG (BIASA),,sepinggan,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1859,"TEH ""O"" AIS",,gelas besar,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1860,"TEH ""O"" LIMAU AIS",,gelas besar,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1861,TEH HALIA AIS,,gelas besar,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1862,"NESCAFE ""O"" AIS",,gelas besar,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1863,NESLO AIS,,gelas besar,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1864,HORLICKS AIS,,gelas besar,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1865,MILO AIS,,gelas besar,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1866,"MILO ""O"" AIS",,gelas besar,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1867,SIRAP AIS,,gelas besar,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1868,SIRAP LIMAU AIS,,gelas besar,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1869,SIRAP BANDUNG AIS,,gelas besar,MAKANAN SIAP MASAK,01191,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1870,"TEPUNG GANDUM NGP (BERBUNGKUS, CAP FAIZA)","NGP wheat flour (Faiza brand, packaged)",1kg,BARANGAN BERBUNGKUS,01112,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1871,KRIMER SEJAT CAIR SAJI,,390g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1872,MAYONIS SEBENAR LADY'S CHOICE,Lady's Choice real mayonnaise,220ml,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1873,KRIMER MANIS CAP TEAPOT,,500 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1874,DUTCH LADY 123 (BIASA),,900 g,SUSU DAN BARANGAN BAYI,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1876,PELEMBUT PAKAIAN - DOWNY (PREMIUM PARFUM PASSION),Downy fabric softener (Premium Passion perfume),800ml,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1877,NESCAFE BLEND & BREW 3 IN 1 (PAKET ) - ORIGINAL,,28x19g,MINUMAN,01220,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1879,SEVEN UP LEMON & LIME (TIN),Seven Up Lemon & Lime (can),320ml,MINUMAN,01260,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1880,YOGURT LACTEL (FAT FREE) (STRAWBERRY),,125 g,MINUMAN,01146,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1881,SERBUK CABAI ALAGAPPAS,,230g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1882,TUNA CAP AYAM (TUNA MAYONNAISE),,160 g,BARANGAN BERBUNGKUS,01133,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1884,SABUN SERBUK FAB (PERFECT),,720g,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1886,PEMBARIS PLASTIK FABER CASTELL - 15CM,,1 unit,BARANGAN KEDAI SERBANEKA,none,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1887,DETTOL SHOWER FOAM ORIGINAL,,250 ml,BARANGAN KEDAI SERBANEKA,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1889,AMBI PUR GEL FRESH AIR FRESHENER (PELBAGAI JENIS),,180ml,BARANGAN KEDAI SERBANEKA,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1890,BYE BYE FEVER SUPER COOL (DEWASA),,6sheets,BARANGAN KEDAI SERBANEKA,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1891,SUPER RING SNACKS CHEESE,,60 g,BARANGAN KEDAI SERBANEKA,01199,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1893,MUNCHY'S MUZIC WAFER VANILLA CUBE,,90g,BARANGAN KEDAI SERBANEKA,01113,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1894,CALPIS (PELBAGAI PERISA),,350ml,BARANGAN KEDAI SERBANEKA,01260,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1896,COCA COLA LIGHT,,320ml,BARANGAN KEDAI SERBANEKA,01260,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1899,CILI KERING KERINTING (BERTANGKAI/TIDAK BERTANGKAI),Curly dried chilli (with stem / without stem),1kg,BARANGAN KERING,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1900,CILI KERING LEPER (BERTANGKAI/TIDAK BERTANGKAI),Flat dried chilli (with stem / without stem),1kg,BARANGAN KERING,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1902,BERAS SAZARICE SUPER WR (BERAS PUTIH IMPORT),,10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1903,BERAS KELAS MAHIR SUPER IMPORT RICE (5%),,10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1904,DUMEX DUGRO 3 (1-3 TAHUN) (PELBAGAI PERISA),Dumex Dugro 3 (1-3 years) (assorted flavours),850g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1905,MAGGI 2 MINUTE NOODLE CURRY FLAVOUR (5X79G),,5 X 79g,BARANGAN BERBUNGKUS,01115,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1907,DAGING KAMBING BEBIRI IMPORT BERTULANG (LAMB) (AUSTRALIA - KOTAK) (1KG),,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1908,DAGING KAMBING BEBIRI IMPORT BERTULANG (LAMB) (NEW ZEALAND - KOTAK),,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1909,DAGING KAMBING BEBIRI IMPORT TANPA TULANG (LAMB) (TIDAK TERMASUK PAHA - AUSTRALIA),,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1910,DAGING KAMBING BEBIRI IMPORT TANPA TULANG (LAMB) (TIDAK TERMASUK PAHA - NEW ZEALAND),,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1911,DAGING PAHA KAMBING BEBIRI IMPORT BERTULANG (LAMB) (AUSTRALIA),,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1912,DAGING PAHA KAMBING BEBIRI IMPORT BERTULANG (LAMB) (NEW ZEALAND),,1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1913,DAGING LEMBU IMPORT (BLOCK),Imported beef (block),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1914,DAGING KERBAU IMPORT (INDIA) (BLOCK),Imported buffalo meat (India) (block),1kg,BARANGAN SEGAR,01122,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1915,IKAN JENAHAK (KEPINGAN),Jenahak fish (slices),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1916,IKAN DEMUDUK/CUPAK/CERMIN (≤ 3 EKOR SEKILOGRAM),Demuduk / cupak / cermin fish (≤ 3 fish per kilogram),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1917,IKAN PARANG (KEPINGAN),,1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1918,IKAN TERUBOK (≤ 4 EKOR SEKILOGRAM),,1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1919,UDANG PUTIH BESAR (ANTARA 20 HINGGA 30 EKOR SEKILOGRAM),Large white prawns (20 to 30 pieces per kilogram),1kg,BARANGAN SEGAR,01134,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1920,KERANG (SAIZ SEDERHANA),,1kg,BARANGAN SEGAR,01134,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1921,IKAN TILAPIA MERAH (ANTARA 2 HINGGA 5 EKOR SEKILOGRAM),Red tilapia (2 to 5 fish per kilogram),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1922,SADERI,Celery (saderi),1kg,BARANGAN SEGAR,01171,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1923,TERUNG BULAT,Round brinjal (eggplant),1kg,BARANGAN SEGAR,01172,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1924,SERBUK KUNYIT ALAGAPPAS,,230g,BARANGAN BERBUNGKUS,01194,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1925,CILI API/PADI MERAH,,1kg,BARANGAN SEGAR,01172,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1926,CILI AKAR HIJAU,Green bird's eye chilli (cili akar),1kg,BARANGAN SEGAR,01172,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1927,CILI AKAR MERAH,Red bird's eye chilli (cili akar),1kg,BARANGAN SEGAR,01172,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1928,LIMAU KASTURI,Calamansi lime (limau kasturi),1kg,BARANGAN SEGAR,01162,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1929,SANTAN KELAPA SEGAR (PEKAT),Fresh coconut milk (thick),1kg,BARANGAN SEGAR,01169,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1930,TELUR AYAM KAMPUNG,,10 biji,BARANGAN SEGAR,01148,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1931,BAWANG BESAR IMPORT (PAKISTAN),Imported big onions (Pakistan),1kg,BARANGAN KERING,01174,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1933,BAWANG KECIL MERAH IMPORT (HOLLAND),,1kg,BARANGAN KERING,01174,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1934,MINYAK MASAK SEBATIAN CAP ADELA GOLD,,1kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1935,MINYAK MASAK SEBATIAN CAP ADELA GOLD,,2 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1936,MINYAK MASAK SEBATIAN CAP ADELA GOLD,,5 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1937,MINYAK MASAK TULEN CAP SAJI,Saji brand pure cooking oil,1kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1938,MINYAK MASAK TULEN CAP SAJI,Saji brand pure cooking oil,2 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1939,MINYAK MASAK TULEN CAP SAJI,Saji brand pure cooking oil,5 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1940,MINYAK MASAK TULEN CAP ALIF,Alif brand pure cooking oil,1kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1941,MINYAK MASAK TULEN CAP ALIF,Alif brand pure cooking oil,2 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1942,MINYAK MASAK TULEN CAP ALIF,Alif brand pure cooking oil,5 kg,BARANGAN BERBUNGKUS,01151,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1943,KACANG MERAH (IMPORT),Red beans (kacang merah) (imported),1kg,BARANGAN KERING,01179,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1944,KACANG SOYA (IMPORT),Soya beans (imported),1kg,BARANGAN KERING,01179,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1945,TAUHU (JENIS KERAS),,sekeping,BARANGAN SEGAR,01179,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1946,TEMPE (BUNGKUSAN PLASTIK),,sekeping,BARANGAN SEGAR,01179,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1947,SERBUK PENAIK ROYAL (TIN),Royal baking powder (can),113g,BARANGAN BERBUNGKUS,01199,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1948,RAGI BULAT/RAGI TAPAI,,1 biji,BARANGAN BERBUNGKUS,01199,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1949,ROTI WHOLEMEAL (PELBAGAI JENAMA),,400 g,BARANGAN BERBUNGKUS,01113,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1950,BUNGA RAYA YIS SEGERA,,11g,BARANGAN BERBUNGKUS,01199,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1951,BERAS PREMIUM CAP 3A BOY (SUPER IMPORT),"3A Boy premium rice (super, imported)",10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1952,KRIMER SEJAT CAP F&N,,390g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1953,KRIMER MANIS PEKAT CAP SAJI,Saji brand sweetened condensed creamer,500 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1954,SUSU TEPUNG SEGERA EVERYDAY,,900 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1955,YOGURT MARIGOLD (LOW FAT) (STRAWBERRY),"Marigold yoghurt (low fat, strawberry)",130g,MINUMAN,01146,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1956,NAN PRO LANGKAH 1 RUMUSAN BAYI (KOTAK),,600 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1957,NAN PRO LANGKAH 2 RUMUSAN SUSULAN (KOTAK),,600 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1958,NANKID OPTIPRO LANGKAH 3 RUMUSAN UNTUK KANAK-KANAK,,600 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1959,SUSU SEGAR FARM FRESH,,1 liter,MINUMAN,01141,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1960,SUSU SEGAR KURMA FARM FRESH,Farm Fresh fresh milk with kurma (dates),700 g,MINUMAN,01141,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1961,ANMUM ESSENTIAL LANGKAH 4 PERISA ASLI (TANPA GULA TAMBAHAN) - TIN,,1.5kg,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1962,NESTUM (ORIGINAL),,500 g,MINUMAN,01114,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1963,ANMUM ESSENTIAL LANGKAH 4 PERISA ASLI (TANPA GULA TAMBAHAN) - KOTAK,"Anmum Essential Step 4 (original flavour, no added sugar) (box)",550 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1964,QUAKER OATS INSTANT OATMEALS,Quaker Oats instant oatmeal,1kg,MINUMAN,01114,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1965,PEDIASURE (VANILA),,600 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1966,MILNA BISKUT RUSK (PELBAGAI PERISA),Milna rusk biscuits (assorted flavours),130g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1967,PETPET GOLD+,,M70,SUSU DAN BARANGAN BAYI,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1968,DRYPERS WEE WEE DRY (M74),,M74,SUSU DAN BARANGAN BAYI,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1969,HUGGIES DRY DIAPERS (M72),,M72,SUSU DAN BARANGAN BAYI,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1970,DIAPEX EASY,,M70,SUSU DAN BARANGAN BAYI,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1971,FITTI,,M60,SUSU DAN BARANGAN BAYI,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1972,MAMYPOKO EXTRA DRY,,M54,SUSU DAN BARANGAN BAYI,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1973,PETPET DAY NIGHT PANTS,,M54,SUSU DAN BARANGAN BAYI,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1974,DRYPERS DRYPANTZ,,M60,SUSU DAN BARANGAN BAYI,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1975,HUGGIES DRY PANTS,,M60,SUSU DAN BARANGAN BAYI,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1976,MAGGI MI SEGERA PERISA KARI,Maggi instant noodles curry flavour,5 X 79g,BARANGAN BERBUNGKUS,01115,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1977,CINTAN MI SEGERA PERISA AYAM,,5 X 75g,BARANGAN BERBUNGKUS,01115,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1978,MI SEDAP MI GORENG PERISA ASLI,,5 X 90g,BARANGAN BERBUNGKUS,01115,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1979,SABUN MANDIAN LIFEBUOY (COOL FRESH),,300ml,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1980,SABUN MANDIAN DETTOL ANTIBACTERIAL (FRESH),,500 ml,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1981,SABUN MANDIAN LUX (MAGICAL SPELL),,220 ml,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1982,SYAMPU REJOICE (RICH SOFT SMOOTH),,340ml,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1983,SYAMPU PANTENE PRO-V (HAIR FALL CONTROL),,340ml,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1984,SYAMPU HEAD & SHOULDERS (SMOOTH & SILKY),Head & Shoulders shampoo (Smooth & Silky),330 ml,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1985,TUALA WANITA KOTEX SOFT & SMOOTH (MAXI - NON WING),,10 PAD,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1986,TUALA WANITA LIBRESSE (MAXI - NON WING),,10 PAD,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1987,DEODORAN NIVEA MAN (BLACK & WHITE INVISIBLE - ORIGINAL),Nivea Men deodorant (Black & White Invisible - Original),150 ml,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1988,DEODORAN NIVEA (EXTRA BRIGHTENING),Nivea deodorant (Extra Brightening),150 ml,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1989,DEODORAN REXONA MEN (SPORT DEFENSE),Rexona Men deodorant (Sport Defense),50 ml,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1990,DEODORAN REXONA (POWDER DRY BRIGHTENING),Rexona deodorant (Powder Dry Brightening),50 ml,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1991,SABUN SERBUK BREEZE (POWER CLEAN),,750 g,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1992,SABUN SERBUK ATTACK (AROMA FRESH + COLOUR),Attack detergent powder (Aroma Fresh + Colour),800 g,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1993,SABUN SERBUK TOP (SUPER COLOUR),,750 g,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1994,DYNAMO POWER GEL (PERFECT CLEAN),,3 kg,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1995,DAIA EXCELLENT WASHING POWER (EUA DE PARFUM),,750 g,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1996,PELEMBUT PAKAIAN - SOFTLAN (FLORAL FANTASY),,1 liter,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1998,PENCUCI PELBAGAI GUNA DETTOL (LAVENDER),Dettol multi-purpose cleaner (lavender),2.5 liter,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+1999,PENCUCI PELBAGAI GUNA MR MUSCLE (LAVENDER),Mr Muscle multi-purpose cleaner (lavender),2 liter,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2000,PENCUCI PELBAGAI GUNA AJAX FABULOSO (LAVENDER),Ajax Fabuloso multi-purpose cleaner (lavender),2 liter,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2001,DUMEX DUPRO 2 (RUMUSAN SUSULAN),Dumex Dupro 2 (follow-on formula),850g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2002,PELUNTUR CLOROX (ORIGINAL),Clorox bleach (original),1 liter,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2003,BIHUN KERING IMPORT (PELBAGAI JENAMA),"Dried vermicelli (bihun), imported (various brands)",400 g,BARANGAN BERBUNGKUS,01115,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2004,BERAS SUPER IMPORT CAP FAMILY,Family brand imported super rice,10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2008,SUSU TEPUNG PENUH KRIM SEGERA NESPRAY,,480 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2009,DUTCH LADY 123 (PELBAGAI PERISA),Dutch Lady 123 milk powder (assorted flavours),850g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2010,DUTCH LADY 456 (PELBAGAI PERISA),Dutch Lady 456 milk powder (assorted flavours),850g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2011,KIUB SUP TOM YAM (MAGGI),Maggi tom yam soup cubes,6 X 10g,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2012,KICAP TAMIN (DARK SOY SAUCE),,350ml,BARANGAN BERBUNGKUS,01193,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2013,KRAFT DAIRYLEA SINGLES CHEESE 12 SLICES,,250 g,BARANGAN BERBUNGKUS,01145,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2014,ENFAGROW A+ MIND PRO LANGKAH 3 (PELBAGAI PERISA) (KOTAK),Enfagrow A+ Mind Pro Step 3 (assorted flavours) (box),500 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2015,PETPET PANTS GOLD+,,M60,SUSU DAN BARANGAN BAYI,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2016,SABUN SERBUK FAB (PERFECT),,680g,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2017,DYNAMO POWER GEL (PERFECT CLEAN),,2.6kg,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2018,SABUN PENCUCI SUNLIGHT (LEMON),,900ml,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2019,NESCAFE 3 IN 1 ORIGINAL (AROMATIC & BALANCED),Nescafe 3 in 1 Original (Aromatic & Balanced),25 x 18g,MINUMAN,01220,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2020,YOGURT LACTEL (FAT FREE) (STRAWBERRY),Lactel yoghurt (fat free) (strawberry),130g,MINUMAN,01146,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2022,LEPAAN BUTTERCUP,Buttercup spread,227g,BARANGAN BERBUNGKUS,01153,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2025,SUSU TEPUNG SEGERA EVERYDAY,Everyday instant milk powder,500 g,BARANGAN BERBUNGKUS,01143,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2027,NAN LANGKAH 1 RUMUSAN BAYI (KOTAK),Nan Step 1 infant formula (box),600 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2030,NAN LANGKAH 2 RUMUSAN SUSULAN (KOTAK),Nan Step 2 follow-on formula (box),600 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2031,S-26 RUMUSAN BAYI LANGKAH 1 - (KOTAK),S-26 Step 1 infant formula (box),600 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2032,PETPET GOLD+,PetPet Gold+ diapers,"M64, L54, XL42",SUSU DAN BARANGAN BAYI,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2036,TEPUNG GANDUM CAP KUDA HIJAU,Kuda Hijau brand wheat flour,1kg,BARANGAN BERBUNGKUS,01112,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2037,BIHUN KERING (CAP LONGKOU),Longkou brand dried vermicelli (bihun),400 g,BARANGAN BERBUNGKUS,01115,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2042,PETPET PANTS GOLD+,PetPet Gold+ pants diapers,"M56, L46, XL38",SUSU DAN BARANGAN BAYI,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2045,IKAN SELAYANG/SARDIN (ANTARA 8-12 EKOR SEKILOGRAM),Selayang/sardine (8 to 12 fish per kilogram),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2047,IKAN TONGKOL/AYA/KAYU HITAM/PUTIH (ANTARA 1 HINGGA 2 EKOR SEKILOGRAM),Tongkol/aya/kayu hitam/putih tuna (1 to 2 fish per kilogram),1kg,BARANGAN SEGAR,01131,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2056,SABUN PENCUCI AXION PASTE (PELBAGAI JENIS),Axion dishwashing paste (assorted variants),325 g,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2060,SUSU MARIGOLD HL,Marigold HL milk,946ML,MINUMAN,01141,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2062,S-26 SMA RUMUSAN BAYI LANGKAH 1 - (KOTAK) (550g),S-26 SMA Step 1 infant formula (box) (550g),550 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2066,BERAS PUTIH CAP FAIZA EMAS (IMPORT),Faiza Emas brand white rice (imported),10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2068,BERAS CAP JASMINE SUPER 5 SPECIAL (IMPORT),Jasmine Super 5 Special brand rice (imported),10 kg,BARANGAN BERBUNGKUS,01111,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2086,SAWI PENDEK/JEPUN/SIOW PAK CHOY (1KG),Mustard greens (sawi pendek/jepun/siow pak choy) (1kg),1kg,BARANGAN SEGAR,01171,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2087,LOBAK PUTIH (1KG),White radish (lobak putih) (1kg),1kg,BARANGAN SEGAR,01174,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2097,SUSTAGEN ALL-IN-ONE (PELBAGAI PERISA),Sustagen All-in-One (assorted flavours),600 g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2098,DRYPERS WEE WEE DRY,Drypers Wee Wee Dry,"S80, M60, L58, XL50",SUSU DAN BARANGAN BAYI,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2099,HUGGIES DRY TAPE,Huggies Dry Tape,"S80, M60, L54, XL42",SUSU DAN BARANGAN BAYI,none,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2100,DRYPERS DRYPANTZ,Drypers DryPantz,"M58, L48, XL42",SUSU DAN BARANGAN BAYI,none,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2101,HUGGIES DRY PANTS,Huggies Dry Pants,"S66, M50, L40, XL32",SUSU DAN BARANGAN BAYI,none,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2102,SABUN MANDIAN LIFEBUOY (PELBAGAI JENIS),Lifebuoy body wash (various types),920 ML,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2103,SABUN MANDIAN DETTOL (PELBAGAI JENIS),Dettol body wash (various types),950g,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2104,FERNLEAF 1-3 TAHUN (PELBAGAI PERISA),Fernleaf 1-3 years (assorted flavours),850g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2105,FERNLEAF 4-6 TAHUN (PELBAGAI PERISA),Fernleaf 4-6 years (assorted flavours),850g,SUSU DAN BARANGAN BAYI,01192,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2106,SYAMPU REJOICE (PELBAGAI JENIS),Rejoice shampoo (various types),600 ml,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2107,UBI KENTANG IMPORT (PAKISTAN),Imported potato (Pakistan),1kg,BARANGAN KERING,01175,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2108,SYAMPU SUNSILK (PELBAGAI JENIS),Sunsilk shampoo (various types),625ml,PRODUK KEBERSIHAN,13120,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2109,SABUN SERBUK BREEZE (PELBAGAI JENIS),Breeze powder detergent (various types),2.1kg,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2110,SABUN DETERGEN TOP (PELBAGAI JENIS),Top detergent (various types),3.6 KG,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2111,SABUN DAIA EXCELLENT WASHING POWER (PELBAGAI JENIS),Daia Excellent Washing Power detergent (various types),2.1kg,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2112,SABUN PENCUCI SUNLIGHT (PELBAGAI JENIS),Sunlight dishwashing liquid (various types),800ml,PRODUK KEBERSIHAN,05611,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2113,KORDIAL SUNQUICK (OREN),Sunquick cordial (orange),700ml,MINUMAN,01210,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2114,MILO (PAKET),Milo (packet),900 g,MINUMAN,01240,no,drafted by ilmu-glm-5.3 on 2026-12-14
+2115,INDOCAFE (ORIGINAL BLEND) (PAKET),Indocafe (Original Blend) (packet),200 g,MINUMAN,01220,no,drafted by ilmu-glm-5.3 on 2026-12-14

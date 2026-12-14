@@ -1,29 +1,102 @@
 {% extends "base.html" %}
+{% macro item_row(it, t, heart=False) %}
+<li data-code="{{ it.code }}" data-url="{{ it.url }}" data-group="{{ it.group }}" data-search="{{ it.search }}" data-name="{{ it.name }}"
+    data-unit="{{ it.unit }}" data-states="{{ it.states }}"
+    data-price="{{ it.number.median_value if it.number.show else '' }}" data-conf="{{ it.number.confidence }}"
+    data-n="{{ it.number.n_shops }}" data-change="{{ it.change if it.change is not none else '' }}">
+  <a href="{{ it.url }}">{{ it.name }}</a> <span class="muted">{{ it.unit }}</span>
+  {% if heart %}<button type="button" class="heart js-only" data-code="{{ it.code }}" aria-pressed="false" aria-label="{{ t('add_to_list') }}">♡</button>{% endif %}
+  <span class="p">{% if it.number.show %}{{ it.number.median }}{% if it.number.confidence == 'low' %} <span class="tag" title="{{ it.number.basis }}">⚠</span>{% endif %}{% endif %}</span>
+</li>
+{% endmacro %}
 {% block main %}
-<h1>{{ t('site_name') }}</h1>
+<h1>{{ t('home_title') }}</h1>
 <p class="lead">{{ t('site_tagline') }}</p>
 
 <div class="search">
   <label for="q">{{ t('search_label') }}</label>
-  <input id="q" type="search" placeholder="{{ t('search_placeholder') }}" autocomplete="off">
-  <p id="q-none" class="muted" hidden>{{ t('search_none') }}</p>
+  <input id="q" type="search" placeholder="{{ t('search_placeholder') }}" autocomplete="off" enterkeyhint="search">
 </div>
 
-{% for g in groups %}
-<section class="group">
-  <h2>{{ g.name }} <span class="muted">· {{ t('group_count', n=g['items']|length) }}</span></h2>
-  <ul class="items">
-  {% for it in g['items'] %}
-    <li data-search="{{ it.search }}"><a href="{{ it.url }}">{{ it.name }}</a> <span class="muted">{{ it.unit }}</span>
-      {% if it.number.show %}<span class="p">{{ it.number.median }}</span>{% if it.number.confidence == 'low' %} <span class="tag">{{ t('low_confidence') }}</span>{% endif %}{% endif %}</li>
-  {% endfor %}
+<div class="areabar js-only">
+  <span>📍 <strong id="area-name">{{ t('area_showing_all') }}</strong></span>
+  <button type="button" class="btn primary" id="area-open">{{ t('set_area') }}</button>
+</div>
+<form id="area-form" class="areaform" hidden>
+  <label>{{ t('choose_state') }} <select id="area-state"><option value="">{{ t('malaysia') }}</option></select></label>
+  <label>{{ t('choose_district') }} <select id="area-district"><option value="">{{ t('whole_state') }}</option></select></label>
+  <button type="submit" class="btn primary">{{ t('save_area') }}</button>
+  <p class="muted small">{{ t('area_note') }}</p>
+</form>
+<script type="application/json" id="areas">{{ areas_json|safe }}</script>
+
+<section id="results" hidden>
+  <h2>{{ t('search_results') }}</h2>
+  <ul class="items" id="results-list"></ul>
+  <div id="q-none" class="empty" hidden><p id="q-none-text"></p><button type="button" class="btn" id="q-clear">{{ t('show_all') }}</button></div>
+</section>
+
+<div id="home-sections">
+<section id="mylist" class="js-only" hidden>
+  <div class="sechead"><h2>{{ t('my_list_title') }} <span class="muted small" id="mylist-area"></span></h2>
+  <button type="button" class="linkbtn" id="mylist-clear" hidden>{{ t('remove_all') }}</button></div>
+  <ul class="items cards" id="mylist-items"></ul>
+</section>
+
+<section id="myshops" class="js-only">
+  <div class="sechead"><h2>{{ t('my_shops_title') }}</h2>
+  <button type="button" class="linkbtn" id="myshops-clear" hidden>{{ t('remove_all') }}</button></div>
+  <ul class="shoplinks" id="myshops-list"></ul>
+</section>
+
+<section id="everyday">
+  <h2>{{ t('popular_title') }} <span class="muted small area-label"></span></h2>
+  <p class="muted small">{{ t('everyday_note') }} <a href="/{{ lang }}/methods/#everyday">{{ t('how_chosen') }}</a></p>
+  <ul class="items cards" id="popular">
+  {% for it in popular %}{{ item_row(it, t, heart=True) }}{% endfor %}
   </ul>
 </section>
-{% endfor %}
+
+{% if fixed %}
+<section id="fixed" class="card fixedbox">
+  <h2 class="cardtitle">{{ t('fixed_title') }}</h2>
+  <ul class="fixedlist">
+  {% for f in fixed %}<li><span>{% if f.url %}<a href="{{ f.url }}">{{ f.name }}</a>{% else %}{{ f.name }}{% endif %} <small class="muted">{{ f.unit }}</small></span> <span class="pr">{{ f.price }}</span></li>
+  {% endfor %}
+  </ul>
+  <p class="small">{{ t('fixed_report') }} <a href="https://www.kpdn.gov.my/" rel="noopener">kpdn.gov.my</a></p>
+</section>
+{% endif %}
+
+<section id="moving">
+  <h2 id="moving-title">{{ t('moving_title', area=t('malaysia')) }}</h2>
+  <p class="muted small">{{ t('moving_intro') }}</p>
+  <div class="two">
+    <div><h3>{{ t('rising') }}</h3>
+      <ul class="moves" id="moving-up">
+      {% for e in moving.up %}<li><a href="{{ e.url }}">{{ e.name }}</a> <span class="chg up"><span class="arrow" aria-hidden="true">{{ e.arrow }}</span> {{ e.words }}</span></li>{% else %}<li class="muted">{{ t('moving_none') }}</li>{% endfor %}
+      </ul></div>
+    <div><h3>{{ t('falling') }}</h3>
+      <ul class="moves" id="moving-down">
+      {% for e in moving.down %}<li><a href="{{ e.url }}">{{ e.name }}</a> <span class="chg down"><span class="arrow" aria-hidden="true">{{ e.arrow }}</span> {{ e.words }}</span></li>{% else %}<li class="muted">{{ t('moving_none') }}</li>{% endfor %}
+      </ul></div>
+  </div>
+</section>
+
+<section id="browse">
+  <h2>{{ t('browse_title') }} <span class="muted small area-label"></span></h2>
+  <div class="chips js-only" role="group" aria-label="{{ t('item_group') }}">
+    <button type="button" class="chip on" data-group="">{{ t('all') }}</button>
+    {% for g in groups %}<button type="button" class="chip" data-group="{{ g.key }}">{{ g.name }} <span class="muted">{{ g.count }}</span></button>{% endfor %}
+  </div>
+  <ul class="items" id="all-items">
+  {% for it in items %}{{ item_row(it, t) }}{% endfor %}
+  </ul>
+</section>
 
 <section>
   <h2>{{ t('price_level_title') }}</h2>
-  <p class="muted">{{ t('price_level_intro', min_items=min_items) }}</p>
+  <p class="muted small">{{ t('price_level_intro', min_items=min_items) }}</p>
   <table class="areas">
     <thead><tr><th>{{ t('area') }}</th><th class="num">{{ t('vs_prev_28d') }}</th><th class="num">{{ t('vs_year_ago') }}</th></tr></thead>
     <tbody>
@@ -35,4 +108,5 @@
     </tbody>
   </table>
 </section>
+</div>
 {% endblock %}

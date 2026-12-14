@@ -1,0 +1,58 @@
+subclass,name_bm,name_en,weight_pct
+01111,Bijirin,Cereals (incl. rice),0.8
+01112,Tepung bijirin,Flour of cereals,0.1
+01113,Roti & produk bakeri,Bread and bakery products,0.9
+01114,Bijirin sarapan,Breakfast cereals,0.1
+01115,"Makaroni, mi & produk pasta","Macaroni, noodles and pasta",0.4
+01122,"Daging segar, disejukkan atau beku","Meat, fresh, chilled or frozen (incl. chicken)",1.8
+01124,"Organ dalaman segar, disejukkan atau beku","Edible offal, fresh, chilled or frozen",0.1
+01125,Makanan tersedia dari daging dan organ dalaman,Prepared meat and offal products,0.4
+01131,"Ikan hidup, segar, sejuk & beku","Fish, live, fresh, chilled or frozen",2.0
+01132,Ikan yang dikeringkan dan diasinkan,"Fish, dried or salted",0.2
+01133,Makanan tersedia dari ikan,Prepared fish products,0.3
+01134,"Makanan laut lain hidup, segar, sejuk atau beku","Other seafood, live, fresh, chilled or frozen",1.4
+01135,"Makanan laut lain yang dikeringkan, diasinkan","Other seafood, dried or salted",0.0
+01136,Makanan tersedia dari makanan laut lain,Prepared seafood products,0.0
+01141,Susu asli & susu yang dibancuh,Raw and reconstituted milk,0.2
+01143,Lain-lain susu & krim,Other milk and cream (incl. condensed and powdered),0.4
+01144,Susu bukan daripada sumber haiwan,Milk not from animals,0.2
+01145,Keju,Cheese,0.1
+01146,Yogurt & produk seumpamanya,Yoghurt and similar products,0.0
+01148,Telur,Eggs,0.4
+01151,Minyak sayuran,Vegetable oils,0.6
+01152,Mentega & lemak & minyak lain yang dihasilkan,Butter and other animal fats and oils,0.1
+01153,Marjerin & produk seumpamanya,Margarine and similar products,0.0
+01161,"Kurma, buah tin & buah-buahan tropika, segar","Dates, figs and tropical fruits, fresh",0.5
+01162,Buah-buahan sitrus,Citrus fruits,0.2
+01163,Buah-buahan stone & pome,Stone and pome fruits,0.1
+01165,Buah-buahan segar lain,Other fresh fruits,0.2
+01168,Kacang dengan kulit atau telah dikupas,"Nuts, in shell or shelled",0.0
+01169,Makanan tersedia dari buah-buahan & kacang,Prepared fruit and nut products,0.1
+01171,"Sayur-sayuran berdaun atau berbatang, segar atau","Leafy or stem vegetables, fresh or chilled",0.5
+01172,"Sayur-sayuran berbuah, segar atau disejukkan","Fruit-bearing vegetables, fresh or chilled",0.5
+01173,"Sayur-sayuran kekacang hijau, segar atau disejukkan","Green leguminous vegetables, fresh or chilled",0.1
+01174,"Sayur-sayuran lain, segar atau disejukkan","Other vegetables, fresh or chilled (incl. onions, garlic, roots)",0.5
+01175,"Ubi, plantain & pisang sayuran","Tubers, plantains and cooking bananas",0.1
+01179,"Makanan tersedia dari sayur-sayuran, ubi, plantain,",Prepared vegetable and tuber products,0.1
+01181,Gula tebu & gula bit,Cane and beet sugar,0.1
+01182,Lain-lain gula & pengganti gula,Other sugar and sugar substitutes,0.0
+01183,Jem dan madu,Jams and honey,0.1
+01184,Mentega kacang,Nut butters,0.1
+01185,"Coklat, koko & produk makanan berasaskan koko","Chocolate, cocoa and cocoa-based food products",0.1
+01186,"Ais, aiskrim & sorbet","Ice, ice cream and sorbet",0.1
+01189,Lain-lain manisan gula & pencuci mulut t.t.t.l.,Other sugar confectionery and desserts,0.0
+01191,Makanan yang sedia dimakan,Ready-made food,0.1
+01192,Makanan bayi,Baby food (incl. infant formula),0.3
+01193,"Garam, bahan perasa & sos","Salt, condiments and sauces",0.6
+01194,Rempah ratus,"Spices, culinary herbs and seeds",0.5
+01199,Produk makanan lain t.t.t.l.,Other food products,0.2
+01210,Jus buah-buahan & sayur-sayuran,Fruit and vegetable juices,0.0
+01220,Kopi & pengganti kopi,Coffee and coffee substitutes,0.2
+01230,"Teh, mate' & produk tumbuhan lain untuk seduhan",Tea and other plant products for infusion,0.1
+01240,Minuman koko,Cocoa drinks,0.2
+01250,Air,Water,0.1
+01260,Minuman ringan,Soft drinks,0.1
+01290,Minuman tidak beralkohol lain,Other non-alcoholic beverages,0.1
+05611,Produk pencuci & penyelenggaraan,Cleaning and maintenance products,0.7
+05619,Barang-barang isi rumah tidak tahan lama lain,Other non-durable household articles,0.2
+13120,"Lain-lain perkakas, artikel & produk untuk penjagaan","Other appliances, articles and products for personal care",3.2

@@ -30,11 +30,10 @@ PROTECTED = ["PriceCatcher", "KPDN", "data.gov.my", "CC BY 4.0", "RM", "AI", "CS
 SYSTEM = """You translate interface text for a public Malaysian website that shows retail prices \
 from PriceCatcher (KPDN), published on data.gov.my.
 
-Translate from English into Bahasa Melayu as written on Malaysian government websites, such as \
-data.gov.my, www.kwsp.gov.my and www.bnm.gov.my/bm: formal, clear, standard Malaysian Malay with \
-Dewan Bahasa dan Pustaka spelling. Use Malaysian words, never Indonesian ones. Keep each \
-translation about as short as the English: most are labels and short notices; a few are \
-paragraphs for a page explaining the method.
+Translate from English into standard Malaysian Malay with Dewan Bahasa dan Pustaka spelling. \
+Use Malaysian words, never Indonesian ones. Keep each translation about as short as the English: \
+most are labels, buttons and short notices; a few are paragraphs for a page explaining the method.
+Follow the style guide and the fixed terms below exactly.
 
 Rules:
 - Keep every placeholder in curly braces exactly as it is, e.g. {n_shops}, {state}, {date}, {code}.
@@ -43,6 +42,28 @@ Rules:
   what the BM value must be or which words to keep.
 
 Answer with JSON only: an object mapping each key to its Malay translation."""
+
+STYLE = ROOT / "glossary" / "style-bm.md"
+# Words the style guide rules out. A draft containing one is rejected, not saved.
+BANNED = [(re.compile(r"\bitem\b", re.I), "uses 'item' (the glossary says 'barangan')"),
+          (re.compile(r"\bkamu\b", re.I), "uses 'kamu' (the style guide says 'anda')"),
+          (re.compile(r"\bbarang\b", re.I), "uses 'barang' (the glossary says 'barangan')")]
+
+
+def system_prompt(skip: set[str]) -> str:
+    """The rules, the BM style guide, and every approved term (reviewed = yes) as fixed wording."""
+    parts = [SYSTEM]
+    if STYLE.exists():
+        parts.append("STYLE GUIDE (follow it):\n" + STYLE.read_text())
+    fixed = []
+    for path in (TERMS, ROOT / "site" / "strings.csv"):
+        if path.exists():
+            with path.open(newline="") as f:
+                fixed += [f"- {r['en']} -> {r['bm']}" for r in csv.DictReader(f)
+                          if r["reviewed"].strip().lower() == "yes" and r["bm"].strip() and r["key"] not in skip]
+    if fixed:
+        parts.append("APPROVED WORDING (reuse these words and phrases where they fit):\n" + "\n".join(fixed))
+    return "\n\n".join(parts)
 
 
 def load_key() -> str:
@@ -68,6 +89,9 @@ def problems(en: str, bm: str) -> list[str]:
     for name in PROTECTED:
         if name in en and name not in bm:
             found.append(f"'{name}' missing")
+    for pattern, why in BANNED:
+        if pattern.search(re.sub(r"\{[a-z_]+\}", "", bm)):  # placeholders like {item} don't count
+            found.append(why)
     return found
 
 
@@ -87,7 +111,7 @@ def main() -> int:
         return 0
 
     payload = {"model": args.model, "temperature": 0, "messages": [
-        {"role": "system", "content": SYSTEM},
+        {"role": "system", "content": system_prompt({r["key"] for r in todo})},
         {"role": "user", "content": json.dumps({r["key"]: {"en": r["en"], "notes": r["notes"]} for r in todo},
                                                ensure_ascii=False, indent=1)},
     ]}

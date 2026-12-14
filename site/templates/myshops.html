@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="titlerow"><h1>{{ t('my_shops_title') }}</h1>
+<button type="button" class="linkbtn js-only" id="ms-clear" hidden>{{ t('remove_all') }}</button></div>
+<p class="lead">{{ t('my_shops_intro') }}</p>
+<noscript><p>{{ t('needs_js') }}</p></noscript>
+<script type="application/json" id="items-index">{{ items_json|safe }}</script>
+<script type="application/json" id="states-index">{{ areas_json|safe }}</script>
+
+<div id="ms-app" class="js-only">
+  <section id="ms-compare" hidden>
+    <h2>{{ t('compare_title') }}</h2>
+    <p class="muted small">{{ t('compare_intro') }}</p>
+    <div class="scroll"><table class="compare" id="ms-table"></table></div>
+  </section>
+
+  <section id="ms-shops"></section>
+
+  <section id="ms-find">
+    <h2>{{ t('find_shop_title') }}</h2>
+    <div class="finder">
+      <label>{{ t('choose_state') }} <select id="ms-state"><option value="">–</option></select></label>
+      <label class="grow">{{ t('find_shop_label') }} <input id="ms-q" type="search" autocomplete="off" placeholder="{{ t('find_shop_placeholder') }}"></label>
+    </div>
+    <ul class="found" id="ms-found"></ul>
+    <p class="muted small">{{ t('shops_coverage') }}</p>
+  </section>
+</div>
+{% endblock %}
