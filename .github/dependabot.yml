@@ -1,0 +1,12 @@
+# Weekly checks for newer versions of the GitHub Actions and Python libraries this repo uses.
+# Dependabot opens a pull request for each; nothing changes until Aiman merges one.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly

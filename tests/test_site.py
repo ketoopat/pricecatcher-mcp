@@ -6,6 +6,7 @@ import csv
 import html
 import json
 import re
+import shutil
 from datetime import date
 from pathlib import Path
 
@@ -765,3 +766,46 @@ def test_the_other_language_page_starts_loading_when_the_switch_is_touched(built
     s = page(built, "/en/")
     rules = re.search(r'<script type="speculationrules">(.*?)</script>', s, re.S)
     assert rules and json.loads(rules.group(1))["prerender"][0]["where"] == {"selector_matches": ".langs a"}
+
+
+TRAP = '=HYPERLINK("http://bad")</script><script>alert(1)</script>'
+
+
+def test_text_from_the_source_can_never_run_as_code_or_a_formula(published, tmp_path):
+    """An item name from the source carrying a script tag and a spreadsheet formula: it must stay text
+    in the pages, in the JSON blocks and in the CSV downloads."""
+    v = published / "v" / "2026-12-13"
+    con = duckdb.connect()
+    con.execute(f"COPY (SELECT * REPLACE (CASE WHEN item_code = 1 THEN $trap ELSE item_en END AS item_en) "
+                f"FROM '{v / 'items.parquet'}') TO '{tmp_path / 'items.parquet'}' (FORMAT parquet)", {"trap": TRAP})
+    shutil.copy(tmp_path / "items.parquet", v / "items.parquet")
+    out = tmp_path / "site"
+    site.build(out=out, publish=published, config=CONFIG, config_dir=write_everyday_config(tmp_path / "config"))
+    for f in out.rglob("*.html"):
+        s = f.read_text()
+        assert "<script>alert(1)</script>" not in s, f
+        for block in re.findall(r'<script type="application/json"[^>]*>(.*?)</script>', s, re.S):
+            json.loads(block)  # every data block is still whole, valid JSON
+    rows = list(csv.reader((out / "data" / "items" / "1.csv").open()))
+    names = {r[8] for r in rows[2:]}
+    assert names == {"'" + TRAP}  # a leading apostrophe: plain text in a spreadsheet
+
+
+def test_csv_cells_and_script_json_are_safe():
+    assert site.csv_cell("=1+1") == "'=1+1" and site.csv_cell("@SUM(A1)") == "'@SUM(A1)"
+    assert site.csv_cell("Chicken") == "Chicken" and site.csv_cell(-0.05) == -0.05 and site.csv_cell(None) == ""
+    s = site.script_json({"x": "</script>&<b>"})
+    assert "<" not in s and ">" not in s and "&" not in s and json.loads(s) == {"x": "</script>&<b>"}
+
+
+def test_security_headers_allow_only_our_own_scripts(built):
+    h = (built / "_headers").read_text()
+    csp = re.search(r"Content-Security-Policy: (.*)", h).group(1)
+    for rule in ("default-src 'self'", "object-src 'none'", "frame-ancestors 'none'", "base-uri 'none'"):
+        assert rule in csp
+    assert "unsafe-inline" not in csp and "unsafe-eval" not in csp and "http" not in csp.replace("upgrade-insecure-requests", "")
+    for k in ("X-Content-Type-Options: nosniff", "X-Frame-Options: DENY", "Referrer-Policy", "Strict-Transport-Security"):
+        assert k in h
+    # every inline script that runs on any page is allowed by its exact hash, and nothing else is
+    allowed = set(re.findall(r"'sha256-[^']+'", csp))
+    assert allowed == set(site.inline_script_hashes(built)) and len(allowed) >= 3

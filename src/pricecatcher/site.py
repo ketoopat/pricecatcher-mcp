@@ -32,6 +32,7 @@ Rules from PLAN.md Phase 6:
 from __future__ import annotations
 
 import argparse
+import base64
 import csv
 import functools
 import hashlib
@@ -181,6 +182,57 @@ def title_case(name: str | None, lang: str) -> str:
         return w[0].upper() + (w[1:] if lang == "en" else w[1:].lower())
 
     return WORD.sub(fix, name)
+
+
+def script_json(obj) -> str:
+    """JSON to put inside a <script type="application/json"> block. <, > and & are escaped, so text
+    from the source (an item or area name) can never close the block and run as code."""
+    return (json.dumps(obj, ensure_ascii=False)
+            .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026"))
+
+
+def csv_cell(v):
+    """A CSV value. Text starting with = + - @ (or a tab or return) would run as a formula in a
+    spreadsheet, so it gets a leading apostrophe and stays plain text. Numbers are left alone."""
+    if v is None:
+        return ""
+    if isinstance(v, str) and v[:1] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + v
+    return v
+
+
+# Security headers for every page (Cloudflare Pages reads _headers). The Content Security Policy lets
+# the browser run only our own files plus the few inline scripts the build finds, each by its hash.
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Strict-Transport-Security": "max-age=31536000",
+}
+INLINE_SCRIPT = re.compile(r"<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>", re.S)
+
+
+def inline_script_hashes(out: Path) -> list[str]:
+    """CSP hashes of every inline script that runs (JSON data blocks don't run, so they need none)."""
+    found = set()
+    for page in out.rglob("*.html"):
+        for attrs, body in INLINE_SCRIPT.findall(page.read_text()):
+            if "application/json" in attrs:
+                continue
+            found.add("'sha256-" + base64.b64encode(hashlib.sha256(body.encode()).digest()).decode() + "'")
+    return sorted(found)
+
+
+def headers_file(out: Path) -> str:
+    csp = "; ".join([
+        "default-src 'self'", "script-src 'self' " + " ".join(inline_script_hashes(out)),
+        "style-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self'",
+        "manifest-src 'self'", "worker-src 'self'", "object-src 'none'", "base-uri 'none'",
+        "form-action 'none'", "frame-ancestors 'none'", "upgrade-insecure-requests"])
+    lines = ["/*", f"  Content-Security-Policy: {csp}"] + [f"  {k}: {v}" for k, v in SECURITY_HEADERS.items()]
+    return "\n".join(lines) + "\n"
 
 
 def money(x: float | None) -> str:
@@ -572,9 +624,8 @@ class Site:
                 "as_of": fmt_date(self.d.as_of, lang), "repo_url": self.cfg["repo_url"],
                 "window": t("window", start=fmt_date(self.d.window[0], lang), end=fmt_date(self.d.window[1], lang)),
                 "html_lang": "ms" if lang == "ms" else "en", "pinned": self.d.latest.get("pinned", False),
-                "i18n": json.dumps({k: self.s.get(lang, k) if "{" not in self.s.text[k][lang]
-                                    else self.s.text[k][lang] for k in JS_KEYS} | {"months": MONTHS[lang]},
-                                   ensure_ascii=False),
+                "i18n": script_json({k: self.s.get(lang, k) if "{" not in self.s.text[k][lang]
+                                     else self.s.text[k][lang] for k in JS_KEYS} | {"months": MONTHS[lang]}),
                 "items_root": f"/{lang}/{ITEMS_PATH[lang]}/",
                 "my_shops_url": f"/{lang}/{MY_SHOPS_PATH[lang]}/", "assets": self.assets}
 
@@ -604,13 +655,13 @@ class Site:
             ctx = self.common(lang, ms_path, ms_other, t("my_shops_title"))
             group_order = [k for k in self.s.text if k.startswith("group_") and k != "group_count"]
             # per item: [name, unit, page, group name, group's place in the home page order]
-            ctx.update(items_json=json.dumps(
+            ctx.update(items_json=script_json(
                 {str(c): [self.item_name(c, lang), (self.d.items.get(c) or {}).get("unit") or "", self.item_path(c, lang),
                           self.group_name((self.d.items.get(c) or {}).get("item_group"), lang),
                           group_order.index(k) if (k := self.group_key((self.d.items.get(c) or {}).get("item_group")))
                           in group_order else len(group_order)]
-                 for c in items}, ensure_ascii=False),
-                areas_json=json.dumps([{"name": st, "slug": slugify(st)} for st in self.d.all_areas()], ensure_ascii=False))
+                 for c in items}),
+                areas_json=script_json([{"name": st, "slug": slugify(st)} for st in self.d.all_areas()]))
             self.write(out, ms_path, "myshops.html", ctx)
             for name, template, title in (("methods", "methods.html", t("methods_title")),
                                           ("status", "status.html", t("status_title"))):
@@ -637,6 +688,7 @@ class Site:
         (out / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"<url><loc>{self.base_url}{p}</loc></url>\n" for p in sitemap) + "</urlset>\n")
+        (out / "_headers").write_text(headers_file(out))  # after every page is written: it hashes their scripts
         info = {"version": self.d.version, "data_as_of": str(self.d.as_of), "pages": self.pages,
                 "items": len(items), "files": sum(1 for f in out.rglob("*") if f.is_file())}
         (out / "build.json").write_text(json.dumps(info, indent=2) + "\n")
@@ -698,7 +750,7 @@ class Site:
         ctx = self.common(lang, f"/{lang}/", f"/{other}/", t("site_name"))
         ctx.update(groups=groups, items=all_items, popular=popular, fixed=self.fixed_items(lang),
                    moving=self.moving(normal), level=level,
-                   min_items=50, areas_json=json.dumps(areas, ensure_ascii=False))
+                   min_items=50, areas_json=script_json(areas))
         self.write(out, f"/{lang}/", "home.html", ctx)
 
     def item_page(self, out: Path, lang: str, other: str, code: int, path: str, other_path: str) -> None:
@@ -832,7 +884,7 @@ class Site:
                     for c in COMPARISONS:
                         tr = self.d.trends.get((code, c, r["level"], r["state"], r["district"]))
                         row += [tr["change"], tr["n_matched_shops"], tr["confidence"]] if tr else [None, None, None]
-                    w.writerow(["" if v is None else v for v in row])
+                    w.writerow([csv_cell(v) for v in row])
             rows = [r for k, rs in self.d.by_type.items() if k[0] == code for r in rs]
             if not rows:
                 continue
@@ -843,7 +895,7 @@ class Site:
                          "item_en", "unit", "n_shops", "n_reports", "median_price", "p25", "p75", "confidence"]
                 w.writerow(tcols)
                 for r in sorted(rows, key=lambda r: (order[r["level"]], r["state"] or "", r["shop_type"])):
-                    w.writerow(["" if v is None else v for v in
+                    w.writerow([csv_cell(v) for v in
                                 [r["as_of"], r["window_start"], r["window_end"], r["level"], r["state"], r["shop_type"],
                                  code, it.get("item_bm"), it.get("item_en"), it.get("unit"), r["n_shops"],
                                  r["n_reports"], r["median_price"], r["p25"], r["p75"], r["confidence"]]])

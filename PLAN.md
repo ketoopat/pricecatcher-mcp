@@ -356,6 +356,14 @@ restraint (one effect per component); clear affordance (filled primary, outlined
 
 **Stop point:** add it to Claude (Settings → Connectors → Add custom connector) and ask the 20 golden questions. Every answer must match Phase 4.
 
+**Build plan (proposed 2026-12-14, waiting for Aiman):**
+1. **MCP data files.** The nightly site build also writes compact JSON for the MCP (`/mcp/` on the website): items with BM and English names and synonyms, areas, and per item the prices by area, trends, shop types and the top 50 shops per area, plus status and method notes. Same numbers as the pages, read only from the live published folder. No new storage, no new secrets: they go up with the site.
+2. **The server:** a Cloudflare Worker in TypeScript with the official MCP SDK, over streamable HTTP, stateless. The 8 tools above read those files. Strict inputs (states and districts from the list, item codes checked, at most 50 rows), helpful errors, shop names cleaned (no control characters, length capped) and returned as labelled data.
+3. **`verify_sql`** for each answer: a DuckDB query on data.gov.my's files that recomputes the number. Tested by running each query on the raw files and matching the answer.
+4. **The 20 golden questions** (`checks/mcp_golden.csv`), with answers taken from the published summaries, tested against the local server. Also tried in Claude Code against `localhost` before anything goes online.
+5. **Online (asks Aiman first):** deploy to Cloudflare. Free plan if it fits (100,000 requests a day and short CPU time per request), else Workers Paid (about USD 5/month). Rate limits per session plus an overall cap.
+6. **Stop point** as above, in Claude's connector settings.
+
 ## Security
 
 | Risk | Protection |
@@ -363,8 +371,9 @@ restraint (one effect per component); clear affordance (filled primary, outlined
 | Abuse or floods | Cloudflare in front. Rate limits plus caps on response size and CPU time. Usage alerts on the Cloudflare bill. |
 | Rate limits can't be per user | Claude connects from Anthropic's cloud, not from each user's device. Limit per MCP session, with an overall cap, not per IP. |
 | Prompt injection from the data | Shop names and addresses are third-party text. Strip control characters, cap the length, and return them as labelled data fields. |
-| Leaked credentials | The MCP needs no runtime secrets. The Cloudflare token lives only in GitHub Actions secrets, limited to R2 write and Worker deploy. Nothing secret goes in the repo. |
-| Supply chain | Locked dependencies, Dependabot, Actions pinned to exact commits, minimal workflow permissions, branch protection on `main`. |
+| Leaked credentials | The MCP needs no runtime secrets. Uploads run from Aiman's PC with Wrangler's login, kept in `~/.config/.wrangler/`, never in the repo. GitHub secret scanning and push protection are on. Nothing secret goes in the repo. |
+| Website code injection (2026-12-14) | No server, database, login or forms. Text from the source is escaped in pages; JSON data blocks escape `<`, `>` and `&`; CSV cells starting with `= + - @` get a leading apostrophe. Security headers (`_headers`, written at build): a Content Security Policy that runs only our own files plus the inline scripts the build finds, each by its hash (no `unsafe-inline`); no framing by other sites; `nosniff`; HSTS. Checked live: an injected script and framing are both refused. Tested in `tests/test_site.py`. |
+| Supply chain | Locked dependencies (`uv.lock`), Dependabot weekly for Actions and Python (`.github/dependabot.yml`, 2026-12-14), Actions pinned to exact commits, read-only workflow permissions. Branch protection on `main` and 2FA on GitHub and Cloudflare are account settings for Aiman. |
 | Privacy (PDPA) | No accounts and no personal data. Short-lived logs with IPs hashed or not stored. A privacy note on the site. |
 | Mistaken for official | A "not affiliated" line, and a disclaimer that these are survey prices, not guaranteed shelf prices. |
 
