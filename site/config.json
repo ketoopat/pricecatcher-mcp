@@ -1,5 +1,6 @@
 {
-  "site_url": "http://localhost:8000",
+  "site_url": "https://harga-malaysia.pages.dev",
+  "search_engines": false,
   "repo_url": "https://github.com/ketoopat/pricecatcher-mcp",
   "short_name": "Harga"
 }

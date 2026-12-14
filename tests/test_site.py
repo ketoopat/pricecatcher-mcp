@@ -716,3 +716,12 @@ def test_basket_text_and_month_names_reach_the_page_script(built_v13):
     assert i18n["months"][11] == "Dis" and "{total}" in i18n["basket_total"] and "{items}" in i18n["basket_missing"]
     home = page(built_v13, "/en/")
     assert 'id="basket"' in home and ".area-loading #basket" in CSS_NO_COMMENTS
+
+
+def test_a_test_address_keeps_search_engines_out(built, published, tmp_path):
+    assert "Allow: /" in (built / "robots.txt").read_text()  # the default: open to search engines
+    out = tmp_path / "site_test_address"
+    site.build(out=out, publish=published, config=CONFIG | {"search_engines": False},
+               config_dir=write_everyday_config(tmp_path / "config2"))
+    robots = (out / "robots.txt").read_text()
+    assert "Disallow: /" in robots and "\nAllow" not in robots

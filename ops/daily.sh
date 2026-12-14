@@ -2,7 +2,7 @@
 # Daily job: download the source files (Phase 1), run the quality checks (Phase 2),
 # rebuild the clean tables (Phase 3), build the summaries and check them two independent
 # ways (Phase 4), publish them into a dated folder and move "latest" only if every check
-# passed (Phase 5), rebuild the website from "latest" (Phase 6), then back up data/raw, data/quality and data/publish to Google Drive.
+# passed (Phase 5), rebuild the website from "latest" and upload it to Cloudflare Pages (Phase 6), then back up data/raw, data/quality and data/publish to Google Drive.
 # data/clean and data/summary aren't backed up: they can be rebuilt from data/raw and data/quality.
 # Every step runs even if an earlier one failed, so what we have is always checked and saved.
 # Exits 1 if any step failed (including a blocked load).
@@ -12,6 +12,10 @@ cd "$(dirname "$0")/.."
 REMOTE="${PRICECATCHER_BACKUP_REMOTE:-gdrive:pricecatcher-backup}"
 RCLONE="${RCLONE:-$HOME/.local/bin/rclone}"
 UV="${UV:-$HOME/.local/bin/uv}"
+# Wrangler (Cloudflare's command-line tool), pinned. systemd doesn't load nvm, so name node's folder.
+NODE_BIN="${NODE_BIN:-$HOME/.nvm/versions/node/v22.17.1/bin}"
+WRANGLER_VERSION="4.172.1"
+PAGES_PROJECT="harga-malaysia"
 status=0
 
 echo "== ingest"
@@ -32,8 +36,15 @@ echo "== verify summaries (independent recomputation + golden answers)"
 echo "== publish (latest moves only if every gate passes)"
 "$UV" run --frozen pricecatcher-publish || status=1
 
-echo "== website (Phase 6): rebuild data/site from latest (local only, not uploaded yet)"
-"$UV" run --frozen pricecatcher-site || status=1
+echo "== website (Phase 6): rebuild data/site from latest"
+if "$UV" run --frozen pricecatcher-site; then
+  echo "== upload website -> Cloudflare Pages ($PAGES_PROJECT)"
+  # Only a site that built cleanly is uploaded; otherwise the site online stays as it was.
+  PATH="$NODE_BIN:$PATH" "$NODE_BIN/npx" --yes "wrangler@$WRANGLER_VERSION" pages deploy data/site \
+    --project-name "$PAGES_PROJECT" --branch main --commit-dirty=true || status=1
+else
+  status=1
+fi
 
 echo "== backup raw copies -> $REMOTE/raw"
 # Raw copies never change. --immutable makes rclone refuse to change one already in Drive,

@@ -630,7 +630,10 @@ class Site:
             "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#ffffff",
             "icons": [{"src": "/static/icon-192.png", "sizes": "192x192", "type": "image/png"},
                       {"src": "/static/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=2))
-        (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {self.base_url}/sitemap.xml\n")
+        # While the site is on a test address, keep search engines out (config "search_engines": false),
+        # so the test address doesn't end up in search results instead of the real domain later.
+        allow = "Allow: /" if self.cfg.get("search_engines", True) else "Disallow: /"
+        (out / "robots.txt").write_text(f"User-agent: *\n{allow}\nSitemap: {self.base_url}/sitemap.xml\n")
         (out / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"<url><loc>{self.base_url}{p}</loc></url>\n" for p in sitemap) + "</urlset>\n")
