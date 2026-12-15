@@ -205,6 +205,8 @@ def csv_cell(v):
 
 # Security headers for every page (Cloudflare Pages reads _headers). The Content Security Policy lets
 # the browser run only our own files plus the few inline scripts the build finds, each by its hash.
+# The two cloudflareinsights.com hosts are Cloudflare Web Analytics (cookie-free page counts), which
+# Cloudflare adds to pages itself once it is switched on in the dashboard.
 SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
@@ -229,8 +231,8 @@ def inline_script_hashes(out: Path) -> list[str]:
 
 def headers_file(out: Path) -> str:
     csp = "; ".join([
-        "default-src 'self'", "script-src 'self' " + " ".join(inline_script_hashes(out)),
-        "style-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self'",
+        "default-src 'self'", "script-src 'self' static.cloudflareinsights.com " + " ".join(inline_script_hashes(out)),
+        "style-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self' cloudflareinsights.com",
         "manifest-src 'self'", "worker-src 'self'", "object-src 'none'", "base-uri 'none'",
         "form-action 'none'", "frame-ancestors 'none'", "upgrade-insecure-requests"])
     lines = ["/*", f"  Content-Security-Policy: {csp}"] + [f"  {k}: {v}" for k, v in SECURITY_HEADERS.items()]
