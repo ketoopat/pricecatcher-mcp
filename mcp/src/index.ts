@@ -13,6 +13,29 @@ const INSTRUCTIONS =
 
 const MAX_BODY = 64 * 1024;
 
+const tooLarge = () => new Response("Request too large\n", { status: 413 });
+
+/** The body as text, or undefined if it is over MAX_BODY. Counts the bytes actually sent, so a
+ *  request that leaves out content-length (or understates it) can't get past the cap. */
+export async function readCapped(request: Request, max = MAX_BODY): Promise<string | undefined> {
+  if (Number(request.headers.get("content-length") ?? 0) > max) return undefined;
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) { await reader.cancel(); return undefined; }
+    parts.push(value);
+  }
+  const all = new Uint8Array(size);
+  let at = 0;
+  for (const p of parts) { all.set(p, at); at += p.byteLength; }
+  return new TextDecoder().decode(all);
+}
+
 export default {
   async fetch(request: Request, env: Env & Limits): Promise<Response> {
     const url = new URL(request.url);
@@ -20,17 +43,24 @@ export default {
       return new Response("Harga Terbuka MCP server. Connect an MCP client to /mcp.\n", { headers: { "content-type": "text/plain" } });
     }
     if (url.pathname !== "/mcp") return new Response("Not found\n", { status: 404 });
-    if (request.method === "POST" && Number(request.headers.get("content-length") ?? 0) > MAX_BODY) {
-      return new Response("Request too large\n", { status: 413 });
-    }
     // Rate limits (see limits.ts). Without SESSION_KEY there are no session IDs, only the IP and overall caps.
+    // Checked before the body is read, so a request over a limit costs as little as possible.
     const session = env.SESSION_KEY ? await checkSessionId(env.SESSION_KEY, request.headers.get("mcp-session-id")) : undefined;
     const over = await overLimit(env, session, request.headers.get("cf-connecting-ip") ?? "unknown");
     if (over) return tooMany(over);
+    let body: string | undefined;
+    if (request.method === "POST") {
+      body = await readCapped(request);
+      if (body === undefined) return tooLarge();
+      // The body stream is used up: hand the transport a copy made from the text we read.
+      const headers = new Headers(request.headers);
+      headers.delete("content-length"); // set again from the copied body
+      request = new Request(request, { body, headers });
+    }
     let isInit = false;
     if (request.method === "POST" && !session) {
       try {
-        const msg = JSON.parse(await request.clone().text());
+        const msg = JSON.parse(body ?? "");
         isInit = (Array.isArray(msg) ? msg : [msg]).some((m) => m?.method === "initialize");
       } catch { /* not JSON: the transport answers with a parse error */ }
     }
