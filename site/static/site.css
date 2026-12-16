@@ -8,7 +8,9 @@
      (▲ up, ▼ down) and warnings (⚠) are carried by symbols and words, not by colour.
    - Contrast: every text colour passes WCAG AA (4.5:1) on every background it sits on.
    - Motion: one micro-interaction, a 150ms ease-out press on buttons. None if the visitor
-     asks for reduced motion. */
+     asks for reduced motion.
+   - The logo is the one exception to the colour rule: its blue and yellow are written in the
+     logo itself (site/templates/base.html, site/logo/), not in this file. */
 :root {
   --fs-sm: 13.6px; --fs-base: 17px; --fs-lg: 21.25px; --fs-xl: 26.56px; --fs-2xl: 33.2px;
   --ink: #1f2328; --muted: #57606a; --line: #d0d7de; --bg: #ffffff; --soft: #f6f8fa;
@@ -40,7 +42,16 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 /* header */
 .top { border-bottom: 1px solid var(--line); }
 .top-row { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
-.brand { font-weight: 700; color: var(--ink); text-decoration: none; }
+/* Logo and name: the tag beside the name, with "unofficial" small and quiet under it. The whole
+   block is one link home, 48px tall (a comfortable tap target). */
+.brand { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--ink); text-decoration: none; }
+.logo { flex: none; display: block; }
+.logo-string { fill: none; stroke: var(--ink); stroke-width: 34; stroke-linecap: round; }
+.logo-ring { fill: var(--bg); stroke: var(--ink); stroke-width: 40; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-name { font-size: var(--fs-lg); font-weight: 700; letter-spacing: -0.01em; }
+.brand-note { font-size: var(--fs-sm); color: var(--muted); }
+.brand:hover .brand-name { text-decoration: underline; text-underline-offset: 0.15em; }
 nav { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
 .langs { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: var(--fs-sm); font-weight: 600; }
 .langs a, .langs .cur { padding: 8px 16px; min-height: 40px; display: inline-flex; align-items: center; text-decoration: none; }

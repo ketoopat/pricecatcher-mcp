@@ -38,7 +38,20 @@
 <a class="skip" href="#main">{{ t('skip_to_content') }}</a>
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="/{{ lang }}/">{{ t('site_name') }}</a>
+    {#- The logo (site/logo/): a price tag with a rising line. Its string and ring take the text
+        colour and the hole the page colour, so it reads in light and dark mode. The name beside it
+        is real text: sharp at any size, translated, and read out by screen readers. #}
+    {%- set name_parts = t('site_name').split(' (', 1) %}
+    <a class="brand" href="/{{ lang }}/">
+      <svg class="logo" viewBox="462 145 1006 1535" width="32" height="48" aria-hidden="true" focusable="false">
+        <path class="logo-ink logo-string" d="M828 168Q768 270 780 350"/>
+        <path fill="#1C40B2" transform="translate(751 352) rotate(-18.07) scale(12) translate(-29 0)" d="M15 0H43L58 15V92Q58 100 50 100H8Q0 100 0 92V15Z"/>
+        <circle class="logo-ink logo-ring" cx="832" cy="600" r="62"/>
+        <polyline fill="none" stroke="#F7CB14" stroke-width="50" stroke-linecap="round" stroke-linejoin="round" points="858,1500 869,1266 982,1350 994,1034 1112,1100 1166,820"/>
+      </svg>
+      <span class="brand-text"><span class="brand-name">{{ name_parts[0] }}</span>
+        {%- if name_parts|length > 1 %} <span class="brand-note">{{ name_parts[1].rstrip(')') }}</span>{% endif %}</span>
+    </a>
     <nav>
       <a href="{{ my_shops_url }}">{{ t('my_shops_title') }}</a>
       <a href="/{{ lang }}/methods/">{{ t('nav_methods') }}</a>
