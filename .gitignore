@@ -10,3 +10,5 @@ __pycache__/
 .env
 # screenshots for sharing (e.g. MakaKami), not part of the project
 screenshots/
+# editor settings
+.vscode/
