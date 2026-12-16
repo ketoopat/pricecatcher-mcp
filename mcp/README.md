@@ -29,11 +29,11 @@ The server is then at `http://localhost:8787/mcp`.
 ## Online
 
 Live on the Cloudflare Workers free plan since 14 Dec 2026:
-`https://harga-terbuka-mcp.akardata-site.workers.dev/mcp`.
+`https://harga-terbuka-mcp.hargaterbuka.workers.dev/mcp`.
 
 ```bash
 cd mcp && npx wrangler deploy                                        # upload a new version
-uv run pricecatcher-mcp-check --url https://harga-terbuka-mcp.akardata-site.workers.dev/mcp
+uv run pricecatcher-mcp-check --url https://harga-terbuka-mcp.hargaterbuka.workers.dev/mcp
 ```
 
 ## Rate limits

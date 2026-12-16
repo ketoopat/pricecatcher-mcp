@@ -11,7 +11,7 @@ to see it. I aim to reply within a week.
 ## What's in scope
 
 - The website: https://harga-terbuka.pages.dev
-- The MCP server: https://harga-terbuka-mcp.akardata-site.workers.dev/mcp
+- The MCP server: https://harga-terbuka-mcp.hargaterbuka.workers.dev/mcp
 - The code in this repository
 
 Both online services are read-only and serve public data. There are no accounts and no personal

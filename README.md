@@ -11,8 +11,8 @@ shops sell it cheapest.
 
 - **Website:** https://harga-terbuka.pages.dev (EN | BM)
 - **MCP server** (for Claude and other AI assistants):
-  `https://harga-terbuka-mcp.akardata-site.workers.dev/mcp`. In Claude Code:
-  `claude mcp add --transport http harga-terbuka https://harga-terbuka-mcp.akardata-site.workers.dev/mcp`
+  `https://harga-terbuka-mcp.hargaterbuka.workers.dev/mcp`. In Claude Code:
+  `claude mcp add --transport http harga-terbuka https://harga-terbuka-mcp.hargaterbuka.workers.dev/mcp`
 
 An unofficial project, not affiliated with KPDN or data.gov.my.
 
