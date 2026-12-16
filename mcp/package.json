@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "description": "Phase 7: the remote MCP server for Harga Terbuka (read-only, fixed tools).",
+  "license": "MIT",
   "scripts": {
     "dev": "wrangler dev",
     "test": "vitest run",

@@ -11,7 +11,11 @@ This project uses a Google sign-in app called **pricecatcher-backup** for one jo
 
 ## Website and MCP server
 
-A privacy note for the public website and MCP server will be added here before they launch. The plan: no accounts, no personal data, and short-lived logs with IP addresses hashed or not stored.
+**Website** (https://harga-terbuka.pages.dev): no accounts, no forms, no ads, and no cookies. Your area, list, shops and light or dark choice are saved in your own browser and never sent to us. Page views are counted with Cloudflare Web Analytics, which shows totals (how many people opened each page, from which country, on what kind of device). It doesn't follow individual visitors or build profiles. The same note is on the website's Methods page.
+
+**MCP server**: no accounts. It doesn't store your questions. To apply its rate limits it gives each connection a random session ID and counts requests per session ID and, for new connections, per IP address. Those counts are held briefly by Cloudflare's rate limiter and aren't kept by us. Request logging is off.
+
+Cloudflare hosts both, and sees your IP address when you connect, as any web host does.
 
 ## Contact
 
