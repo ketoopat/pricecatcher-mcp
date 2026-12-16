@@ -43,7 +43,7 @@ import shutil
 import sys
 import unicodedata
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 
@@ -806,16 +806,29 @@ class Site:
                 "national_url": self.item_path(code, lang)}
 
     def status_ctx(self, lang: str) -> dict:
-        # gates.py writes "pass", or FAIL / HOLD / WARN / INFO when a check isn't ok
-        labels = {"pass": ("status_pass", "ok"), "warn": ("status_warn", "warn"), "hold": ("status_hold", "warn"),
-                  "info": ("status_info", "warn"), "fail": ("status_fail", "bad")}
-        checks = []
-        for c in self.d.quality.get("checks", []):
-            key, css = labels.get(c["status"].lower(), ("status_fail", "bad"))
-            checks.append({"name": c["name"], "summary": c["summary"], "label": self.s.get(lang, key), "css": css})
-        return {"checks": checks, "verify_ok": self.d.verify.get("ok", False),
-                "published": self.d.latest.get("pointed_at", ""), "version": self.d.version,
-                "git_commit": (self.d.manifest.get("git_commit") or "")[:7]}
+        """The public Status page: freshness, one line on our checks, and a few counts in plain words.
+        Internal check names and details stay in data/quality/ (and `pricecatcher-publish --status`)."""
+        checks = {c["name"]: c for c in self.d.quality.get("checks", [])}
+
+        def count(name: str) -> int:
+            return int((checks.get(name) or {}).get("count") or 0)
+
+        stale = (checks.get("source_stale") or {}).get("samples") or [{}]
+        days_old = int(stale[0].get("days_old") or 0)  # how far the source lagged the run date
+        blocked = self.d.quality.get("blocked") or any(
+            c.get("kind") == "block" and c.get("status", "").lower() == "fail" for c in checks.values())
+        notes = [("status_n_gaps", count("missing_state_days")), ("status_n_holiday", count("holiday_gaps")),
+                 ("status_n_slips", count("decimal_slips")), ("status_n_low", count("suspicious_low_prices")),
+                 ("status_n_held", len(self.d.quality.get("held_items") or []))]
+        return {"updated": self.updated_myt(lang), "stale_days": days_old if days_old >= 2 else None,
+                "checks_ok": bool(self.d.verify.get("ok")) and not blocked, "notes": notes}
+
+    def updated_myt(self, lang: str) -> str:
+        at = self.d.latest.get("pointed_at")
+        if not at:
+            return ""
+        t = datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=8)))
+        return self.s.get(lang, "status_updated_at", date=fmt_date(t.date(), lang), time=t.strftime("%H:%M"))
 
     def area_files(self, out: Path, items: list[int]) -> None:
         """Per state, every item's number in the state and in each district, for the page script:

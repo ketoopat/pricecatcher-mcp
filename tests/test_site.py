@@ -30,12 +30,6 @@ def test_real_interface_text_is_complete():
     assert s.problems() == []
 
 
-def test_every_status_label_exists():
-    s = Strings.load(ROOT / "glossary" / "terms.csv", ROOT / "site" / "strings.csv")
-    for status in ("pass", "warn", "hold", "info", "fail"):
-        assert f"status_{status}" in s.text
-
-
 def test_every_key_used_in_templates_exists():
     s = Strings.load(ROOT / "glossary" / "terms.csv", ROOT / "site" / "strings.csv")
     used = set()
@@ -177,7 +171,9 @@ def published(tmp_path) -> Path:
     (v / "manifest.json").write_text(json.dumps({"data_as_of": "2026-12-13", "git_commit": "abcdef1234"}))
     (v / "quality.json").write_text(json.dumps({"checks": [
         {"name": "schema", "kind": "block", "status": "pass", "summary": "columns and types as expected"},
-        {"name": "source_stale", "kind": "warn", "status": "WARN", "summary": "data is 4 days old"},
+        {"name": "source_stale", "kind": "warn", "status": "WARN", "summary": "data is 4 days old",
+         "samples": [{"days_old": 4}]},
+        {"name": "decimal_slips", "kind": "warn", "status": "WARN", "count": 7, "summary": "7 report(s)"},
         {"name": "values", "kind": "block", "status": "FAIL", "summary": "a price is zero"}]}))
     (v / "verify.json").write_text(json.dumps({"ok": True}))
     (pub / "latest.json").write_text(json.dumps({"version": "2026-12-13", "data_as_of": "2026-12-13",
@@ -319,11 +315,16 @@ def test_price_level_table(built):
     assert "Overall price level" in s and "+1.2% (120 items)" in s
 
 
-def test_status_page(built):
-    s = text(page(built, "/ms/status/"))
-    assert "Lulus" in s and "source_stale" in s and "amaran" in s and "gagal" in s
+def test_status_page_is_for_the_public(built):
     raw = page(built, "/en/status/")
-    assert '<td class="state-bad">✗ fail</td>' in raw and '<td class="state-warn">! warning</td>' in raw
+    s = text(raw)
+    assert "13 Dec 2026, 21:01 Malaysia time" in s           # 13:01 UTC shown in Malaysia time
+    assert "No new prices for 4 days" in s                    # source_stale sample: 4 days old
+    assert "✗ A problem was found" in s                       # a block check failed in the fixture
+    assert '<td class="num">7</td>' in raw                    # decimal_slips count
+    for internal in ("source_stale", "schema", "decimal_slips", "Phase", "abcdef1", "UTC", "a price is zero"):
+        assert internal not in s, internal
+    assert text(page(built, "/ms/status/"))                   # BM page builds too
 
 
 def test_broken_text_stops_the_build_and_keeps_the_old_site(published, tmp_path):

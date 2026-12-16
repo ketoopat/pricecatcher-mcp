@@ -87,20 +87,25 @@ methods_h_limits,What these numbers can't tell you,Apa yang nombor ini tidak dap
 methods_p9,"These are prices KPDN officers recorded, not a promise of what you'll pay today. Shops change prices and run promotions, and not every shop is visited every day. Use the numbers as a good guide, not a receipt.","Ini ialah harga yang direkod oleh pegawai KPDN, bukan janji apa yang anda akan bayar hari ini. Kedai menukar harga dan menjalankan promosi, dan bukan setiap kedai dilawati setiap hari. Gunakan nombor ini sebagai panduan yang baik, bukan resit.",no,"Methods page. Tone: a friendly teacher explaining to a class: warm, plain, short sentences, talk to the reader as 'anda', 'kami' for us. Keep every number, RM amount and percentage exactly.; BM drafted by ilmu-glm-5.3 on 2026-12-14"
 status_title,Data status,Status data,no,BM drafted by ilmu-glm-5.3 on 2026-12-14
 status_as_of,Latest data in the source,Data terkini dalam sumber,no,BM drafted by ilmu-glm-5.3 on 2026-12-14
-status_published,Published,Diterbitkan,no,BM drafted by ilmu-glm-5.3 on 2026-12-14
-status_checks,Checks on the latest load,Semakan pada pemuatan terkini,no,BM drafted by ilmu-glm-5.3 on 2026-12-14
-status_verify,Independent re-check,Semakan semula bebas,no,BM drafted by ilmu-glm-5.3 on 2026-12-14
-status_ok,Passed,Lulus,no,BM drafted by ilmu-glm-5.3 on 2026-12-14
-status_failed,Failed,Gagal,no,BM drafted by ilmu-glm-5.3 on 2026-12-14
-status_check,Check,Semakan,no,BM drafted by ilmu-glm-5.3 on 2026-12-14
-status_result,Result,Keputusan,no,BM drafted by ilmu-glm-5.3 on 2026-12-14
-status_details,Details (English),Butiran (Bahasa Inggeris),no,BM drafted by ilmu-glm-5.3 on 2026-12-14
-status_pass,pass,lulus,no,BM drafted by ilmu-glm-5.3 on 2026-12-14
-status_warn,warning,amaran,no,BM drafted by ilmu-glm-5.3 on 2026-12-14
-status_fail,fail,gagal,no,BM drafted by ilmu-glm-5.3 on 2026-12-14
-status_hold,item on hold,barangan ditahan,no,An item is held back from the summaries until a person checks it.; BM drafted by ilmu-glm-5.3 on 2026-12-14
-status_info,note,nota,no,"Information only, not a problem.; BM drafted by ilmu-glm-5.3 on 2026-12-14"
-status_pinned,The live data is pinned to an earlier version while a problem is checked.,Data langsung disemat pada versi lebih awal sementara sesuatu masalah disemak.,no,BM drafted by ilmu-glm-5.3 on 2026-12-14
+status_intro,"How fresh the prices are, and what we checked before putting them on the site.","Ketahui betapa baharunya harga ini, dan apa yang kami periksa sebelum memaparkannya di laman.",no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
+status_updated,Site updated,Laman dikemas kini,no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
+status_updated_at,"{date}, {time} Malaysia time","{date}, {time} waktu Malaysia",no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
+status_source,Source,Sumber,no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
+status_source_fresh,Up to date,Terbaharu,no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
+status_source_stale,No new prices for {days} days. We show the latest we have.,Tiada harga baharu selama {days} hari. Kami paparkan harga terkini yang ada.,no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
+status_checks,Our checks,Semakan kami,no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
+status_checks_ok,"All passed. Every number is worked out twice, in two separate ways, and both agree.","Semua lulus. Setiap nombor dikira dua kali, dengan dua cara berasingan, dan kedua-duanya sepadan.",no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
+status_checks_bad,"A problem was found, so the site still shows the last numbers that passed.","Terdapat masalah, jadi laman masih memaparkan nombor terakhir yang lulus semakan.",no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
+status_notes,Good to know about the current numbers,Maklumat berguna tentang nombor semasa,no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
+status_what,What,Perkara,no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
+status_count,Count,Bilangan,no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
+status_n_gaps,"Quiet days: a state sent few or no price reports (last 28 days, each state counted separately)","Hari senyap: negeri menghantar sedikit atau tiada laporan harga (28 hari lepas, setiap negeri dikira berasingan)",no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
+status_n_holiday,Quiet days on a public holiday (not counted above),Hari senyap pada cuti umum (tidak dikira di atas),no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
+status_n_slips,Prices left out of every number as likely typing slips (20 times the market price or more),Harga yang dikecualikan daripada semua angka kerana mungkin tersilap taip (20 kali harga pasaran atau lebih),no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-glm-5.3 on 2026-12-16"
+status_n_low,Shop prices left out of the cheapest-shop lists as unusually low (a third of the market price or less),Harga kedai yang dikecualikan daripada senarai kedai paling murah kerana luar biasa rendah (sepertiga harga pasaran atau kurang),no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-glm-5.3 on 2026-12-16"
+status_n_held,Items held back while we check a change to their unit,Barangan yang ditahan sementara kami semak perubahan pada unitnya,no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
+status_more,Why we leave some prices out,Mengapa kami keluarkan sesetengah harga,no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
+status_pinned,We're showing an earlier day's numbers while we check a problem.,Kami memaparkan nombor hari yang lebih awal sementara kami menyemak masalah.,no,"Status page, for the public: plain words, no technical terms.; BM drafted by ilmu-v3.1 on 2026-12-16"
 not_found_title,Page not found,Halaman tidak ditemui,no,BM drafted by ilmu-glm-5.3 on 2026-12-14
 not_found_body,This page doesn't exist. Try the search on the home page.,Halaman ini tidak wujud. Cuba fungsi carian di halaman utama.,no,BM drafted by ilmu-glm-5.3 on 2026-12-14
 ai_header,Data from PriceCatcher (KPDN) via data.gov.my,Data daripada PriceCatcher (KPDN) menerusi data.gov.my,no,First line of the Copy for AI text. Keep names unchanged; BM drafted by ilmu-glm-5.3 on 2026-12-14
