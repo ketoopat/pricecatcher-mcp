@@ -19,3 +19,9 @@ id,question,tool,args,expect
 18,"Basket in Hulu Perak, an item has too few shops",basket_cost,"{""item_codes"": [1, 1110, 1558], ""state"": ""Perak"", ""district"": ""Hulu Perak""}",no total; state total
 19,How fresh is the data?,data_status,{},matches the published tables
 20,Where does the data come from?,about_data,{},matches the published tables
+21,Find chicken with a typo (chiken),search_items,"{""query"": ""chiken""}",item 1
+22,Find grade A eggs in English,search_items,"{""query"": ""eggs grade A""}",item 1109
+23,Chicken in KL (nickname),price_summary,"{""item_code"": 1, ""state"": ""KL""}",matches the published tables
+24,Chicken in PJ (nickname),price_summary,"{""item_code"": 1, ""state"": ""Selangor"", ""district"": ""PJ""}",matches the published tables
+25,"Basket with chicken listed twice, Selangor",basket_cost,"{""item_codes"": [1, 1, 1110], ""state"": ""Selangor""}",matches the published tables
+26,Cheapest at a 'pasar' (could be three types),cheapest_shops,"{""item_code"": 1, ""state"": ""Perak"", ""shop_type"": ""pasar""}",error: could be

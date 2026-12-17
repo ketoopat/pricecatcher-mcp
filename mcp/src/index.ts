@@ -14,6 +14,9 @@ const INSTRUCTIONS =
 const MAX_BODY = 64 * 1024;
 
 const tooLarge = () => new Response("Request too large\n", { status: 413 });
+const noBatches = () => new Response(JSON.stringify({ jsonrpc: "2.0", id: null,
+  error: { code: -32600, message: "Batches aren't supported: send one JSON-RPC message per request." } }),
+  { status: 400, headers: { "content-type": "application/json" } });
 
 /** The body as text, or undefined if it is over MAX_BODY. Counts the bytes actually sent, so a
  *  request that leaves out content-length (or understates it) can't get past the cap. */
@@ -58,11 +61,13 @@ export default {
       request = new Request(request, { body, headers });
     }
     let isInit = false;
-    if (request.method === "POST" && !session) {
-      try {
-        const msg = JSON.parse(body ?? "");
-        isInit = (Array.isArray(msg) ? msg : [msg]).some((m) => m?.method === "initialize");
-      } catch { /* not JSON: the transport answers with a parse error */ }
+    if (request.method === "POST") {
+      let msg: unknown;
+      try { msg = JSON.parse(body ?? ""); } catch { /* not JSON: the transport answers with a parse error */ }
+      // One HTTP request, one message. The library accepts batches of up to 100, which would let one
+      // request (one count against the rate limits) run 100 tool calls. MCP dropped batches in 2025-06-18.
+      if (Array.isArray(msg)) return noBatches();
+      isInit = !session && (msg as { method?: unknown } | undefined)?.method === "initialize";
     }
     const server = new McpServer({ name: "harga-terbuka", version: "0.1.0" }, { instructions: INSTRUCTIONS });
     register(server, env);

@@ -14,17 +14,108 @@ export class UserError extends Error {}
 
 // ---------- helpers ----------
 
-const norm = (s: string | null | undefined) => (s ?? "").toLowerCase().replace(/^w\.?\s*p\.?\s+/, "").replace(/[^a-z0-9]+/g, " ").trim();
+export const norm = (s: string | null | undefined) => (s ?? "").toLowerCase()
+  .replace(/^(w\.?\s*p\.?|wilayah\s+persekutuan)\s+/, "").replace(/[^a-z0-9]+/g, " ").trim();
+
+// Everyday names people use for a state or district, after norm(). Matched as the whole name only.
+const STATE_ALIASES: Record<string, string> = {
+  "kl": "kuala lumpur", "k l": "kuala lumpur", "penang": "pulau pinang", "pinang": "pulau pinang", "p pinang": "pulau pinang",
+  "malacca": "melaka", "ns": "negeri sembilan", "n sembilan": "negeri sembilan", "negri sembilan": "negeri sembilan",
+  "johore": "johor", "trengganu": "terengganu",
+};
+const DISTRICT_ALIASES: Record<string, string> = { "pj": "petaling jaya", "jb": "johor bahru", "kb": "kota bharu", "kk": "kota kinabalu" };
+const alias = (s: string, map: Record<string, string>) => map[norm(s)] ?? norm(s);
 
 export function resolveArea(idx: Index, state?: string, district?: string): Area {
   if (!state && !district) return { level: "national" };
   if (!state) throw new UserError("Give the state as well as the district (e.g. state 'Perak', district 'Kinta').");
-  const st = Object.keys(idx.areas).find(s => norm(s) === norm(state));
+  const st = Object.keys(idx.areas).find(s => norm(s) === alias(state, STATE_ALIASES));
   if (!st) throw new UserError(`Unknown state '${state}'. States: ${Object.keys(idx.areas).join(", ")}.`);
   if (!district) return { level: "state", state: st };
-  const di = idx.areas[st].find(d => norm(d) === norm(district));
+  const di = idx.areas[st].find(d => norm(d) === alias(district, DISTRICT_ALIASES));
   if (!di) throw new UserError(`No district '${district}' in ${st} has prices. Districts in ${st}: ${idx.areas[st].join(", ")}.`);
   return { level: "district", state: st, district: di };
+}
+
+/** A warning when the source has another district whose name starts the same way (Petaling and
+ *  Petaling Jaya are separate districts in the source): the answer covers only the one named. */
+export function areaNote(idx: Index, a: Area): string | undefined {
+  if (a.level !== "district") return undefined;
+  const me = norm(a.district);
+  const others = idx.areas[a.state!].filter(d => d !== a.district &&
+    (norm(d).startsWith(me + " ") || me.startsWith(norm(d) + " ")));
+  if (!others.length) return undefined;
+  return `The source lists ${others.join(", ")} as a separate district from ${a.district}; this answer covers ${a.district} only.`;
+}
+
+/** The BM name of a shop type given in English or BM. A whole name wins; otherwise one word of a BM
+ *  name ('runcit', 'mini'), but only if it points to one type: 'pasar' could be three. */
+export function resolveShopType(idx: Index, input: string): string {
+  const want = norm(input);
+  const exact = idx.shop_types.find(t => norm(t.bm) === want || norm(t.en) === want);
+  if (exact) return exact.bm;
+  const byWord = idx.shop_types.filter(t => norm(t.bm).split(" ").includes(want) || norm(t.en).split(" ").includes(want));
+  const list = (ts: typeof idx.shop_types) => ts.map(t => `${t.en} (${t.bm})`).join(", ");
+  if (byWord.length === 1) return byWord[0].bm;
+  if (byWord.length > 1) throw new UserError(`'${input}' could be ${list(byWord)}. Say which one.`);
+  throw new UserError(`Unknown shop type '${input}'. Types: ${list(idx.shop_types)}.`);
+}
+
+// ---------- search ----------
+
+const words = (s: string) => norm(s).split(" ").filter(Boolean);
+const itemWords = (it: ItemInfo) => words(`${it.name_en} ${it.name_bm} ${it.synonyms} ${it.code}`);
+
+function editDistance(a: string, b: string): number {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++)
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+/** Items that match every query word, best first. A word matches a whole word of the item's names
+ *  or the start of one (so 'ayam' finds 'ayam', 'tel' finds 'telur'); a one-letter word or a number
+ *  must match a whole word, so the 'A' in 'telur gred A' doesn't match 'ayam'. Items where more
+ *  query words match whole words come first, then the most-reported. */
+export function searchItems(items: ItemInfo[], query: string, limit = 10): ItemInfo[] {
+  const ws = words(query);
+  const scored: { it: ItemInfo; whole: number }[] = [];
+  for (const it of items) {
+    const toks = itemWords(it);
+    let whole = 0, all = true;
+    for (const w of ws) {
+      if (toks.includes(w)) whole++;
+      else if (w.length < 2 || /^\d+$/.test(w) || !toks.some(t => t.startsWith(w))) { all = false; break; }
+    }
+    if (all) scored.push({ it, whole });
+  }
+  return scored.sort((x, y) => y.whole - x.whole || y.it.n_reports - x.it.n_reports).slice(0, limit).map(s => s.it);
+}
+
+/** For a search with no results: the query with each unknown word replaced by the closest word in
+ *  the item names (one letter off for short words, two for words of 6 letters or more), or undefined. */
+export function suggestQuery(items: ItemInfo[], query: string): string | undefined {
+  const vocab = new Map<string, number>();
+  for (const it of items) for (const t of itemWords(it)) if (t.length >= 3 && !/^\d+$/.test(t)) vocab.set(t, (vocab.get(t) ?? 0) + it.n_reports);
+  let changed = false;
+  const out = words(query).map(w => {
+    if (w.length < 4 || /^\d+$/.test(w) || [...vocab.keys()].some(t => t.startsWith(w))) return w;
+    const max = w.length >= 6 ? 2 : 1;
+    let best: string | undefined, bestD = max + 1, bestN = -1;
+    for (const [t, n] of vocab) {
+      if (Math.abs(t.length - w.length) > max) continue;
+      const d = editDistance(w, t);
+      if (d < bestD || (d === bestD && n > bestN)) { best = t; bestD = d; bestN = n; }
+    }
+    if (!best) return w;
+    changed = true;
+    return best;
+  });
+  return changed ? out.join(" ") : undefined;
 }
 
 const areaName = (a: Area) => a.level === "national" ? "Malaysia" : a.level === "state" ? a.state! : `${a.district}, ${a.state}`;
@@ -91,6 +182,7 @@ async function run(fn: () => Promise<unknown>) {
   try { return ok(await fn()); }
   catch (e) {
     if (e instanceof UserError) return fail(e.message);
+    console.error("tool failed:", e); // shows in Workers logs; the user sees only the message below
     return fail("Something went wrong reading the published data. Try again in a minute; if it persists, see data_status.");
   }
 }
@@ -112,16 +204,20 @@ export function register(server: McpServer, env: Env) {
     annotations: { readOnlyHint: true, openWorldHint: false },
   }, async ({ query, limit }) => run(async () => {
     const idx = await index(env);
-    const words = norm(query).split(" ").filter(Boolean);
-    if (!words.length) throw new UserError("Give at least one word to search for.");
-    const hits = idx.items.filter(it => {
-      const hay = " " + norm(`${it.name_en} ${it.name_bm} ${it.synonyms} ${it.code}`) + " ";
-      return words.every(w => hay.includes(" " + w));
-    }).sort((a, b) => b.n_reports - a.n_reports).slice(0, limit ?? 10);
+    if (!words(query).length) throw new UserError("Give at least one word to search for.");
+    let hits = searchItems(idx.items, query, limit ?? 10);
+    let didYouMean: string | undefined;
+    if (!hits.length) {
+      didYouMean = suggestQuery(idx.items, query);
+      if (didYouMean) hits = searchItems(idx.items, didYouMean, limit ?? 10);
+      if (!hits.length) didYouMean = undefined;
+    }
     return {
-      query, results: hits.map(it => ({ ...itemFields(it), group: it.group, shops_in_malaysia: it.n_shops, page: it.page })),
-      note: hits.length ? "Use item_code with price_summary, price_trend, cheapest_shops, compare_shop_types or basket_cost."
-        : "No item matched every word. Try fewer or other words, in English or Malay.",
+      query, did_you_mean: didYouMean,
+      results: hits.map(it => ({ ...itemFields(it), group: it.group, shops_in_malaysia: it.n_shops, page: it.page })),
+      note: !hits.length ? "No item matched every word. Try fewer or other words, in English or Malay."
+        : (didYouMean ? `Nothing matched '${query}'; these are the results for '${didYouMean}'. Check with the user that this is what they meant. ` : "") +
+          "Use item_code with price_summary, price_trend, cheapest_shops, compare_shop_types or basket_cost.",
       data_as_of: idx.as_of, source: idx.source.credit,
     };
   }));
@@ -144,7 +240,7 @@ export function register(server: McpServer, env: Env) {
     if (a.level === "district") compare[a.state!] = priceText(d.prices.find(p => sameArea(p, { level: "state", state: a.state })));
     if (a.level !== "national") compare["Malaysia"] = priceText(d.prices.find(p => p.level === "national"));
     return {
-      ...itemFields(it), area: areaName(a),
+      ...itemFields(it), area: areaName(a), area_note: areaNote(idx, a),
       middle_price: shown.middle_price,
       half_of_shops_between: shown.middle_price === null ? null : [rm(r!.p25), rm(r!.p75)],
       n_shops: r?.n_shops ?? 0, n_reports: r?.n_reports ?? 0, confidence: r?.confidence ?? "none",
@@ -178,7 +274,7 @@ export function register(server: McpServer, env: Env) {
       if (w) windows.push({ name: c, lo: w.before_start, hi: w.before_end });
     }
     return {
-      ...itemFields(it), area: areaName(a),
+      ...itemFields(it), area: areaName(a), area_note: areaNote(idx, a),
       trends: wanted.map(c => {
         const t = rows.find(r => r.comparison === c);
         const show = t && t.confidence !== "none" && t.change !== null;
@@ -215,10 +311,7 @@ export function register(server: McpServer, env: Env) {
     const a = resolveArea(idx, state, district);
     let typeBm: string | undefined;
     if (shop_type) {
-      const t = idx.shop_types.find(t => [t.bm, t.en].some(n => norm(n) === norm(shop_type)) ||
-        norm(t.bm).split(" ").includes(norm(shop_type)));
-      if (!t) throw new UserError(`Unknown shop type '${shop_type}'. Types: ${idx.shop_types.map(t => `${t.en} (${t.bm})`).join(", ")}.`);
-      typeBm = t.bm;
+      typeBm = resolveShopType(idx, shop_type);
     }
     const d = await itemData(env, item_code);
     const key = [a.level, a.state, a.district].filter(Boolean).join("|");
@@ -243,7 +336,7 @@ export function register(server: McpServer, env: Env) {
       if (shops.length >= (limit ?? 10)) break;
     }
     return {
-      ...itemFields(it), area: areaName(a), shop_type: typeBm ?? "all",
+      ...itemFields(it), area: areaName(a), area_note: areaNote(idx, a), shop_type: typeBm ?? "all",
       n_ranked: d.n_ranked[key], shops,
       area_middle_price: area.middle_price, area_confidence: area.confidence,
       note: (typeBm && !shops.length ? `No ${typeBm} is ranked for this item in ${areaName(a)}. ` : "") +
@@ -285,41 +378,58 @@ export function register(server: McpServer, env: Env) {
 
   server.registerTool("basket_cost", {
     title: "Cost of a shopping list",
-    description: "What a list of items would cost in one area if you paid the middle price for each: the sum of each item's middle price. " +
-      "Not the bill at any one shop. A total is given only when every item has a number in that area; otherwise the missing items " +
-      "are named and the state's total is offered. The confidence is the lowest of its items.",
+    description: "What a list of items would cost in one area if you paid the middle price for each: the sum of each item's middle price, " +
+      "one of each item (an item listed twice still counts once). Not the bill at any one shop. A total is given only when every item " +
+      "has a number in that area; otherwise the missing items (and any unknown item codes) are named and the state's total is offered. " +
+      "The confidence is the lowest of its items.",
     inputSchema: { item_codes: z.array(itemCode).min(1).max(MAX_ROWS), state: stateIn, district: districtIn },
     annotations: { readOnlyHint: true, openWorldHint: false },
   }, async ({ item_codes, state, district }) => run(async () => {
     const idx = await index(env);
     const codes = [...new Set(item_codes)];
-    const infos = codes.map(c => itemInfo(idx, c));
+    const repeated = codes.filter(c => item_codes.indexOf(c) !== item_codes.lastIndexOf(c));
+    const known = new Map(idx.items.map(i => [i.code, i]));
+    const infos = codes.filter(c => known.has(c)).map(c => known.get(c)!);
+    const unknown = codes.filter(c => !known.has(c));
+    if (!infos.length) throw new UserError(`None of these item codes has prices in the current data: ${unknown.join(", ")}. Use search_items to find the codes.`);
     const a = resolveArea(idx, state, district);
-    const datas = await Promise.all(codes.map(c => itemData(env, c)));
+    const datas = await Promise.all(infos.map(it => itemData(env, it.code)));
+    // A name with its size and code: two items can share a name (cooking oil in 2 kg and 5 kg).
+    const label = (it: { item_name_en: string; unit: string; item_code: number }) =>
+      `${it.item_name_en}${it.unit ? `, ${it.unit}` : ""} (code ${it.item_code})`;
     const total = (area: Area) => {
       const lines = datas.map((d, i) => ({ ...itemFields(infos[i]), ...priceText(d.prices.find(p => sameArea(p, area))) }));
       const missing = lines.filter(l => l.middle_price === null);
       const conf = lines.some(l => l.confidence === "low") ? "low" : "normal";
-      return { lines, missing, conf, sum: missing.length ? null : rm(lines.reduce((s, l) => s + (l.middle_price ?? 0), 0)) };
+      const sum = missing.length || unknown.length ? null : rm(lines.reduce((s, l) => s + (l.middle_price ?? 0), 0));
+      return { lines, missing, conf, sum };
     };
     const here = total(a);
     let fallback;
-    if (here.missing.length && a.level === "district") {
+    if (here.missing.length && !unknown.length && a.level === "district") {
       const st = total({ level: "state", state: a.state });
       if (!st.missing.length) fallback = { area: a.state, total: st.sum, confidence: st.conf };
     }
+    const notes: string[] = [];
+    if (unknown.length) notes.push(`No prices for item code${unknown.length > 1 ? "s" : ""} ${unknown.join(", ")} in the current data: use search_items to find the right code.`);
+    if (here.missing.length) notes.push(`Too few shops in ${areaName(a)} for ${here.missing.map(label).join("; ")}.`);
+    if (here.sum === null) notes.unshift(`No total for ${areaName(a)}.`);
+    if (fallback) notes.push(`In the whole of ${a.state} the list totals RM${fallback.total!.toFixed(2)}.`);
+    if (here.sum !== null) notes.push("The cost if you paid the middle price for each item; not the bill at any one shop.");
+    if (repeated.length) notes.push(`Listed more than once: item ${repeated.join(", ")}. Each item counts once; ` +
+      "for more than one of an item, multiply its middle_price yourself and say so.");
     return {
-      area: areaName(a), items: here.lines,
-      total: here.sum, confidence: here.missing.length ? "none" : here.conf,
-      missing: here.missing.map(m => m.item_name_en),
-      note: here.missing.length
-        ? `No total for ${areaName(a)}: too few shops for ${here.missing.map(m => m.item_name_en).join(", ")}.` +
-          (fallback ? ` In the whole of ${a.state} the list totals RM${fallback.total!.toFixed(2)}.` : "")
-        : "The cost if you paid the middle price for each item; not the bill at any one shop.",
+      area: areaName(a), area_note: areaNote(idx, a),
+      items: [...here.lines, ...unknown.map(c => ({ item_code: c, item_name_bm: null, item_name_en: null, unit: null,
+        middle_price: null, n_shops: 0, confidence: "none", note: "unknown item code" }))],
+      total: here.sum, confidence: here.sum === null ? "none" : here.conf,
+      missing: [...here.missing.map(label), ...unknown.map(c => `unknown item code ${c}`)],
+      repeated_codes_counted_once: repeated.length ? repeated : undefined,
+      note: notes.join(" "),
       state_total: fallback,
       ...common(idx),
-      verify_sql: buildSql("basket", { title: `Basket of ${codes.length} items in ${areaName(a)}`, asOf: idx.as_of,
-        sourceFiles: env.SOURCE_FILES, items: codes, windows: [nowWindow(idx)], area: a }),
+      verify_sql: buildSql("basket", { title: `Basket of ${infos.length} items in ${areaName(a)}`, asOf: idx.as_of,
+        sourceFiles: env.SOURCE_FILES, items: infos.map(i => i.code), windows: [nowWindow(idx)], area: a }),
     };
   }));
 

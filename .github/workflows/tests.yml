@@ -22,7 +22,7 @@ jobs:
       - run: uv run --frozen pytest -q
 
   mcp:
-    # The remote MCP server (Phase 7): install the locked packages and type-check it.
+    # The remote MCP server (Phase 7): install the locked packages, type-check it and run its tests.
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -37,3 +37,4 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npx tsc --noEmit
+      - run: npx vitest run

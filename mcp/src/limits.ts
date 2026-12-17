@@ -26,19 +26,27 @@ async function hmacKey(secret: string): Promise<CryptoKey> {
   return keyCache.key;
 }
 
-/** A new session ID: 16 random bytes and their signature, so nobody can make up valid IDs. */
-export async function newSessionId(secret: string): Promise<string> {
+/** How long a session ID stays valid. After that the connection is limited by IP, like a new one,
+ *  until the client connects again. Long enough for any real chat. */
+export const SESSION_MAX_AGE_S = 7 * 24 * 3600;
+
+/** A new session ID: 16 random bytes, the time it was made, and a signature over both, so nobody
+ *  can make up valid IDs or change the time. */
+export async function newSessionId(secret: string, now = Date.now()): Promise<string> {
   const rand = b64url(crypto.getRandomValues(new Uint8Array(16)));
-  const sig = await crypto.subtle.sign("HMAC", await hmacKey(secret), enc.encode(rand));
-  return `${rand}.${b64url(sig)}`;
+  const body = `${rand}.${Math.floor(now / 1000).toString(36)}`;
+  const sig = await crypto.subtle.sign("HMAC", await hmacKey(secret), enc.encode(body));
+  return `${body}.${b64url(sig)}`;
 }
 
-/** The ID if it is one this server signed, else undefined. */
-export async function checkSessionId(secret: string, id: string | null): Promise<string | undefined> {
-  if (!id || id.length > 100) return undefined;
-  const m = /^([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{43})$/.exec(id);
+/** The ID if this server signed it and it hasn't expired, else undefined. */
+export async function checkSessionId(secret: string, id: string | null, now = Date.now()): Promise<string | undefined> {
+  if (!id || id.length > 120) return undefined;
+  const m = /^([A-Za-z0-9_-]{22}\.([0-9a-z]{1,8}))\.([A-Za-z0-9_-]{43})$/.exec(id);
   if (!m) return undefined;
-  const ok = await crypto.subtle.verify("HMAC", await hmacKey(secret), unb64url(m[2]), enc.encode(m[1]));
+  const age = now / 1000 - parseInt(m[2], 36);
+  if (age > SESSION_MAX_AGE_S || age < -300) return undefined; // expired, or made in the future
+  const ok = await crypto.subtle.verify("HMAC", await hmacKey(secret), unb64url(m[3]), enc.encode(m[1]));
   return ok ? id : undefined;
 }
 

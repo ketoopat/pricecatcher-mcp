@@ -60,7 +60,7 @@ def test_verify_sql_templates_use_only_known_placeholders():
 def test_golden_questions_cover_every_tool():
     import csv
     rows = list(csv.DictReader((ROOT / "checks" / "mcp_golden.csv").open()))
-    assert len(rows) == 20
+    assert len(rows) == 26  # 20 from Phase 7, 6 added 2026-12-17 (audit fixes)
     tools = set(re.findall(r'registerTool\("(\w+)"', (ROOT / "mcp" / "src" / "tools.ts").read_text()))
     assert len(tools) == 8 and {r["tool"] for r in rows} == tools
     for r in rows:

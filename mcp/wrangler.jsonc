@@ -12,6 +12,8 @@
     { "name": "IP_LIMIT", "namespace_id": "4102", "simple": { "limit": 60, "period": 60 } },
     { "name": "ALL_LIMIT", "namespace_id": "4103", "simple": { "limit": 600, "period": 60 } }
   ],
+  // Workers Logs (free plan: included, kept 3 days): shows the errors tools.ts logs with console.error.
+  "observability": { "enabled": true },
   "vars": {
     "DATA_BASE": "https://harga-terbuka.pages.dev/mcp",
     "SOURCE_FILES": "https://storage.data.gov.my/pricecatcher/"

@@ -179,14 +179,15 @@ def check_answer(pub: Published, tool: str, args: dict, err: bool, ans, want: st
     if tool == "basket_cost":
         lv, st, di = parse_area(ans["area"])
         w, p = area_sql(lv, st, di)
+        codes = list(dict.fromkeys(args["item_codes"]))  # a code listed twice counts once (contract B7b)
         prices = {r["item_code"]: r for r in pub.rows(
-            f"SELECT * FROM {pub.pq('item_prices')} WHERE list_contains(?, item_code) AND {w}", [args["item_codes"], *p])}
-        missing = [c for c in args["item_codes"] if c not in prices or prices[c]["confidence"] == "none"]
+            f"SELECT * FROM {pub.pq('item_prices')} WHERE list_contains(?, item_code) AND {w}", [codes, *p])}
+        missing = [c for c in codes if c not in prices or prices[c]["confidence"] == "none"]
         if missing:
             expect(ans["total"] is None and len(ans["missing"]) == len(missing), "should have no total")
             expect(want != "no total; state total" or ans.get("state_total"), "state total missing")
             return f"no total, {len(missing)} missing; state total RM{(ans.get('state_total') or {}).get('total')}"
-        total = sum(prices[c]["median_price"] for c in args["item_codes"])
+        total = sum(prices[c]["median_price"] for c in codes)
         expect(close(ans["total"], total, 0.011), f"total {ans['total']} vs published {total:.2f}")
         return f"total RM{ans['total']}"
 

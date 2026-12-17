@@ -19,12 +19,13 @@ npx wrangler dev --port 8787 --var DATA_BASE:http://localhost:8000/mcp
 
 The server is then at `http://localhost:8787/mcp`.
 
-- **Check it** (from the repo root): `uv run pricecatcher-mcp-check` asks the 20 golden questions
+- **Check it** (from the repo root): `uv run pricecatcher-mcp-check` asks the 26 golden questions
   (`checks/mcp_golden.csv`), compares every answer with the live published tables, and runs each
   `verify_sql` on our copies of data.gov.my's files. `--no-sql` skips the SQL part.
 - **Try it in Claude Code:** `claude mcp add --transport http harga-local http://localhost:8787/mcp`
   (remove it after with `claude mcp remove harga-local`).
-- **Type-check:** `npx tsc --noEmit` (also run in CI).
+- **Type-check and test:** `npx tsc --noEmit` and `npm test` (unit tests in `test/` on a small made-up data
+  set, plus a few on the real `data/site/mcp/index.json` when it's there). Both run in CI.
 
 ## Online
 
@@ -46,6 +47,10 @@ therefore per chat (`src/limits.ts`, numbers in `wrangler.jsonc`):
 | `SESSION_LIMIT` | one chat: the server hands out a signed session ID when a client connects | 60 |
 | `IP_LIMIT` | requests with no valid session ID (new connections, forged IDs), per IP | 60 |
 | `ALL_LIMIT` | everyone together | 600 |
+
+A session ID carries the time it was made (inside the signature) and expires after 7 days; the
+connection is then limited by IP until the client connects again. Batches (several JSON-RPC messages
+in one request) are refused, so one request can't run many tool calls.
 
 Over a limit, the answer is HTTP 429 with "Please wait a minute and try again." Cloudflare
 counts per location and approximately, so a burst can go a little over. The session IDs are

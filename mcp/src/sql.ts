@@ -19,7 +19,7 @@ export function areaWhere(a: Area, prefix = ""): string {
   return a.level === "state" ? st : `${st} AND ${prefix}district = ${lit(a.district!)}`;
 }
 
-function months(lo: string, hi: string): string[] {
+export function months(lo: string, hi: string): string[] {
   const out: string[] = [];
   let [y, m] = lo.slice(0, 7).split("-").map(Number);
   const [hy, hm] = hi.slice(0, 7).split("-").map(Number);
@@ -37,11 +37,12 @@ export function buildSql(kind: keyof typeof TEMPLATES, o: {
   area: Area; shopType?: string; limit?: number;
 }): string {
   const base = o.sourceFiles.replace(/\/?$/, "/");
-  const lo = o.windows.map(w => w.lo).sort()[0], hi = o.windows.map(w => w.hi).sort().slice(-1)[0];
-  const files = months(lo, hi).map(m => lit(`${base}pricecatcher_${m}.parquet`));
+  // Only the months each window touches: a year-ago comparison needs 5 monthly files, not the 14 in between.
+  const needed = [...new Set(o.windows.flatMap(w => months(w.lo, w.hi)))].sort();
+  const files = needed.map(m => lit(`${base}pricecatcher_${m}.parquet`));
   const typeCond = o.shopType ? ` AND shop_type = ${lit(o.shopType)}` : "";
   const vars: Record<string, string> = {
-    title: o.title.replace(/[\r\n]+/g, " "), as_of: o.asOf,
+    title: o.title.replace(/[\r\n\u2028\u2029]+/g, " "), as_of: o.asOf,
     premise_file: `${base}lookup_premise.parquet`,
     price_files: `[${files.join(", ")}]`,
     windows: o.windows.map(w => `(${lit(w.name)}, DATE ${lit(w.lo)}, DATE ${lit(w.hi)})`).join(", "),
