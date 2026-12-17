@@ -258,7 +258,7 @@
     if (!itemsIndex) itemsIndex = JSON.parse(document.getElementById("items-index").textContent);
     return itemsIndex;
   }
-  // one item at one shop: its name, this shop's own price, and the market price in the shop's district
+  // one item at one shop: its name, this shop's own price, and the median price in the shop's district
   function shopItemRow(c, sh, ar) {
     var it = ITEMS_()[c], li = el("li"), nm = el("span"), name = el("a", "", it[0]);
     var ai = ar && ar.items[c];
@@ -316,7 +316,7 @@
     list = store("mylist") || [];
     var codes = list.filter(function (c) { return ITEMS[c]; });
     shopsWithData().then(function (mine) {
-      // one card per shop: every item in my list, with this shop's price and the area's market price
+      // one card per shop: every item in my list, with this shop's price and the area's median price
       var box = document.getElementById("ms-shops");
       box.textContent = "";
       msShown = mine.length;
@@ -576,7 +576,7 @@
     renderHomeShops();
   });
   // Cost of my list (contract B7b): one area only, every item must have a number there, never a
-  // mix of areas; confidence is the lowest of its items. Sums published market prices only.
+  // mix of areas; confidence is the lowest of its items. Sums published median prices only.
   function basketCell(code, level) {
     var li = byCode[code];
     if (level === "national") {

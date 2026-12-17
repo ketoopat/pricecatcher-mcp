@@ -242,7 +242,7 @@ def test_every_page_shows_the_data_date_and_disclaimers(built):
 def test_no_number_under_five_shops(built):
     s = page(built, "/en/items/1-whole-dressed-chicken-standard/perak/")
     hulu = text(section(s, "hulu-perak"))
-    assert "market price" not in hulu and "Based on" not in hulu
+    assert "median price" not in hulu and "Based on" not in hulu
     assert "Not enough data (3 shops). Try Perak." in hulu
     assert "Hulu Perak – · Perak RM8.72" in hulu  # the comparison line shows a dash, not a number
     kinta = text(section(s, "kinta"))
@@ -251,11 +251,11 @@ def test_no_number_under_five_shops(built):
 
 def test_low_and_normal_confidence_are_labelled(built):
     nat = text(page(built, "/en/items/1-whole-dressed-chicken-standard/"))
-    assert "RM8.90 market price" in nat and "Based on 20 shops" in nat
+    assert "RM8.90 median price" in nat and "Based on 20 shops" in nat
     st = text(page(built, "/en/items/1-whole-dressed-chicken-standard/perak/"))
-    assert "RM8.72 market price" in st and "⚠ Based on only 9 shops" in st
+    assert "RM8.72 median price" in st and "⚠ Based on only 9 shops" in st
     ms = text(page(built, "/ms/barangan/1-ayam-bersih-standard/perak/"))
-    assert "RM8.72 harga pasaran" in ms and "⚠ Berdasarkan 9 kedai sahaja" in ms
+    assert "RM8.72 harga median" in ms and "⚠ Berdasarkan 9 kedai sahaja" in ms
 
 
 def test_trends_round_for_display_only(built):
@@ -359,7 +359,7 @@ def test_share_link_carries_the_number_date_and_page(built):
     m = re.search(r'class="btn sharebtn" href="([^"]+)"[^>]*data-text="([^"]+)" data-url="([^"]+)"', s)
     href, txt, url = (html.unescape(x) for x in m.groups())
     assert href.startswith("https://wa.me/?text=")
-    assert "Whole Dressed Chicken - Standard in Perak: market price RM8.72 (13 Dec 2026)." in txt
+    assert "Whole Dressed Chicken - Standard in Perak: median price RM8.72 (13 Dec 2026)." in txt
     assert "Cheapest: " in txt and "RM6.99" in txt
     assert url == "https://example.test/en/items/1-whole-dressed-chicken-standard/perak/"
     # no share button where there is no number
@@ -647,7 +647,7 @@ def test_everyday_config_files_agree_with_each_other():
 def test_build_warns_when_a_fixed_price_stops_matching(published, tmp_path, capsys):
     site.build(out=tmp_path / "site", publish=published, config=CONFIG,
                config_dir=write_everyday_config(tmp_path / "config", controlled="1,Chicken,7.00"))
-    assert "item 1 is listed as price-controlled at RM7.00 but its market price is RM8.90" in capsys.readouterr().err
+    assert "item 1 is listed as price-controlled at RM7.00 but its median price is RM8.90" in capsys.readouterr().err
 
 
 def test_national_page_explains_shops_are_ranked_by_state_not_too_few(built):
@@ -704,10 +704,10 @@ def test_shop_types_table_on_national_and_state_cards_only_when_there_is_somethi
 
 def test_cheapest_shops_show_the_latest_price_with_its_date_only_when_it_differs(built_v13):
     perak = text(page(built_v13, "/en/items/1-whole-dressed-chicken-standard/perak/"))
-    assert "4 price reports · latest RM6.49 on 12 Dec RM6.99" in perak
-    assert "26 price reports · latest" not in perak  # latest equals the 28-day price: nothing extra
-    assert "RM6.99, 4 price reports; latest RM6.49 on 12 Dec" in perak  # Copy for AI
-    assert "terkini RM6.49 pada 12 Dis" in text(page(built_v13, "/ms/barangan/1-ayam-bersih-standard/perak/"))
+    assert "4 price reports · price at the shop on 12 Dec: RM6.49 RM6.99" in perak
+    assert "26 price reports · price at the shop" not in perak  # latest equals the 28-day price: nothing extra
+    assert "RM6.99, 4 price reports; price at the shop on 12 Dec: RM6.49" in perak  # Copy for AI
+    assert "harga di kedai pada 12 Dis: RM6.49" in text(page(built_v13, "/ms/barangan/1-ayam-bersih-standard/perak/"))
     d = json.loads((built_v13 / "data" / "shops" / "perak.json").read_text())
     assert d["shops"]["99"]["i"]["1"] == [6.99, 4, 6.49, "2026-12-12"]
     assert d["shops"]["10"]["i"]["1"] == [7.0, 26, None, None]
@@ -732,8 +732,11 @@ def test_a_test_address_keeps_search_engines_out(built, published, tmp_path):
 def test_methods_page_invites_reuse_and_explains_the_v13_numbers(built):
     s = text(page(built, "/en/methods/"))
     assert "Use this data" in s and "Journalists" in s and "PriceCatcher (KPDN) via data.gov.my, CC BY 4.0" in s
-    assert "market price is RM9.00" in s and "about RM8.14" in s  # the one-shop-one-vote example
-    assert "By type of shop" in s and "latest price" in s and "Your list's total" in s
+    assert "median price is RM9.00" in s and "about RM8.14" in s  # the one-shop-one-vote example
+    assert "By type of shop" in s and "price at the shop on the last day" in s and "Your list's total" in s
+    assert "what is a median?" in s and "you get RM10.00" in s  # the definition, with its worked example
+    ms = text(page(built, "/ms/methods/"))
+    assert "apa itu median?" in ms
     raw = page(built, "/en/")
     nav = raw[raw.index("<nav>"):raw.index("</nav>")]
     foot = raw[raw.index('<footer'):]

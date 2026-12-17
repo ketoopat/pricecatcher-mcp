@@ -414,13 +414,13 @@ class Site:
                                min_states=self.cfg.get("everyday_min_states", EVERYDAY_MIN_STATES))
 
     def check_fixed(self, inp: EverydayInputs) -> dict[int, float]:
-        """Goods with a price fixed by KPDN, for their own box. A market price that no longer matches
+        """Goods with a price fixed by KPDN, for their own box. A median price that no longer matches
         the listed one may mean the control changed: say so, don't block."""
         for code, listed in inp.controlled.items():
             r = self.d.prices.get((code, "national", None, None))
             if r and r["median_price"] is not None and abs(r["median_price"] - listed) > 0.005:
                 print(f"WARNING: item {code} is listed as price-controlled at RM{listed:.2f} "
-                      f"but its market price is RM{r['median_price']:.2f}: check KPDN and config/price_controlled.csv",
+                      f"but its median price is RM{r['median_price']:.2f}: check KPDN and config/price_controlled.csv",
                       file=sys.stderr)
         return inp.controlled
 
@@ -580,7 +580,7 @@ class Site:
 
     def ai_text(self, lang: str, code: int, area: str, blocks: list[dict], url: str) -> str:
         """The plain text behind "Copy for AI": everything an assistant needs to quote it fairly.
-        Uses the precise words (middle price, i.e. the median; confidence) rather than the friendlier page wording."""
+        Uses the precise words (median price; confidence), the same as the pages since 2026-12-17."""
         t = functools.partial(self.s.get, lang)
         it = self.d.items.get(code) or {}
         lines = [t("ai_header"),

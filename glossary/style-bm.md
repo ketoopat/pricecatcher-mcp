@@ -26,7 +26,7 @@ sends this file to ILMU on every run, together with the approved terms in `gloss
 ## Istilah tetap (from the approved glossary)
 
 - item → **barangan** (never "item")
-- median price, median, middle price → **harga pertengahan** (Aiman, 2026-12-14; never "harga median" or "harga tengah"); market price (was "typical price") → **harga pasaran** (Aiman, 2026-12-14; never "harga biasa" for a price: shoppers read it as the price before a promotion)
+- median price, median, market price → **harga median** (Aiman, 2026-12-17; was "harga pertengahan" and "harga pasaran" on 2026-12-14; never "harga biasa" for a price: shoppers read it as the price before a promotion); a shop's most recent recorded price → "price at the shop on {date}", always with its date, never "harga semasa" or "harga terkini" (it can be weeks old; Aiman, 2026-12-17)
 - shop → **kedai**; shop type → **jenis kedai**
 - survey prices disclaimer → "bukan jaminan harga sebenar di kedai"
 - Not affiliated → "Tidak berkaitan dengan KPDN atau data.gov.my."

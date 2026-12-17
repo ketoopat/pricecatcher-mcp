@@ -48,8 +48,9 @@ STYLE = ROOT / "glossary" / "style-bm.md"
 BANNED = [(re.compile(r"\bitem\b", re.I), "uses 'item' (the glossary says 'barangan')"),
           (re.compile(r"\bkamu\b", re.I), "uses 'kamu' (the style guide says 'anda')"),
           (re.compile(r"\bbarang\b", re.I), "uses 'barang' (the glossary says 'barangan')"),
-          (re.compile(r"\bmedian\b|\bharga tengah", re.I), "uses 'median' or 'harga tengah' (the glossary says 'harga pertengahan')"),
-          (re.compile(r"\bharga biasa\b", re.I), "uses 'harga biasa' (the glossary says 'harga pasaran')")]
+          (re.compile(r"\bharga (pertengahan|tengah|pasaran)\b", re.I),
+           "uses 'harga pertengahan', 'harga tengah' or 'harga pasaran' (the glossary says 'harga median', Aiman 2026-12-17)"),
+          (re.compile(r"\bharga biasa\b", re.I), "uses 'harga biasa' (the glossary says 'harga median')")]
 
 
 def system_prompt(skip: set[str]) -> str:
