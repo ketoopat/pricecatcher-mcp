@@ -96,7 +96,7 @@ JS_KEYS = ("trend_up", "trend_down", "trend_flat", "vs_prev_28d_short", "basis_l
            "cheapest_of_yours", "typical_here", "no_shops_found", "set_area_first", "see_shop",
            "my_shops_title", "find_shop_btn", "n_items_priced", "confirm_clear_list", "confirm_clear_shops",
            "shop_all_items", "latest_on", "basket_title", "basket_total", "basket_note", "basket_missing",
-           "basket_in_state", "basket_low")
+           "basket_in_state", "basket_low", "cancel", "remove_all", "choose_state", "choose_district")
 
 
 class SiteError(Exception):
@@ -620,7 +620,7 @@ class Site:
         """Addresses of the page's CSS and script with a fingerprint of their contents (?v=...).
         A changed file gets a new address, so no browser keeps running an old copy."""
         return {name: f"/static/{name}?v={hashlib.sha256((SITE_SRC / 'static' / name).read_bytes()).hexdigest()[:10]}"
-                for name in ("site.css", "site.js")}
+                for name in ("site.css", "site.js", "islands.js")}
 
     def common(self, lang: str, path: str, other_path: str, title: str) -> dict:
         t = functools.partial(self.s.get, lang)

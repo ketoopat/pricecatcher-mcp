@@ -191,6 +191,7 @@ needs_js,"This page needs JavaScript, because your shops are saved in this brows
 n_items_priced,{n} items with a price,{n} barangan dengan harga,no,{n} can be a number or like 3/5; BM drafted by ilmu-glm-5.3 on 2026-12-14
 dark_mode,Dark mode,Mod gelap,no,Button label (read by screen readers) for the switch between light and dark colours; BM drafted by ilmu-glm-5.3 on 2026-12-14
 remove_all,Remove all,Buang semua,no,Small text button next to My list and My shops: empties the whole list; BM drafted by ilmu-glm-5.3 on 2026-12-14
+cancel,Cancel,Batal,no,Button in the 'set your area' and 'Remove all' dialogs: closes the dialog without changing anything; BM drafted by ilmu-glm-5.3 on 2026-12-19
 confirm_clear_list,Remove all {n} items from My list?,Buang semua {n} barangan daripada Senarai saya?,no,Question in a pop-up before emptying My list; {n} is a number; BM drafted by ilmu-glm-5.3 on 2026-12-14
 confirm_clear_shops,Remove all {n} shops from My shops?,Buang semua {n} kedai daripada Kedai saya?,no,Question in a pop-up before emptying My shops; {n} is a number; BM drafted by ilmu-glm-5.3 on 2026-12-14
 shop_all_items,All {n} items at this shop,Semua {n} barangan di kedai ini,no,Opens a list of every item a shop has a price for; {n} is a number; BM drafted by ilmu-glm-5.3 on 2026-12-14

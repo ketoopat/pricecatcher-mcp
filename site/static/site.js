@@ -42,6 +42,17 @@
     span.appendChild(document.createTextNode(t));
     return span;
   }
+  // "Remove all" asks first: in the page's own dialog when the Base UI islands have loaded
+  // (islands.js), else the browser's. Calls then() only on yes.
+  function confirmThen(message, then) {
+    var ask = window.HT && window.HT.confirm ? window.HT.confirm(message) : Promise.resolve(window.confirm(message));
+    ask.then(function (yes) { if (yes) then(); });
+  }
+  // Set a native <select> from here and tell its Base UI twin (islands.js) to show the new value.
+  function setSelect(sel, value) {
+    sel.value = value;
+    sel.dispatchEvent(new Event("ht:sync"));
+  }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -160,7 +171,7 @@
         if (c.dataset.district === slug) { focusBox.appendChild(c); c.hidden = false; }
         else { home.appendChild(c); c.hidden = true; }
       });
-      pick.value = slug || "";
+      setSelect(pick, slug || "");
       if (save) {
         var opt = pick.options[pick.selectedIndex];
         area = { state: pick.dataset.stateName, stateSlug: pick.dataset.state,
@@ -187,7 +198,7 @@
     var states = go.dataset.states ? go.dataset.states.split(",") : [];
     if (states.indexOf(area.stateSlug) !== -1) {
       go.href = location.pathname + area.stateSlug + "/" + (area.districtSlug ? "#" + area.districtSlug : "");
-      go.textContent = "📍 " + fill(T.see_your_area, { area: area.district ? area.district + ", " + area.state : area.state });
+      go.textContent = fill(T.see_your_area, { area: area.district ? area.district + ", " + area.state : area.state });
       go.hidden = false;
     }
   }
@@ -230,11 +241,13 @@
   });
   renderStars();
   function clearShops(n, then) {  // "Remove all", after the visitor says yes
-    if (!n || !window.confirm(fill(T.confirm_clear_shops, { n: n }))) return;
-    myShops = [];
-    store("myshops", myShops);
-    renderStars();
-    then();
+    if (!n) return;
+    confirmThen(fill(T.confirm_clear_shops, { n: n }), function () {
+      myShops = [];
+      store("myshops", myShops);
+      renderStars();
+      then();
+    });
   }
   function shopType(sh) { return LANG === "en" ? sh.te : sh.tb; }
   function shopsWithData() {  // [{code, state, shop}] for every saved shop still in the published data
@@ -568,12 +581,14 @@
 
   var listClear = document.getElementById("mylist-clear"), listShown = 0;
   listClear.addEventListener("click", function () {
-    if (!listShown || !window.confirm(fill(T.confirm_clear_list, { n: listShown }))) return;
-    list = [];
-    store("mylist", list);
-    renderList();
-    renderHearts();
-    renderHomeShops();
+    if (!listShown) return;
+    confirmThen(fill(T.confirm_clear_list, { n: listShown }), function () {
+      list = [];
+      store("mylist", list);
+      renderList();
+      renderHearts();
+      renderHomeShops();
+    });
   });
   // Cost of my list (contract B7b): one area only, every item must have a number there, never a
   // mix of areas; confidence is the lowest of its items. Sums published median prices only.
@@ -706,10 +721,12 @@
   }
   selS.addEventListener("change", fillDistricts);
   document.getElementById("area-open").addEventListener("click", function () {
-    form.hidden = !form.hidden;
-    selS.value = area ? area.stateSlug : "";
+    setSelect(selS, area ? area.stateSlug : "");
     fillDistricts();
-    selD.value = area ? area.districtSlug : "";
+    setSelect(selD, area ? area.districtSlug : "");
+    // the Base UI dialog (islands.js) when it has loaded, else the plain form under the bar
+    if (window.HT && window.HT.openArea) window.HT.openArea();
+    else form.hidden = !form.hidden;
   });
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();

@@ -585,7 +585,7 @@ def test_pages_load_css_and_script_by_fingerprint(built):
     # the ☾ switch and "Remove all" didn't work in a browser that kept the old site.js)
     import hashlib
     html = page(built, "/en/")
-    for name in ("site.css", "site.js"):
+    for name in ("site.css", "site.js", "islands.js"):
         v = hashlib.sha256((ROOT / "site" / "static" / name).read_bytes()).hexdigest()[:10]
         assert f'/static/{name}?v={v}"' in html
     assert 'href="/static/site.css"' not in html and 'src="/static/site.js"' not in html
@@ -813,3 +813,26 @@ def test_security_headers_allow_only_our_own_scripts(built):
     # every inline script that runs on any page is allowed by its exact hash, and nothing else is
     allowed = set(re.findall(r"'sha256-[^']+'", csp))
     assert allowed == set(site.inline_script_hashes(built)) and len(allowed) >= 3
+
+
+# ---------- Base UI islands (Aiman, 2026-12-19; site/ui/) ----------
+
+def test_base_ui_islands_upgrade_native_controls_that_still_work_alone(built):
+    """islands.js lays Base UI controls over native ones; the native ones stay in the page, so the
+    page still works if the bundle fails to load, and site.js keeps a fallback for each dialog."""
+    head = page(built, "/en/").split("</head>")[0]
+    assert head.index("/static/site.js?v=") < head.index("/static/islands.js?v=")  # site.js first
+    assert '<select id="district-pick" data-ui="select"' in page(built, "/en/items/1-whole-dressed-chicken-standard/perak/")
+    assert '<select id="ms-state" data-ui="select">' in page(built, "/en/my-shops/")
+    js = (ROOT / "site" / "static" / "site.js").read_text()
+    assert "window.HT.confirm" in js and "window.confirm(message)" in js  # page dialog, else the browser's
+    assert "window.HT.openArea" in js and "form.hidden = !form.hidden" in js
+    i18n = json.loads(re.search(r'id="i18n">(.*?)</script>', page(built, "/ms/"), re.S).group(1))
+    assert i18n["cancel"] == "Batal" and i18n["remove_all"] == "Buang semua"
+    assert (built / "static" / "islands.js").exists()
+
+
+def test_no_emoji_as_decoration():
+    """Design (unslop-ui, Aiman 2026-12-19): no emoji as icons. The 📍 became an inline SVG pin."""
+    for f in [*(ROOT / "site" / "templates").glob("*.html"), ROOT / "site" / "static" / "site.js", ROOT / "site" / "strings.csv"]:
+        assert not re.search("[\U0001F300-\U0001FAFF]", f.read_text()), f.name

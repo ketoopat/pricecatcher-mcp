@@ -1,0 +1,20 @@
+{
+  "name": "harga-terbuka-islands",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/islands.tsx --bundle --minify --format=iife --target=es2020 --legal-comments=linked --define:process.env.NODE_ENV=\\\"production\\\" --outfile=../static/islands.js",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.10.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "typescript": "7.1.2"
+  }
+}

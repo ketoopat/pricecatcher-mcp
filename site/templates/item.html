@@ -11,10 +11,10 @@
 
 {% if state %}
 <div class="areabar">
-  <span>📍 <strong>{{ state }}</strong></span>
+  <span class="where"><svg class="pin" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="6.5" r="1.5" fill="currentColor"/></svg> <strong>{{ state }}</strong></span>
   {% if districts %}
   <label class="js-only">{{ t('choose_district') }}
-    <select id="district-pick" data-state="{{ state_slug }}" data-state-name="{{ state }}">
+    <select id="district-pick" data-ui="select" data-state="{{ state_slug }}" data-state-name="{{ state }}">
       <option value="">{{ t('whole_state') }}</option>
       {% for d in districts %}<option value="{{ d.anchor }}">{{ d.name }}</option>{% endfor %}
     </select>
@@ -25,7 +25,7 @@
 <div id="focus"></div>
 {% else %}
 <div class="areabar">
-  <span>📍 <strong>{{ area }}</strong></span>
+  <span class="where"><svg class="pin" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="6.5" r="1.5" fill="currentColor"/></svg> <strong>{{ area }}</strong></span>
   <a id="go-area" class="btn js-only" hidden data-states="{{ item.states }}" href="#"></a>
 </div>
 {% endif %}

@@ -29,6 +29,8 @@
 </script>
 <script type="application/json" id="i18n">{{ i18n|safe }}</script>
 <script src="{{ assets['site.js'] }}" defer></script>
+<!-- Base UI controls laid over the page (site/ui/); runs after site.js. Without it the native controls work as before. -->
+<script src="{{ assets['islands.js'] }}" defer></script>
 <!-- Each language is its own page (translated once, at build time). Browsers that support it start
      loading the other language's page when a finger or mouse goes onto EN | BM, so the switch is
      near-instant; others simply load it on tap. -->

@@ -38,3 +38,23 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npx vitest run
+
+  site-ui:
+    # The website's Base UI islands (site/ui/): type-check them, rebuild the bundle from the locked
+    # packages and fail if it differs from the committed site/static/islands.js.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site/ui
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0, pinned to the exact commit
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0, pinned to the exact commit
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+      - run: git diff --exit-code -- ../static/islands.js ../static/islands.js.LEGAL.txt
